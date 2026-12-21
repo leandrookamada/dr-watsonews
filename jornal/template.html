@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Watsonews</title>
+<meta name="description" content="Briefing diário com checagem de fatos: tecnologia, cybersecurity, política e IA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -12,175 +13,443 @@
 <style>
 :root {
   --papel: #f6f1e7; --tinta: #1b1a17; --tinta-2: #55514a; --regra: #1b1a17; --regra-2: #cfc6b4;
-  --destaque: #8c1d18; --cartao: #fbf8f1;
-  --v-confirmado: #1f6b3a; --v-provavel: #1d4f8a; --v-exagerado: #a85a00; --v-nao-verificavel: #6b6b6b; --v-bullshit: #a3161b;
+  --destaque: #8c1d18; --cartao: #fbf8f1; --realce: #efe6d2;
+  --v-confirmado: #1f6b3a; --v-provavel: #1d4f8a; --v-exagerado: #9a5200; --v-nao-verificavel: #6b6b6b; --v-bullshit: #a3161b;
   --titulo: "Playfair Display", Georgia, "Times New Roman", serif;
   --texto: "Source Serif 4", Georgia, serif;
   --meta: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --papel: #171614; --tinta: #ece6d9; --tinta-2: #a59f92; --regra: #ece6d9; --regra-2: #3b3833;
-    --destaque: #e0645c; --cartao: #1e1d1a;
+    --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833;
+    --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f;
     --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
   }
 }
 :root[data-theme="dark"] {
-  --papel: #171614; --tinta: #ece6d9; --tinta-2: #a59f92; --regra: #ece6d9; --regra-2: #3b3833;
-  --destaque: #e0645c; --cartao: #1e1d1a;
+  --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833;
+  --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f;
   --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
 }
 * { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 var(--texto); }
 a { color: inherit; }
-.folha { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 2px; }
+.pular { position: absolute; left: -9999px; top: 8px; background: var(--tinta); color: var(--papel); padding: 8px 12px; font: 14px var(--meta); z-index: 10; }
+.pular:focus { left: 8px; }
+.folha { max-width: 2400px; margin: 0 auto; padding: 0 clamp(16px, 2.6vw, 56px) 48px; }
+.meta-txt { font: 13px/1.4 var(--meta); color: var(--tinta-2); }
 
 /* Cabeçalho */
-.faixa { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 12px var(--meta); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); padding: 10px 0 6px; border-bottom: 1px solid var(--regra-2); }
-.logo { text-align: center; padding: 18px 0 6px; }
+.faixa { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; font: 12px var(--meta); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); padding: 8px 0 6px; border-bottom: 1px solid var(--regra-2); }
+.logo { text-align: center; padding: 18px 0 4px; }
 .logo a { text-decoration: none; font: 900 clamp(40px, 8vw, 84px)/1 var(--titulo); letter-spacing: -.01em; }
 .lema { text-align: center; font-style: italic; color: var(--tinta-2); margin: 6px 0 14px; }
-nav { border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; padding: 8px 0; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; }
-nav a { text-decoration: none; padding: 2px 0; }
-nav a.ativo { color: var(--destaque); border-bottom: 2px solid var(--destaque); }
-nav form { margin-left: auto; }
-nav input { font: 14px var(--meta); padding: 5px 9px; border: 1px solid var(--regra-2); background: var(--cartao); color: var(--tinta); border-radius: 3px; width: 200px; max-width: 46vw; }
-#tema { background: none; border: 1px solid var(--regra-2); color: var(--tinta); font: 13px var(--meta); padding: 4px 8px; border-radius: 3px; cursor: pointer; }
+body.interna .logo { padding: 12px 0 8px; }
+body.interna .logo a { font-size: clamp(30px, 5vw, 44px); }
+body.interna .lema { display: none; }
+nav { border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); display: flex; align-items: center; gap: 0 18px; padding: 0; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; }
+nav .links { display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; }
+nav .links::-webkit-scrollbar { display: none; }
+nav a { text-decoration: none; padding: 12px 0 10px; white-space: nowrap; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--destaque); }
+nav a[aria-current="page"] { color: var(--destaque); border-bottom-color: var(--destaque); }
+nav form { margin-left: auto; padding: 6px 0; }
+nav input { font: 15px var(--meta); padding: 7px 10px; border: 1px solid var(--regra-2); background: var(--cartao); color: var(--tinta); border-radius: 3px; width: 220px; }
+#tema { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--regra-2); color: var(--tinta); font: 12px var(--meta); letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 3px; cursor: pointer; min-height: 32px; }
+#tema:hover { border-color: var(--tinta); }
 
-/* Primeira página */
-.primeira { display: grid; grid-template-columns: 2fr 1fr; gap: 0 28px; margin-top: 22px; }
-.principal { border-right: 1px solid var(--regra-2); padding-right: 28px; }
-.manchete h2 { font: 900 clamp(28px, 4vw, 44px)/1.08 var(--titulo); margin: 6px 0 12px; }
-.manchete p.linha-fina { font-size: 20px; color: var(--tinta-2); margin: 0 0 12px; }
-.grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 18px; border-top: 1px solid var(--regra); }
-.grade .cartao { padding: 16px 18px 16px 0; border-bottom: 1px solid var(--regra-2); }
-.grade .cartao:nth-child(even) { padding: 16px 0 16px 18px; border-left: 1px solid var(--regra-2); }
-.lateral h3, .secao-titulo { font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; border-top: 3px solid var(--regra); padding-top: 8px; margin: 0 0 10px; }
-.lateral section { margin-bottom: 26px; }
-.lateral .destaques { font-size: 15px; }
-.lateral .destaques ul { padding-left: 18px; margin: 6px 0; }
-.lateral .destaques h4 { font: 700 18px var(--titulo); margin: 12px 0 2px; }
+/* Títulos de seção */
+.secao-titulo { font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; border-top: 3px solid var(--regra); padding-top: 8px; margin: 0 0 12px; }
+h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6px; }
+
+/* Resumo do dia */
+.resumo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 18px 0 6px; padding: 12px 0; border-bottom: 1px solid var(--regra-2); }
+.resumo .dia { font: 700 20px/1.2 var(--titulo); }
+.resumo .numeros { font: 14px var(--meta); color: var(--tinta-2); }
+.resumo .barra-wrap { flex: 1 1 280px; min-width: 240px; }
+
+/* Barra de vereditos */
+.barra { display: flex; height: 10px; border-radius: 2px; overflow: hidden; background: var(--regra-2); }
+.barra span { display: block; height: 100%; }
+.barra .b-confirmado { background: var(--v-confirmado); } .barra .b-provavel { background: var(--v-provavel); }
+.barra .b-exagerado { background: var(--v-exagerado); } .barra .b-nao-verificavel { background: var(--v-nao-verificavel); } .barra .b-bullshit { background: var(--v-bullshit); }
+.legenda { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font: 12px var(--meta); color: var(--tinta-2); }
+.legenda a { text-decoration: none; }
+.legenda a:hover { text-decoration: underline; }
+.legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 1px; margin-right: 5px; vertical-align: baseline; }
+
+/* Em 1 minuto */
+.minuto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin: 18px 0 8px; }
+.minuto details { border-top: 3px solid var(--regra); padding-top: 4px; }
+.minuto summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; }
+.minuto summary::-webkit-details-marker { display: none; }
+.minuto summary::after { content: "+"; font-weight: 400; color: var(--tinta-2); }
+.minuto details[open] summary::after { content: "–"; }
+.minuto ul { margin: 4px 0 8px; padding-left: 18px; font-size: 15.5px; line-height: 1.5; }
+.minuto li { margin-bottom: 6px; }
+.minuto li::marker { color: var(--destaque); }
+
+/* Capa */
+.capa { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 32px; margin-top: 18px; }
+.principal { border-right: 1px solid var(--regra-2); padding-right: 32px; min-width: 0; }
+.bloco-area { margin-bottom: 34px; }
+.cab-area { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-top: 3px solid var(--regra); padding-top: 6px; margin-bottom: 10px; }
+.cab-area h2 { font: 900 26px/1.1 var(--titulo); margin: 0; }
+.cab-area h2 a { text-decoration: none; }
+.cab-area .meta-txt a { color: var(--destaque); font-weight: 600; text-decoration: none; }
+.cab-area .meta-txt a:hover { text-decoration: underline; }
+.manchete h3 { font: 900 clamp(26px, 3.4vw, 38px)/1.1 var(--titulo); margin: 4px 0 10px; }
+.manchete .linha-fina { font-size: 19px; color: var(--tinta-2); margin: 0 0 10px; }
+.manchete .pqi-curto { font-size: 16px; margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--destaque); }
+.bloco-area { container-type: inline-size; }
+.grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; margin-top: 14px; border-top: 1px solid var(--regra-2); }
+.grade .cartao { padding: 14px 0; border-bottom: 1px solid var(--regra-2); }
+@container (max-width: 560px) { .grade { grid-template-columns: 1fr; } .manchetes { columns: 1; } }
+@container (min-width: 1000px) {
+  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .manchetes { columns: 3; }
+  .manchete { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 32px; }
+  .manchete .chapeu, .manchete h3 { grid-column: 1; }
+  .manchete h3 { grid-row: 2 / span 3; align-self: start; }
+  .manchete .linha-fina, .manchete .pqi-curto, .manchete .rodape-cartao { grid-column: 2; }
+}
+.manchetes { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; column-gap: 28px; }
+.manchetes li { break-inside: avoid; padding: 7px 0; border-bottom: 1px dotted var(--regra-2); font-size: 15.5px; line-height: 1.35; }
+.manchetes a { text-decoration: none; }
+.manchetes a:hover { text-decoration: underline; }
+.ponto { display: inline-block; font: 700 10px var(--meta); letter-spacing: .06em; margin-right: 6px; vertical-align: 1px; }
+
+/* Lateral */
+.lateral section { margin-bottom: 28px; }
+.lateral .lista-simples { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.lateral .lista-simples li { padding: 6px 0; border-bottom: 1px dotted var(--regra-2); }
+.lateral .lista-simples a { text-decoration: none; }
+.lateral .lista-simples a:hover { text-decoration: underline; }
+.radar { border: 1.5px dashed var(--tinta-2); padding: 12px 14px; background: var(--cartao); }
+.radar .etiqueta { display: inline-block; font: 700 11px var(--meta); letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; background: var(--tinta); color: var(--papel); margin-bottom: 6px; }
+.radar h3 { font: 700 20px var(--titulo); margin: 2px 0 4px; }
+.radar ul { padding-left: 18px; margin: 6px 0 8px; font-size: 15px; }
+.legenda-selos { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
+.legenda-selos li { margin-bottom: 8px; }
 
 /* Cartões */
-.cartao h3 { font: 700 21px/1.2 var(--titulo); margin: 4px 0 8px; }
-.cartao h3 a, .manchete h2 a { text-decoration: none; }
-.cartao h3 a:hover, .manchete h2 a:hover { text-decoration: underline; }
+.cartao h3 { font: 700 20px/1.22 var(--titulo); margin: 4px 0 6px; }
+.cartao h3 a, .manchete h3 a { text-decoration: none; }
+.cartao h3 a:hover, .manchete h3 a:hover { text-decoration: underline; }
 .cartao p { margin: 0 0 10px; font-size: 16px; color: var(--tinta-2); }
 .chapeu { font: 700 11px var(--meta); text-transform: uppercase; letter-spacing: .12em; color: var(--destaque); }
-.rodape-cartao { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font: 12px var(--meta); color: var(--tinta-2); }
-.selo { font: 700 11px var(--meta); letter-spacing: .06em; padding: 2px 7px; border: 1.5px solid currentColor; border-radius: 2px; white-space: nowrap; }
+.rodape-cartao { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font: 12.5px var(--meta); color: var(--tinta-2); }
+.selo { font: 700 11px var(--meta); letter-spacing: .06em; padding: 3px 7px; border: 1.5px solid currentColor; border-radius: 2px; white-space: nowrap; text-decoration: none; }
+a.selo:hover { background: var(--realce); }
 .v-confirmado { color: var(--v-confirmado); } .v-provavel { color: var(--v-provavel); } .v-exagerado { color: var(--v-exagerado); }
 .v-nao-verificavel { color: var(--v-nao-verificavel); } .v-bullshit { color: var(--v-bullshit); }
-.tag { font: 12px var(--meta); text-decoration: none; color: var(--tinta-2); }
-.tag:hover { color: var(--destaque); }
-.lista .cartao { border-bottom: 1px solid var(--regra-2); padding: 16px 0; max-width: 780px; }
-.nuvem { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.nuvem a { text-decoration: none; font-family: var(--meta); }
+.tag { font: 12.5px var(--meta); text-decoration: none; color: var(--tinta-2); padding: 3px 0; }
+.tag:hover { color: var(--destaque); text-decoration: underline; }
+
+/* Listas */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.filtros a { font: 600 13px var(--meta); text-decoration: none; padding: 7px 12px; border: 1px solid var(--regra-2); border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+.filtros a:hover { border-color: var(--tinta); }
+.filtros a[aria-current="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.dia-titulo { font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-2); margin: 26px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--regra); }
+.lista { max-width: 780px; }
+.lista .cartao { border-bottom: 1px solid var(--regra-2); padding: 14px 0; }
+.mais { display: block; margin: 20px 0; font: 600 14px var(--meta); padding: 10px 18px; background: none; border: 1px solid var(--tinta); color: var(--tinta); border-radius: 3px; cursor: pointer; }
+.mais:hover { background: var(--realce); }
+.nuvem { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.nuvem a { text-decoration: none; font: 14px var(--meta); padding: 3px 0; }
+.nuvem a:hover { color: var(--destaque); }
 .nuvem a small { color: var(--tinta-2); }
 
 /* Matéria */
-article.materia { max-width: 760px; margin: 28px auto 0; }
-article.materia h1 { font: 900 clamp(30px, 5vw, 48px)/1.08 var(--titulo); margin: 8px 0 14px; }
-.meta-materia { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font: 13px var(--meta); color: var(--tinta-2); padding: 10px 0; border-top: 1px solid var(--regra); border-bottom: 1px solid var(--regra-2); margin-bottom: 18px; }
-.corpo h1, .corpo h2 { font: 700 22px var(--titulo); margin: 26px 0 8px; }
+article.materia { max-width: 740px; margin: 26px auto 0; }
+.trilha { font: 13px var(--meta); color: var(--tinta-2); margin-bottom: 14px; }
+.trilha a { color: var(--tinta-2); }
+article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin: 8px 0 12px; }
+.meta-materia { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font: 13px var(--meta); color: var(--tinta-2); padding: 10px 0; border-top: 1px solid var(--regra); border-bottom: 1px solid var(--regra-2); margin-bottom: 18px; }
+.meta-materia button { font: 600 13px var(--meta); background: none; border: 0; padding: 4px 0; color: var(--destaque); cursor: pointer; text-decoration: underline; }
+.veredito-box { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; border: 1.5px solid currentColor; border-left-width: 6px; padding: 12px 16px; margin: 0 0 22px; background: var(--cartao); }
+.veredito-box .vb-rotulo { font: 700 11px var(--meta); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.veredito-box .vb-veredito { font: 900 22px/1.1 var(--titulo); }
+.veredito-box .vb-conf { font: 13px var(--meta); color: var(--tinta); }
+.veredito-box .vb-conf .medidor { display: inline-block; vertical-align: middle; width: 120px; height: 8px; background: var(--regra-2); border-radius: 2px; overflow: hidden; margin: 0 8px; }
+.veredito-box .vb-conf .medidor span { display: block; height: 100%; background: var(--vcor, currentColor); }
+.veredito-box ul { grid-column: 1 / -1; margin: 4px 0 0; padding-left: 18px; font: 14px/1.5 var(--meta); color: var(--tinta); }
+.veredito-box .vb-link { grid-column: 1 / -1; font: 13px var(--meta); color: var(--tinta-2); }
+.corpo h1, .corpo h2 { font: 700 22px var(--titulo); margin: 28px 0 8px; }
 .corpo code { font-size: .88em; background: var(--cartao); padding: 1px 4px; border-radius: 3px; }
-.corpo table { border-collapse: collapse; width: 100%; font: 14px var(--meta); }
+.corpo pre { overflow-x: auto; background: var(--cartao); padding: 10px; }
+.corpo table { border-collapse: collapse; width: 100%; font: 14px var(--meta); display: block; overflow-x: auto; }
 .corpo th, .corpo td { border-bottom: 1px solid var(--regra-2); padding: 6px 8px; text-align: left; vertical-align: top; }
 .corpo blockquote { margin: 0 0 16px; padding: 4px 14px; border-left: 3px solid var(--destaque); color: var(--tinta-2); }
-.corpo > p:first-child::first-letter { font: 900 3.4em/0.85 var(--titulo); float: left; padding: 6px 8px 0 0; }
-.vazio { padding: 40px 0; color: var(--tinta-2); font-style: italic; }
-footer { margin-top: 40px; border-top: 1px solid var(--regra-2); padding-top: 10px; font: 12px var(--meta); color: var(--tinta-2); text-align: center; }
+.corpo img { max-width: 100%; }
+.corpo .abertura > p:first-child::first-letter { font: 900 3.4em/0.85 var(--titulo); float: left; padding: 6px 8px 0 0; }
+.corpo .pqi { background: var(--realce); padding: 12px 16px; border-left: 4px solid var(--destaque); }
+.corpo .contestado-txt { padding: 10px 14px; border-left: 4px solid var(--v-exagerado); background: var(--cartao); }
+.corpo .opiniao { font: 14px/1.5 var(--meta); color: var(--tinta-2); }
+.evidencias ol { padding-left: 24px; }
+.evidencias li { margin-bottom: 6px; }
+.evidencias .dominio { font: 12px var(--meta); color: var(--tinta-2); margin-left: 6px; }
+.ressalvas { border: 1px solid var(--regra-2); border-left: 4px solid var(--v-exagerado); padding: 4px 16px; margin-top: 24px; background: var(--cartao); }
+.ressalvas h2 { font: 700 13px var(--meta) !important; text-transform: uppercase; letter-spacing: .1em; margin: 10px 0 4px !important; }
+.ressalvas ul { margin: 6px 0 10px; padding-left: 18px; font-size: 16px; }
+.relacionadas { max-width: 740px; margin: 34px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.materia-wrap .relacionadas { margin: 34px 0 0; }
+.indice ol { columns: 2; margin: 0; padding-left: 20px; }
+.indice button { all: unset; cursor: pointer; text-decoration: underline; vertical-align: top; text-align: left; }
+.indice button:focus-visible { outline: 2px solid var(--destaque); }
+.relacionadas section { min-width: 0; }
+.relacionadas ul { list-style: none; padding: 0; margin: 0; }
+.relacionadas li { padding: 8px 0; border-bottom: 1px dotted var(--regra-2); font-size: 15.5px; line-height: 1.35; }
+.relacionadas a { text-decoration: none; }
+.relacionadas a:hover { text-decoration: underline; }
+.aviso-radar { border: 1.5px dashed var(--tinta-2); padding: 10px 14px; font: 14px var(--meta); margin-bottom: 18px; }
 
+/* Abas por área (fim da capa) */
+.abas-area { margin-top: 20px; }
+.abas-area > h2 { font: 900 28px/1.1 var(--titulo); margin: 0 0 4px; border-top: 3px double var(--regra); padding-top: 18px; }
+.ab-lista { display: flex; gap: 4px; border-bottom: 2px solid var(--regra); overflow-x: auto; scrollbar-width: none; margin-top: 12px; }
+.ab-lista::-webkit-scrollbar { display: none; }
+.ab-lista button { font: 700 14px var(--meta); letter-spacing: .04em; text-transform: uppercase; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--tinta-2); padding: 12px 16px 10px; cursor: pointer; white-space: nowrap; margin-bottom: -2px; }
+.ab-lista button:hover { color: var(--tinta); }
+.ab-lista button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--destaque); }
+.ab-lista button small { font-weight: 400; color: var(--tinta-2); margin-left: 4px; }
+.ab-painel { max-width: 820px; margin-top: 8px; }
+.ab-painel .ab-fim { grid-column: 1 / -1; }
+.ac-item { border-bottom: 1px solid var(--regra-2); }
+.ac-item summary { list-style: none; cursor: pointer; padding: 14px 36px 14px 0; position: relative; }
+.ac-item summary::-webkit-details-marker { display: none; }
+.ac-item summary::after { content: "+"; position: absolute; right: 6px; top: 14px; font: 400 24px/1 var(--meta); color: var(--tinta-2); }
+.ac-item[open] summary::after { content: "–"; }
+.ac-item summary .ac-tit { display: block; font: 700 20px/1.25 var(--titulo); margin: 4px 0 6px; }
+.ac-item summary:hover .ac-tit { text-decoration: underline; }
+.ac-corpo { padding: 0 0 18px; }
+.ac-corpo .evidencias ol { font-size: 15px; }
+.ac-corpo h4 { font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; margin: 16px 0 4px; }
+.vazio { padding: 40px 0; color: var(--tinta-2); font-style: italic; }
+.metodo dt { font: 700 15px var(--meta); margin-top: 14px; }
+.metodo dd { margin: 4px 0 0 0; }
+footer { margin-top: 40px; border-top: 1px solid var(--regra-2); padding-top: 10px; font: 12px var(--meta); color: var(--tinta-2); text-align: center; }
+footer a { color: var(--tinta-2); }
+
+@media (min-width: 1200px) {
+  .lista { max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); column-gap: 36px; align-items: start; }
+  .lista > .dia-titulo, .lista > .mais, .lista > .vazio { grid-column: 1 / -1; }
+  article.materia-wrap { max-width: 1240px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); grid-template-areas: "cab cab" "corpo caixa" "corpo rel" "tags rel"; grid-template-rows: auto auto 1fr auto; column-gap: 52px; }
+  .materia-wrap .m-cab { grid-area: cab; }
+  .materia-wrap .veredito-box { grid-area: caixa; align-self: start; grid-template-columns: 1fr; }
+  .materia-wrap .m-corpo { grid-area: corpo; max-width: 760px; }
+  .materia-wrap .m-tags { grid-area: tags; }
+  .materia-wrap .relacionadas { grid-area: rel; display: block; margin-top: 8px; }
+  .materia-wrap .relacionadas section { margin-bottom: 24px; }
+  article.dossie-wrap { max-width: 1240px; display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-areas: "cab cab" "indice corpo"; column-gap: 52px; }
+  .dossie-wrap .m-cab { grid-area: cab; }
+  .dossie-wrap .indice { grid-area: indice; position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
+  .dossie-wrap .indice ol { columns: auto; }
+  .dossie-wrap .corpo { grid-area: corpo; max-width: 780px; }
+}
+@media (min-width: 1400px) {
+  .ab-painel.ab-grade { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
+}
+@media (min-width: 1700px) {
+  article.materia-wrap, article.dossie-wrap { max-width: 1440px; }
+  article.materia-wrap { grid-template-columns: minmax(0, 1fr) 400px; }
+}
+@media (min-width: 1800px) {
+  .capa { grid-template-columns: minmax(0, 1fr) 380px; gap: 0 40px; }
+  .principal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; padding-right: 40px; }
+  .principal .manchete h3 { font-size: 30px; }
+  .ab-painel.ab-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .minuto { grid-template-columns: 1fr; }
+  .minuto details { padding-top: 0; }
+}
 @media (max-width: 760px) {
-  .primeira { grid-template-columns: 1fr; }
+  body { font-size: 16.5px; }
+  .capa { grid-template-columns: 1fr; }
   .principal { border-right: 0; padding-right: 0; }
   .grade { grid-template-columns: 1fr; }
-  .grade .cartao, .grade .cartao:nth-child(even) { padding: 14px 0; border-left: 0; }
-  nav form { margin-left: 0; width: 100%; }
-  nav input { width: 100%; max-width: none; }
+  .manchetes { columns: 1; }
+  nav { flex-wrap: wrap; }
+  nav .links { width: 100%; }
+  nav form { margin-left: 0; width: 100%; padding: 0 0 8px; }
+  nav input { width: 100%; }
+  .relacionadas { grid-template-columns: 1fr; }
+  .veredito-box { grid-template-columns: 1fr; }
+  .faixa .contagem { display: none; }
+  nav .links { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
 }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
+<a class="pular" href="#app" id="pular">Pular para o conteúdo</a>
 <div class="folha">
-  <div class="faixa"><span id="data-edicao"></span><span id="contagem"></span><button id="tema" type="button" aria-label="Alternar tema">◐ tema</button></div>
-  <div class="logo"><a href="#/">Dr. Watsonews</a></div>
+  <div class="faixa"><span id="data-edicao"></span><span id="contagem" class="contagem"></span>
+    <button id="tema" type="button"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span id="tema-rotulo">Tema</span></button></div>
+  <header class="logo"><a href="#/">Dr. Watsonews</a></header>
   <p class="lema">Elementar, meu caro leitor: só o que sobreviveu à checagem.</p>
-  <nav id="menu">
-    <a href="#/" data-rota="">Início</a>
-    <a href="#/area/tech" data-rota="area/tech">Tech</a>
-    <a href="#/area/politica" data-rota="area/politica">Política</a>
-    <a href="#/area/ia" data-rota="area/ia">IA</a>
-    <a href="#/area/darkweb" data-rota="area/darkweb">Dark web</a>
-    <a href="#/dossies" data-rota="dossies">Dossiês</a>
-    <a href="#/tags" data-rota="tags">Tags</a>
-    <a href="#/arquivo" data-rota="arquivo">Arquivo</a>
+  <nav aria-label="Seções">
+    <div class="links" id="menu">
+      <a href="#/" data-rota="">Hoje</a>
+      <a href="#/area/tech" data-rota="area/tech">Tech</a>
+      <a href="#/area/politica" data-rota="area/politica">Política</a>
+      <a href="#/area/ia" data-rota="area/ia">IA</a>
+      <a href="#/area/darkweb" data-rota="area/darkweb">Radar dark web</a>
+      <a href="#/dossies" data-rota="dossies">Dossiês</a>
+      <a href="#/arquivo" data-rota="arquivo">Arquivo</a>
+      <a href="#/tags" data-rota="tags">Assuntos</a>
+      <a href="#/metodo" data-rota="metodo">Como checamos</a>
+    </div>
     <form id="busca" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"></form>
   </nav>
-  <main id="app"></main>
+  <main id="app" tabindex="-1"></main>
   <footer id="rodape"></footer>
 </div>
 
 <script id="dados" type="application/json">__DADOS__</script>
 <script>
 const DADOS = JSON.parse(document.getElementById('dados').textContent);
-const AREAS = { tech: 'Tech', politica: 'Política', ia: 'IA', darkweb: 'Dark web' };
+const AREAS = { tech: 'Tech', politica: 'Política', ia: 'IA', darkweb: 'Radar dark web' };
+const AREAS_CHECADAS = ['tech', 'politica', 'ia'];
 const ORDEM = ['CONFIRMADO', 'PROVÁVEL', 'EXAGERADO', 'NÃO VERIFICÁVEL', 'BULLSHIT'];
+const DESCRICAO = {
+  'CONFIRMADO': 'Fonte primária lida e corroboração independente sustentam os fatos.',
+  'PROVÁVEL': 'As evidências sustentam a história, mas com lacuna: fonte primária não lida, fontes de um só grupo ou de nível baixo.',
+  'EXAGERADO': 'Há base factual, mas a história afirma mais do que as evidências mostram.',
+  'NÃO VERIFICÁVEL': 'Sem evidência suficiente para afirmar. Não vira notícia: fica na tabela “Descartado” da edição.',
+  'BULLSHIT': 'Contrariado pelas evidências, ou hype e marketing disfarçados de notícia. Também fica só em “Descartado”.',
+};
+const POR_PAGINA = 30;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const slug = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, '-');
+const slug = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-');
 const nomeArea = a => AREAS[a] || (a ? a[0].toUpperCase() + a.slice(1) : '');
-const dataBR = d => d ? d.split('-').reverse().join('/') : '';
-const tagsDe = n => (n.meta.tags || []).filter(t => t !== n.meta.area);
+const dataBR = d => d ? String(d).split('-').reverse().join('/') : '';
+const dataLonga = d => { try { const s = new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return s[0].toUpperCase() + s.slice(1); } catch { return dataBR(d); } };
+const tagsDe = n => (n.meta.tags || []).filter(t => t !== n.meta.area && t !== 'dossie');
+const plural = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
+const lnk = {
+  n: id => '#/n/' + encodeURIComponent(id), e: id => '#/e/' + encodeURIComponent(id), d: id => '#/d/' + encodeURIComponent(id),
+  tag: t => '#/tag/' + encodeURIComponent(t), data: d => '#/data/' + encodeURIComponent(d), veredito: v => '#/veredito/' + slug(v),
+};
+
+// ---------- Dados ----------
+const limparCorpo = c => c.replace(/\r\n/g, '\n').replace(/^Edição:.*$/m, '').trim();
+function secaoMd(corpo, titulo) {
+  const m = corpo.match(new RegExp('(?:^|\\n)## ' + titulo + '[^\\n]*\\n([\\s\\S]*?)(?=\\n## |$)'));
+  return m ? m[1].trim() : '';
+}
+const introMd = corpo => corpo.split(/\n## /)[0].replace(/^# .*\n/, '').trim();
 
 const noticias = DADOS.noticias
-  .map(n => ({ ...n, busca: slug([n.meta.titulo, n.corpo, (n.meta.tags || []).join(' ')].join(' ')) }))
+  .filter(n => n.meta && n.meta.data)
+  .map(n => {
+    const corpo = limparCorpo(n.corpo);
+    const evid = secaoMd(corpo, 'Evidências');
+    const urls = [...evid.matchAll(/\]\((https?:[^)\s]+)\)/g)].map(m => m[1]);
+    const dominios = [...new Set(urls.map(u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean))];
+    const palavras = corpo.split(/\s+/).length;
+    return { ...n, corpo, nFontes: urls.length, dominios, leitura: Math.max(1, Math.round(palavras / 200)),
+      busca: slug([n.meta.titulo, n.corpo, (n.meta.tags || []).join(' ')].join(' ')) };
+  })
   .sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data))
     || ORDEM.indexOf(a.meta.veredito) - ORDEM.indexOf(b.meta.veredito)
     || (b.meta.confianca || 0) - (a.meta.confianca || 0));
 const porId = Object.fromEntries(noticias.map(n => [n.id, n]));
-const edicoes = DADOS.edicoes.sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
+const edicoes = DADOS.edicoes.filter(e => e.meta && e.meta.data).sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
 const edPorId = Object.fromEntries(edicoes.map(e => [e.id, e]));
 const dossies = (DADOS.dossies || []).sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
 const dosPorId = Object.fromEntries(dossies.map(d => [d.id, d]));
 
+const edicaoDaNoticia = n => {
+  const m = String(DADOS.noticias.find(x => x.id === n.id)?.corpo || '').match(/^Edição:\s*\[\[([^\]|]+)/m);
+  if (m && edPorId[m[1].trim()]) return edPorId[m[1].trim()];
+  return edicoes.find(e => e.meta.area === n.meta.area && e.meta.data === n.meta.data);
+};
+// Ordem editorial: a ordem dos [[links]] na nota da edição.
+function noticiasDaEdicao(e) {
+  const ids = [...e.corpo.matchAll(/\[\[([^\]|]+)/g)].map(m => m[1].trim()).filter(id => porId[id]);
+  const vistos = [...new Set(ids)].map(id => porId[id]);
+  const resto = noticias.filter(n => n.meta.area === e.meta.area && n.meta.data === e.meta.data && !vistos.includes(n));
+  return [...vistos, ...resto];
+}
+const descartadas = e => secaoMd(e.corpo, 'Descartado').split('\n').filter(l => /^\|/.test(l) && !/^\|\s*-/.test(l)).length - 1;
+
+// ---------- Markdown ----------
 function wikilinks(md) {
   return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, rotulo) => {
     id = id.trim();
-    if (porId[id]) return `[${rotulo || porId[id].meta.titulo}](#/n/${encodeURIComponent(id)})`;
-    if (dosPorId[id]) return `[${rotulo || dosPorId[id].meta.titulo}](#/d/${encodeURIComponent(id)})`;
-    if (edPorId[id]) return `[${rotulo || 'Edição ' + nomeArea(edPorId[id].meta.area) + ' de ' + dataBR(edPorId[id].meta.data)}](#/e/${encodeURIComponent(id)})`;
+    if (porId[id]) return `[${rotulo || porId[id].meta.titulo}](${lnk.n(id)})`;
+    if (dosPorId[id]) return `[${rotulo || dosPorId[id].meta.titulo}](${lnk.d(id)})`;
+    if (edPorId[id]) return `[${rotulo || 'Edição ' + nomeArea(edPorId[id].meta.area) + ' de ' + dataBR(edPorId[id].meta.data)}](${lnk.e(id)})`;
     return rotulo || id;
   });
 }
-
-function markdown(md) {
+function markdownEl(md) {
   md = wikilinks(md);
-  if (!window.marked || !window.DOMPurify) return `<pre style="white-space:pre-wrap">${esc(md)}</pre>`;
   const div = document.createElement('div');
+  if (!window.marked || !window.DOMPurify) { div.innerHTML = `<pre style="white-space:pre-wrap">${esc(md)}</pre>`; return div; }
   div.innerHTML = DOMPurify.sanitize(marked.parse(md));
   div.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
-  return div.innerHTML;
+  return div;
 }
+const markdown = md => markdownEl(md).innerHTML;
 
-function linhaFina(n) {
-  const p = n.corpo.split(/\n\s*\n/).find(t => t.trim() && !t.trim().startsWith('#')) || '';
-  const txt = p.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, '$2$1').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`>]/g, '').trim();
-  return txt.length > 240 ? txt.slice(0, 237).replace(/\s+\S*$/, '') + '…' : txt;
+function textoPlano(md) {
+  return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => b || a).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`>]/g, '').trim();
 }
+// Linha fina: frases inteiras até ~220 caracteres.
+function linhaFina(n, max = 220) {
+  const p = textoPlano(introMd(n.corpo).split(/\n\s*\n/).find(t => t.trim() && !t.trim().startsWith('**')) || '');
+  if (p.length <= max) return p;
+  // Fim de frase = pontuação + espaço + maiúscula ou número; assim "9,6." e "26.8.3" não quebram a frase.
+  const frases = p.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9"“(])/);
+  let out = '';
+  for (const f of frases) { if ((out + ' ' + f).trim().length > max) break; out = (out + ' ' + f).trim(); }
+  return out.trim() || p.slice(0, max - 3).replace(/\s+\S*$/, '') + '…';
+}
+const porQueImporta = n => { const m = n.corpo.match(/\*\*Por que importa:\*\*\s*([^\n]+)/); return m ? textoPlano(m[1]) : ''; };
 
-const selo = n => n.meta.veredito
-  ? `<span class="selo v-${slug(n.meta.veredito)}">${esc(n.meta.veredito)}${n.meta.confianca != null ? ' · ' + esc(n.meta.confianca) : ''}</span>${n.meta.contestado ? '<span class="selo v-exagerado">CONTESTADO</span>' : ''}`
-  : '';
-const chipsTags = n => tagsDe(n).map(t => `<a class="tag" href="#/tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join(' ');
+// ---------- Componentes ----------
+const vClasse = v => 'v-' + slug(v);
+function selo(n, comLink = true) {
+  if (!n.meta.veredito) return '';
+  const txt = esc(n.meta.veredito) + (n.meta.confianca != null ? ' · ' + esc(n.meta.confianca) : '');
+  const tit = esc(DESCRICAO[n.meta.veredito] || '') + (n.meta.confianca != null ? ' Confiança ' + esc(n.meta.confianca) + '/100.' : '');
+  const s = comLink ? `<a class="selo ${vClasse(n.meta.veredito)}" href="${lnk.veredito(n.meta.veredito)}" title="${tit}">${txt}</a>` : `<span class="selo ${vClasse(n.meta.veredito)}" title="${tit}">${txt}</span>`;
+  return s + (n.meta.contestado ? `<span class="selo v-exagerado" title="Os verificadores divergiram em dois níveis ou mais.">CONTESTADO</span>` : '');
+}
+const ponto = n => n.meta.veredito ? `<span class="ponto ${vClasse(n.meta.veredito)}" title="${esc(n.meta.veredito)} · ${esc(n.meta.confianca)}">${esc(n.meta.veredito)}</span>` : '';
+const chipsTags = (n, max = 3) => tagsDe(n).slice(0, max).map(t => `<a class="tag" href="${lnk.tag(t)}">#${esc(t)}</a>`).join('');
+const fontesTxt = n => n.nFontes ? `<span title="${esc(n.dominios.join(', '))}">${plural(n.nFontes, 'fonte', 'fontes')}</span>` : '';
+const checagemTxt = n => n.meta.checagem === 'dupla' ? '<span title="Verificador e cético, de forma independente">checagem dupla</span>' : n.meta.checagem === 'simples' ? '<span title="Só o verificador">checagem simples</span>' : '';
 
-function cartao(n, comLinhaFina = true) {
+function cartao(n, { linha = true, data = true, chapeuArea = false } = {}) {
+  const chapeu = chapeuArea ? nomeArea(n.meta.area) + (n.meta.secao ? ' · ' + n.meta.secao : '') : (n.meta.secao || nomeArea(n.meta.area));
   return `<div class="cartao">
-    <div class="chapeu">${esc(n.meta.secao || nomeArea(n.meta.area))}</div>
-    <h3><a href="#/n/${encodeURIComponent(n.id)}">${esc(n.meta.titulo || n.id)}</a></h3>
-    ${comLinhaFina ? `<p>${esc(linhaFina(n))}</p>` : ''}
-    <div class="rodape-cartao">${selo(n)}<span>${esc(dataBR(n.meta.data))}</span>${chipsTags(n)}</div>
+    <div class="chapeu">${esc(chapeu)}</div>
+    <h3><a href="${lnk.n(n.id)}">${esc(n.meta.titulo || n.id)}</a></h3>
+    ${linha ? `<p>${esc(linhaFina(n))}</p>` : ''}
+    <div class="rodape-cartao">${selo(n)}${fontesTxt(n)}${data ? `<span>${esc(dataBR(n.meta.data))}</span>` : ''}${chipsTags(n, 2)}</div>
   </div>`;
+}
+
+function contaVereditos(lista) {
+  const c = {};
+  lista.forEach(n => { if (n.meta.veredito) c[n.meta.veredito] = (c[n.meta.veredito] || 0) + 1; });
+  return ORDEM.filter(v => c[v]).map(v => [v, c[v]]);
+}
+function barraVereditos(lista, { legenda = true } = {}) {
+  const cont = contaVereditos(lista);
+  const tot = cont.reduce((s, [, q]) => s + q, 0);
+  if (!tot) return '';
+  const desc = cont.map(([v, q]) => `${q} ${v.toLowerCase()}`).join(', ');
+  return `<div class="barra" role="img" aria-label="Vereditos: ${esc(desc)}">${cont.map(([v, q]) => `<span class="b-${slug(v)}" style="width:${(q / tot * 100).toFixed(2)}%" title="${esc(v)}: ${q}"></span>`).join('')}</div>`
+    + (legenda ? `<div class="legenda">${cont.map(([v, q]) => `<a href="${lnk.veredito(v)}"><i class="b-${slug(v)}" style="background:var(--v-${slug(v)})"></i>${esc(v.toLowerCase())} ${q}</a>`).join('')}</div>` : '');
 }
 
 function contarTags(lista) {
@@ -188,122 +457,346 @@ function contarTags(lista) {
   lista.forEach(n => tagsDe(n).forEach(t => c[t] = (c[t] || 0) + 1));
   return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
-const nuvem = lista => `<div class="nuvem">${contarTags(lista).map(([t, q]) => `<a href="#/tag/${encodeURIComponent(t)}">#${esc(t)} <small>${q}</small></a>`).join('')}</div>`;
+const nuvem = (lista, max = Infinity) => `<div class="nuvem">${contarTags(lista).slice(0, max).map(([t, q]) => `<a href="${lnk.tag(t)}">#${esc(t)} <small>${q}</small></a>`).join('')}</div>`;
 
-function secao(nota, titulo) {
-  const m = nota.corpo.replace(/\r\n/g, '\n').match(new RegExp('## ' + titulo + '\\n([\\s\\S]*?)(\\n## |$)'));
-  return m ? markdown(m[1]) : '';
+// Última edição de cada área checada, na ordem editorial da própria edição.
+function blocosHoje() {
+  return AREAS_CHECADAS.map(a => {
+    const e = edicoes.find(x => x.meta.area === a);
+    const ultimaData = noticias.find(n => n.meta.area === a)?.meta.data;
+    if (e && e.meta.data >= (ultimaData || '')) return { a, e, lista: noticiasDaEdicao(e) };
+    return ultimaData ? { a, e: null, lista: noticias.filter(n => n.meta.area === a && n.meta.data === ultimaData) } : null;
+  }).filter(b => b && b.lista.length);
 }
-const secaoDestaques = e => secao(e, 'Destaques');
 
-function cartaoDossie(d) {
-  return `<div class="cartao">
-    <div class="chapeu">Dossiê · ${esc(nomeArea(d.meta.area))}</div>
-    <h3><a href="#/d/${encodeURIComponent(d.id)}">${esc(d.meta.titulo || d.id)}</a></h3>
-    <div class="destaques" style="font-size:15px">${secao(d, 'Em 30 segundos')}</div>
-    <div class="rodape-cartao"><span>${esc(dataBR(d.meta.data))}</span>${chipsTags(d)}</div>
-  </div>`;
+// Partes de uma notícia: abertura (antes do primeiro ##), evidências numeradas, ressalvas e o resto.
+function partesNoticia(n) {
+  const abertura = markdownEl(introMd(n.corpo));
+  abertura.querySelectorAll('p').forEach(p => {
+    const forte = p.querySelector('strong');
+    const t = p.textContent.trim();
+    if (forte && p.firstChild === forte && /^Por que importa/.test(forte.textContent)) p.className = 'pqi';
+    else if (forte && p.firstChild === forte && /^Contestado/.test(forte.textContent)) p.className = 'contestado-txt';
+    else if (/^Opinião externa:/.test(t)) p.className = 'opiniao';
+  });
+  const evid = markdownEl(secaoMd(n.corpo, 'Evidências'));
+  evid.querySelectorAll('ul').forEach(ul => { const ol = document.createElement('ol'); ol.innerHTML = ul.innerHTML; ul.replaceWith(ol); });
+  evid.querySelectorAll('li').forEach(li => {
+    const a = li.querySelector('a[href^="http"]');
+    if (a) { try { li.insertAdjacentHTML('beforeend', `<span class="dominio">${esc(new URL(a.href).hostname.replace(/^www\./, ''))}</span>`); } catch {} }
+  });
+  const flags = secaoMd(n.corpo, 'Red flags');
+  const outras = n.corpo.split(/\n(?=## )/).slice(1).filter(s => !/^## (Evidências|Red flags)/.test(s)).join('\n');
+  return { abertura, evid, flags, outras };
 }
+
+// Abas por área no fim da capa: cada notícia abre ali mesmo, sem trocar de página.
+let abaAtual = null;
+function abasArea() {
+  const blocos = blocosHoje();
+  const radar = edicoes.find(e => e.meta.area === 'darkweb');
+  const tabs = [...blocos.map(b => ({ k: b.a, rot: nomeArea(b.a), q: b.lista.length, b })), ...(radar ? [{ k: 'darkweb', rot: 'Radar', q: null, radar }] : [])];
+  if (!tabs.length) return '';
+  if (!tabs.some(t => t.k === abaAtual)) abaAtual = tabs[0].k;
+  const t = tabs.find(x => x.k === abaAtual);
+  let painel;
+  if (t.radar) {
+    painel = `<p class="aviso-radar"><strong>Radar, não checagem.</strong> Tudo aqui é alegação de criminosos ou relato de empresas de inteligência de ameaças.</p>
+      <div class="corpo">${markdown(t.radar.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, ''))}</div>`;
+  } else {
+    painel = t.b.lista.map(n => {
+      const p = partesNoticia(n);
+      return `<details class="ac-item"><summary>
+        <span class="chapeu">${esc(n.meta.secao || nomeArea(n.meta.area))}</span>
+        <span class="ac-tit">${esc(n.meta.titulo)}</span>
+        <span class="rodape-cartao">${selo(n, false)}${fontesTxt(n)}${checagemTxt(n)}</span></summary>
+        <div class="ac-corpo corpo">${p.abertura.innerHTML}
+          ${p.evid.textContent.trim() ? `<div class="evidencias"><h4>Evidências</h4>${p.evid.innerHTML}</div>` : ''}
+          ${p.flags ? `<div class="ressalvas"><h2>Ressalvas (red flags)</h2>${markdown(p.flags)}</div>` : ''}
+          <p class="meta-txt" style="margin-top:12px"><a href="${lnk.n(n.id)}">Abrir como página</a> · ${n.leitura} min de leitura</p></div></details>`;
+    }).join('') + (t.b.e ? `<p class="ab-fim"><a class="tag" href="${lnk.e(t.b.e.id)}">Edição completa de ${esc(t.rot)} →</a></p>` : '');
+  }
+  return `<section class="abas-area" id="abas-area" aria-labelledby="abas-titulo">
+    <h2 id="abas-titulo">Todas as notícias de hoje por área</h2>
+    <p class="meta-txt">Toque numa notícia para ler o texto, as evidências e as ressalvas sem sair da capa.</p>
+    <div class="ab-lista" role="tablist" aria-label="Áreas">${tabs.map(x => `<button type="button" role="tab" id="aba-${x.k}" aria-controls="painel-aba" aria-selected="${x.k === abaAtual}" tabindex="${x.k === abaAtual ? 0 : -1}" data-aba="${x.k}">${esc(x.rot)}${x.q != null ? `<small>${x.q}</small>` : ''}</button>`).join('')}</div>
+    <div class="ab-painel${t.radar ? '' : ' ab-grade'}" id="painel-aba" role="tabpanel" aria-labelledby="aba-${abaAtual}">${painel}</div>
+  </section>`;
+}
+function trocarAba(k) {
+  abaAtual = k;
+  const sec = document.getElementById('abas-area');
+  if (!sec) return;
+  sec.outerHTML = abasArea();
+  document.getElementById('aba-' + k)?.focus();
+}
+
+// ---------- Telas ----------
+let limite = POR_PAGINA;
 
 const telas = {
   inicio() {
-    if (!noticias.length) return '<p class="vazio">O cofre ainda não tem notícias. Rode <code>/elementar</code>.</p>';
-    // Primeira página: as notícias da edição mais recente de cada área.
-    const ultima = {};
-    noticias.forEach(n => { if (!ultima[n.meta.area] || n.meta.data > ultima[n.meta.area]) ultima[n.meta.area] = n.meta.data; });
-    const capa = noticias.filter(n => n.meta.data === ultima[n.meta.area]);
-    const [lider, ...resto] = capa;
-    // Última edição de cada área, inclusive as de modo radar, que não têm notícias.
-    const eds = edicoes.filter((e, i) => edicoes.findIndex(x => x.meta.area === e.meta.area) === i);
-    const anteriores = noticias.filter(n => !capa.includes(n)).slice(0, 8);
-    return `<div class="primeira">
-      <div class="principal">
-        <div class="manchete">
-          <div class="chapeu">${esc(lider.meta.secao || nomeArea(lider.meta.area))}</div>
-          <h2><a href="#/n/${encodeURIComponent(lider.id)}">${esc(lider.meta.titulo)}</a></h2>
-          <p class="linha-fina">${esc(linhaFina(lider))}</p>
-          <div class="rodape-cartao">${selo(lider)}<span>${esc(dataBR(lider.meta.data))}</span>${chipsTags(lider)}</div>
-        </div>
-        <div class="grade">${resto.map(n => cartao(n)).join('')}</div>
-        ${anteriores.length ? `<h3 class="secao-titulo" style="margin-top:28px">Edições anteriores</h3><div class="grade">${anteriores.map(n => cartao(n, false)).join('')}</div>` : ''}
-      </div>
-      <aside class="lateral">
-        ${eds.map(e => `<section><h3>Destaques · ${esc(nomeArea(e.meta.area))}</h3><div class="destaques">${secaoDestaques(e)}<a class="tag" href="#/e/${encodeURIComponent(e.id)}">Ver edição completa →</a></div></section>`).join('')}
-        ${dossies.length ? `<section><h3>Dossiês</h3>${dossies.slice(0, 3).map(d => `<p style="margin:0 0 10px;font-size:15px"><a href="#/d/${encodeURIComponent(d.id)}">${esc(d.meta.titulo)}</a></p>`).join('')}</section>` : ''}
-        <section><h3>Assuntos</h3>${nuvem(noticias)}</section>
-      </aside>
+    if (!noticias.length) return { titulo: '', html: '<p class="vazio">O cofre ainda não tem notícias. Rode <code>/elementar</code>.</p>' };
+    const blocos = blocosHoje();
+    const capa = blocos.flatMap(b => b.lista);
+    const diaCapa = capa.map(n => n.meta.data).sort().pop();
+    const desc = blocos.reduce((s, b) => s + (b.e ? Math.max(0, descartadas(b.e)) : 0), 0);
+    const radar = edicoes.find(e => e.meta.area === 'darkweb');
+    const estreito = matchMedia('(max-width: 900px)').matches;
+
+    const resumo = `<div class="resumo">
+      <div><div class="dia">${esc(dataLonga(diaCapa))}</div>
+      <div class="numeros">${plural(capa.length, 'história checada', 'histórias checadas')} em ${plural(blocos.length, 'área', 'áreas')}${desc ? ` · ${plural(desc, 'descartada', 'descartadas')}` : ''} · <a href="#/metodo">como checamos</a></div></div>
+      <div class="barra-wrap">${barraVereditos(capa)}</div>
     </div>`;
+
+    const minuto = `<div class="minuto" aria-label="O dia em 1 minuto">${blocos.map((b, i) => {
+      const itens = b.e ? secaoMd(b.e.corpo, 'Destaques').split('\n').filter(l => /^\s*[-*] /.test(l)).map(l => l.replace(/^\s*[-*] /, '')) : [];
+      if (!itens.length) return '';
+      return `<details ${!estreito || i === 0 ? 'open' : ''}><summary>${esc(nomeArea(b.a))} em 1 minuto</summary>
+        <ul>${itens.map(t => `<li>${markdown(t).replace(/^<p>|<\/p>\s*$/g, '')}</li>`).join('')}</ul></details>`;
+    }).join('')}</div>`;
+
+    const secoes = blocos.map(b => {
+      const [lider, ...resto] = b.lista;
+      const grade = resto.slice(0, 4), demais = resto.slice(4);
+      const pqi = porQueImporta(lider);
+      const dataBloco = b.e ? b.e.meta.data : lider.meta.data;
+      return `<section class="bloco-area" aria-labelledby="sec-${b.a}">
+        <div class="cab-area"><h2 id="sec-${b.a}"><a href="#/area/${b.a}">${esc(nomeArea(b.a))}</a></h2>
+          <span class="meta-txt">${plural(b.lista.length, 'história', 'histórias')} · ${esc(dataBR(dataBloco))}${b.e ? ` · <a href="${lnk.e(b.e.id)}">edição completa →</a>` : ''}</span></div>
+        ${barraVereditos(b.lista, { legenda: false })}
+        <div class="manchete" style="margin-top:14px">
+          <div class="chapeu">${esc(lider.meta.secao || nomeArea(lider.meta.area))}</div>
+          <h3><a href="${lnk.n(lider.id)}">${esc(lider.meta.titulo)}</a></h3>
+          <p class="linha-fina">${esc(linhaFina(lider, 260))}</p>
+          ${pqi ? `<p class="pqi-curto"><strong>Por que importa:</strong> ${esc(pqi)}</p>` : ''}
+          <div class="rodape-cartao">${selo(lider)}${fontesTxt(lider)}${checagemTxt(lider)}${chipsTags(lider)}</div>
+        </div>
+        ${grade.length ? `<div class="grade">${grade.map(n => cartao(n, { data: false })).join('')}</div>` : ''}
+        ${demais.length ? `<ul class="manchetes">${demais.map(n => `<li>${ponto(n)}<a href="${lnk.n(n.id)}">${esc(n.meta.titulo)}</a></li>`).join('')}</ul>` : ''}
+      </section>`;
+    }).join('');
+
+    const datasAnt = [...new Set(noticias.map(n => n.meta.data))].filter(d => d < diaCapa).slice(0, 6);
+    const lateral = `<aside class="lateral" aria-label="Mais">
+      ${radar ? `<section class="radar"><span class="etiqueta">Radar · sem checagem</span>
+        <h3><a href="${lnk.e(radar.id)}" style="text-decoration:none">Submundo do cibercrime</a></h3>
+        <div class="meta-txt">${esc(dataBR(radar.meta.data))} · alegações de criminosos e de empresas de inteligência de ameaças, não confirmadas</div>
+        <ul>${secaoMd(radar.corpo, 'Destaques').split('\n').filter(l => /^\s*[-*] /.test(l)).slice(0, 3).map(l => `<li>${markdown(l.replace(/^\s*[-*] /, '')).replace(/^<p>|<\/p>\s*$/g, '')}</li>`).join('')}</ul>
+        <a class="tag" href="${lnk.e(radar.id)}">Radar completo →</a></section>` : ''}
+      <section><h3 class="secao-titulo">Como ler os selos</h3><ul class="legenda-selos">
+        ${ORDEM.slice(0, 3).map(v => `<li><a class="selo ${vClasse(v)}" href="${lnk.veredito(v)}">${esc(v)}</a> ${esc(DESCRICAO[v])}</li>`).join('')}
+        <li class="meta-txt">O número ao lado é a confiança, de 0 a 100. <a href="#/metodo">Método completo</a></li></ul></section>
+      ${dossies.length ? `<section><h3 class="secao-titulo">Dossiês</h3><ul class="lista-simples">${dossies.slice(0, 4).map(d => `<li><a href="${lnk.d(d.id)}">${esc(d.meta.titulo)}</a> <span class="meta-txt">${esc(dataBR(d.meta.data))}</span></li>`).join('')}</ul></section>` : ''}
+      <section><h3 class="secao-titulo">Assuntos de hoje</h3>${nuvem(capa, 18)}</section>
+      ${datasAnt.length ? `<section><h3 class="secao-titulo">Edições anteriores</h3><ul class="lista-simples">${datasAnt.map(d => `<li><a href="${lnk.data(d)}">${esc(dataLonga(d))}</a> <span class="meta-txt">${noticias.filter(n => n.meta.data === d).length}</span></li>`).join('')}</ul><p><a class="tag" href="#/arquivo">Arquivo completo →</a></p></section>` : ''}
+    </aside>`;
+
+    return { titulo: '', html: resumo + minuto + `<div class="capa"><div class="principal">${secoes}</div>${lateral}</div>` + abasArea() };
   },
-  lista(titulo, lista, extra = '') {
-    return `<h2 class="secao-titulo" style="margin-top:22px">${titulo}</h2>${extra}
-      <div class="lista">${lista.length ? lista.map(n => cartao(n)).join('') : '<p class="vazio">Nada por aqui.</p>'}</div>`;
+
+  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false } = {}) {
+    const v = new URLSearchParams(location.hash.split('?')[1] || '').get('v');
+    const cont = contaVereditos(lista);
+    const filtrada = v ? lista.filter(n => slug(n.meta.veredito) === v) : lista;
+    const visiveis = filtrada.slice(0, limite);
+    const filtros = filtrar && cont.length > 1 ? `<div class="filtros" aria-label="Filtrar por veredito">
+      <a href="${base}" aria-current="${!v}">Todas ${lista.length}</a>
+      ${cont.map(([vv, q]) => `<a href="${base}?v=${slug(vv)}" aria-current="${v === slug(vv)}">${esc(vv.toLowerCase())} ${q}</a>`).join('')}</div>` : '';
+    let corpo = '', diaAnt = null;
+    for (const n of visiveis) {
+      if (agrupar && n.meta.data !== diaAnt) { corpo += `<h2 class="dia-titulo">${esc(dataLonga(n.meta.data))}</h2>`; diaAnt = n.meta.data; }
+      corpo += cartao(n, { data: !agrupar, chapeuArea });
+    }
+    const resta = filtrada.length - visiveis.length;
+    return { titulo, html: `<h1 class="pagina">${esc(titulo)}</h1>${intro}${filtros}
+      <div class="lista">${visiveis.length ? corpo : '<p class="vazio">Nada por aqui.</p>'}
+      ${resta > 0 ? `<button class="mais" type="button" data-mais>Mostrar mais ${Math.min(resta, POR_PAGINA)} de ${resta}</button>` : ''}</div>` };
   },
+
   area(a) {
+    if (!AREAS[a]) return null;
+    const eds = edicoes.filter(e => e.meta.area === a);
     const lista = noticias.filter(n => n.meta.area === a);
-    const eds = edicoes.filter(e => e.meta.area === a).slice(0, 14);
-    const extra = (eds.length ? `<div class="rodape-cartao" style="margin-bottom:12px">${eds.map(e => `<a class="tag" href="#/e/${encodeURIComponent(e.id)}">Edição de ${esc(dataBR(e.meta.data))}</a>`).join(' · ')}</div>` : '')
-      + (lista.length ? `<div style="margin-bottom:12px">${nuvem(lista)}</div>` : '');
-    return telas.lista(esc(nomeArea(a)), lista, extra);
+    if (a === 'darkweb' || !lista.length) {
+      return { titulo: nomeArea(a), html: `<h1 class="pagina">${esc(nomeArea(a))}</h1>
+        ${a === 'darkweb' ? '<p class="aviso-radar"><strong>Radar, não checagem.</strong> Tudo aqui é alegação de criminosos ou relato de empresas de inteligência de ameaças. Sem nomes de vítimas e sem acesso a Tor.</p>' : ''}
+        <div class="lista">${eds.map(e => `<div class="cartao"><div class="chapeu">${esc(dataLonga(e.meta.data))}</div>
+          <h3><a href="${lnk.e(e.id)}">Radar de ${esc(dataBR(e.meta.data))}</a></h3>
+          <p>${esc(textoPlano(secaoMd(e.corpo, 'Destaques').split('\n').find(l => /^\s*[-*] /.test(l))?.replace(/^\s*[-*] /, '') || ''))}</p></div>`).join('') || '<p class="vazio">Nenhuma edição ainda.</p>'}</div>` };
+    }
+    const intro = `<p class="meta-txt">${plural(lista.length, 'notícia', 'notícias')} em ${plural(eds.length, 'edição', 'edições')}. Últimas edições: ${eds.slice(0, 7).map(e => `<a href="${lnk.e(e.id)}">${esc(dataBR(e.meta.data))}</a>`).join(' · ')}</p>
+      <details style="margin:8px 0"><summary class="meta-txt" style="cursor:pointer">Assuntos de ${esc(nomeArea(a))}</summary><div style="margin-top:8px">${nuvem(lista, 40)}</div></details>`;
+    return telas.lista(nomeArea(a), lista, { intro, base: '#/area/' + a });
   },
-  tag: t => telas.lista('#' + esc(t), noticias.filter(n => (n.meta.tags || []).includes(t))),
-  data: d => telas.lista('Notícias de ' + esc(dataBR(d)), noticias.filter(n => n.meta.data === d)),
+  tag: t => telas.lista('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), { base: lnk.tag(t), chapeuArea: true }),
+  data: d => telas.lista(dataLonga(d), noticias.filter(n => n.meta.data === d), { base: lnk.data(d), agrupar: false, chapeuArea: true,
+    intro: `<p class="meta-txt">Edições do dia: ${edicoes.filter(e => e.meta.data === d).map(e => `<a href="${lnk.e(e.id)}">${esc(nomeArea(e.meta.area))}</a>`).join(' · ') || 'nenhuma'}</p>` }),
+  veredito(v) {
+    const nome = ORDEM.find(x => slug(x) === v);
+    if (!nome) return null;
+    return telas.lista('Veredito: ' + nome.toLowerCase(), noticias.filter(n => n.meta.veredito === nome), { base: lnk.veredito(nome), filtrar: false, chapeuArea: true,
+      intro: `<p>${esc(DESCRICAO[nome])} <a class="meta-txt" href="#/metodo">Como checamos</a></p>` });
+  },
   busca(q) {
-    const termos = slug(q).split(/\s+/).filter(Boolean);
-    return telas.lista(`Busca: “${esc(q)}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))));
+    const termos = slug(q).split(/-|\s+/).filter(Boolean);
+    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true });
   },
-  tags: () => `<h2 class="secao-titulo" style="margin-top:22px">Todos os assuntos</h2>${nuvem(noticias)}`,
+  tags: () => ({ titulo: 'Assuntos', html: `<h1 class="pagina">Assuntos</h1><p class="meta-txt">Todas as tags, da mais usada para a menos usada.</p>${nuvem(noticias)}` }),
   arquivo() {
     const datas = [...new Set([...noticias.map(n => n.meta.data), ...edicoes.map(e => e.meta.data)])].sort().reverse();
-    return `<h2 class="secao-titulo" style="margin-top:22px">Arquivo</h2><div class="lista">${datas.map(d => `
-      <div class="cartao"><h3><a href="#/data/${esc(d)}">${esc(dataBR(d))}</a></h3>
-      <div class="rodape-cartao">${edicoes.filter(e => e.meta.data === d).map(e => `<a class="tag" href="#/e/${encodeURIComponent(e.id)}">Edição ${esc(nomeArea(e.meta.area))}</a>`).join(' · ')}
-      <span>${noticias.filter(n => n.meta.data === d).length} notícias</span></div></div>`).join('')}</div>`;
+    return { titulo: 'Arquivo', html: `<h1 class="pagina">Arquivo</h1><div class="lista">${datas.map(d => {
+      const doDia = noticias.filter(n => n.meta.data === d);
+      return `<div class="cartao"><h3><a href="${lnk.data(d)}">${esc(dataLonga(d))}</a></h3>
+        <div class="rodape-cartao" style="margin-bottom:8px"><span>${plural(doDia.length, 'notícia', 'notícias')}</span>${edicoes.filter(e => e.meta.data === d).map(e => `<a class="tag" href="${lnk.e(e.id)}">Edição ${esc(nomeArea(e.meta.area))}</a>`).join('')}</div>
+        ${barraVereditos(doDia, { legenda: false })}</div>`;
+    }).join('')}</div>` };
   },
+
   noticia(id) {
     const n = porId[id];
-    if (!n) return '<p class="vazio">Notícia não encontrada.</p>';
-    return `<article class="materia">
-      <div class="chapeu">${esc(nomeArea(n.meta.area))}${n.meta.secao ? ' · ' + esc(n.meta.secao) : ''}</div>
+    if (!n) return null;
+    const ed = edicaoDaNoticia(n);
+    const { abertura, evid, flags, outras } = partesNoticia(n);
+
+    const v = n.meta.veredito;
+    const conf = n.meta.confianca;
+    const fatos = [
+      n.meta.checagem === 'dupla' ? 'Checagem dupla: verificador e cético analisaram a história de forma independente.' : n.meta.checagem === 'simples' ? 'Checagem simples: só o verificador analisou a história.' : '',
+      n.nFontes ? `${plural(n.nFontes, 'fonte', 'fontes')} de ${plural(n.dominios.length, 'site', 'sites')} diferentes.` : '',
+      n.meta.contestado ? 'Contestado: os verificadores divergiram em dois níveis ou mais. Ficou o veredito pior.' : '',
+    ].filter(Boolean);
+    const caixa = v ? `<div class="veredito-box ${vClasse(v)}" style="--vcor:var(--v-${slug(v)})" role="note" aria-label="Veredito da checagem">
+      <div><div class="vb-rotulo">Veredito</div><div class="vb-veredito">${esc(v)}</div></div>
+      ${conf != null ? `<div class="vb-conf">Confiança <span class="medidor" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, conf))}%"></span></span><strong>${esc(conf)}</strong>/100</div>` : '<div></div>'}
+      <ul>${[DESCRICAO[v], ...fatos].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <div class="vb-link"><a href="#/metodo">Como checamos</a> · texto escrito por agentes de IA a partir das fontes listadas</div>
+    </div>` : '';
+
+    const mesmaEd = (ed ? noticiasDaEdicao(ed) : noticias.filter(x => x.meta.area === n.meta.area && x.meta.data === n.meta.data)).filter(x => x !== n).slice(0, 6);
+    const tagRel = tagsDe(n).map(t => [t, noticias.filter(x => x !== n && !mesmaEd.includes(x) && (x.meta.tags || []).includes(t))]).filter(([, l]) => l.length).sort((a, b) => a[1].length - b[1].length)[0];
+    const item = x => `<li>${ponto(x)}<a href="${lnk.n(x.id)}">${esc(x.meta.titulo)}</a> <span class="meta-txt">${esc(dataBR(x.meta.data))}</span></li>`;
+
+    return { titulo: n.meta.titulo, html: `<article class="materia materia-wrap">
+      <header class="m-cab"><div class="trilha"><a href="#/area/${esc(n.meta.area)}">${esc(nomeArea(n.meta.area))}</a>${ed ? ` › <a href="${lnk.e(ed.id)}">Edição de ${esc(dataBR(ed.meta.data))}</a>` : ''}</div>
+      <div class="chapeu">${esc(n.meta.secao || nomeArea(n.meta.area))}</div>
       <h1>${esc(n.meta.titulo)}</h1>
-      <div class="meta-materia">${selo(n)}<a class="tag" href="#/data/${esc(n.meta.data)}">${esc(dataBR(n.meta.data))}</a>${chipsTags(n)}</div>
-      <div class="corpo">${markdown(n.corpo)}</div>
-    </article>`;
+      <div class="meta-materia"><a class="tag" href="${lnk.data(n.meta.data)}">${esc(dataLonga(n.meta.data))}</a><span>${n.leitura} min de leitura</span>${n.nFontes ? `<button type="button" data-ir="evidencias">Ver as ${n.nFontes} fontes ↓</button>` : ''}</div></header>
+      ${caixa}
+      <div class="corpo m-corpo">
+        <div class="abertura">${abertura.innerHTML}</div>
+        ${outras ? markdown(outras) : ''}
+        ${evid.textContent.trim() ? `<section class="evidencias" id="evidencias" tabindex="-1"><h2>Evidências</h2>${evid.innerHTML}</section>` : ''}
+        ${flags ? `<section class="ressalvas"><h2>Ressalvas (red flags)</h2>${markdown(flags)}</section>` : ''}
+      </div>
+      <div class="rodape-cartao m-tags" style="margin-top:18px">${chipsTags(n, 10)}</div>
+    <aside class="relacionadas" aria-label="Relacionadas">
+      ${mesmaEd.length ? `<section><h2 class="secao-titulo">Da mesma edição</h2><ul>${mesmaEd.map(item).join('')}</ul>${ed ? `<p><a class="tag" href="${lnk.e(ed.id)}">Edição completa →</a></p>` : ''}</section>` : ''}
+      ${tagRel ? `<section><h2 class="secao-titulo">Mais sobre #${esc(tagRel[0])}</h2><ul>${tagRel[1].slice(0, 6).map(item).join('')}</ul><p><a class="tag" href="${lnk.tag(tagRel[0])}">Todas →</a></p></section>` : ''}
+    </aside></article>` };
   },
-  dossies: () => `<h2 class="secao-titulo" style="margin-top:22px">Dossiês</h2>
-    <p style="color:var(--tinta-2);margin-top:0">Pesquisas direcionadas sobre um tema, com fontes primárias e revisão cética.</p>
-    <div class="lista">${dossies.length ? dossies.map(cartaoDossie).join('') : '<p class="vazio">Nenhum dossiê ainda.</p>'}</div>`,
+
+  dossies: () => ({ titulo: 'Dossiês', html: `<h1 class="pagina">Dossiês</h1>
+    <p class="meta-txt">Estudos aprofundados sobre um tema, com fontes primárias e revisão cética.</p>
+    <div class="lista">${dossies.length ? dossies.map(d => `<div class="cartao">
+      <div class="chapeu">Dossiê · ${esc(nomeArea(d.meta.area))}</div>
+      <h3><a href="${lnk.d(d.id)}">${esc(d.meta.titulo || d.id)}</a></h3>
+      <div style="font-size:15px">${markdown(secaoMd(d.corpo.replace(/\r\n/g, '\n'), 'Em 30 segundos'))}</div>
+      <div class="rodape-cartao"><span>${esc(dataBR(d.meta.data))}</span>${chipsTags(d, 5)}</div></div>`).join('') : '<p class="vazio">Nenhum dossiê ainda.</p>'}</div>` }),
   dossie(id) {
     const d = dosPorId[id];
-    if (!d) return '<p class="vazio">Dossiê não encontrado.</p>';
-    return `<article class="materia">
+    if (!d) return null;
+    const corpo = d.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, '');
+    const indice = [...corpo.matchAll(/^## (.+)$/gm)].map(m => m[1]);
+    const el = markdownEl(corpo);
+    el.querySelectorAll('h2').forEach((h, i) => { h.id = 'sec-' + i; h.tabIndex = -1; });
+    return { titulo: d.meta.titulo, html: `<article class="materia${indice.length > 3 ? ' dossie-wrap' : ''}">
+      <header class="m-cab"><div class="trilha"><a href="#/dossies">Dossiês</a></div>
       <div class="chapeu">Dossiê · ${esc(nomeArea(d.meta.area))}</div>
       <h1>${esc(d.meta.titulo)}</h1>
-      <div class="meta-materia"><span>${esc(dataBR(d.meta.data))}</span>${chipsTags(d)}</div>
-      <div class="corpo">${markdown(d.corpo.replace(/^# .*\r?\n/, ''))}</div>
-    </article>`;
+      <div class="meta-materia"><span>${esc(dataLonga(d.meta.data))}</span><span>${Math.max(1, Math.round(corpo.split(/\s+/).length / 200))} min de leitura</span>${chipsTags(d, 6)}</div></header>
+      ${indice.length > 3 ? `<div class="indice" role="navigation" aria-label="Neste dossiê" style="margin-bottom:20px"><h2 class="secao-titulo">Neste dossiê</h2><ol class="meta-txt">${indice.map((t, i) => `<li><button type="button" data-ir="sec-${i}">${esc(textoPlano(t))}</button></li>`).join('')}</ol></div>` : ''}
+      <div class="corpo">${el.innerHTML}</div>
+    </article>` };
   },
   edicao(id) {
     const e = edPorId[id];
-    if (!e) return '<p class="vazio">Edição não encontrada.</p>';
-    return `<article class="materia"><div class="chapeu">Edição ${esc(nomeArea(e.meta.area))}</div><div class="corpo">${markdown(e.corpo)}</div></article>`;
+    if (!e) return null;
+    const lista = noticiasDaEdicao(e);
+    const corpo = e.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, '');
+    return { titulo: `Edição ${nomeArea(e.meta.area)} de ${dataBR(e.meta.data)}`, html: `<article class="materia">
+      <div class="trilha"><a href="#/area/${esc(e.meta.area)}">${esc(nomeArea(e.meta.area))}</a> › <a href="${lnk.data(e.meta.data)}">${esc(dataBR(e.meta.data))}</a></div>
+      <div class="chapeu">${e.meta.area === 'darkweb' ? 'Radar · sem checagem' : 'Edição'}</div>
+      <h1>${esc(nomeArea(e.meta.area))}: ${esc(dataLonga(e.meta.data))}</h1>
+      ${e.meta.area === 'darkweb' ? '<p class="aviso-radar"><strong>Radar, não checagem.</strong> Tudo aqui é alegação de criminosos ou relato de empresas de inteligência de ameaças.</p>' : ''}
+      ${lista.length ? `<div style="margin-bottom:18px">${barraVereditos(lista)}</div>` : ''}
+      <div class="corpo">${markdown(corpo)}</div>
+    </article>` };
   },
+  metodo: () => ({ titulo: 'Como checamos', html: `<article class="materia metodo">
+    <h1>Como checamos</h1>
+    <p>O Dr. Watsonews é um briefing diário montado por agentes de IA. Eles leem os feeds de cada área, descartam o que já saiu e verificam cada história antes de publicar. Os textos são escritos pelos agentes a partir das fontes listadas em cada notícia. Confira sempre as evidências: a máquina também erra.</p>
+    <h2 class="secao-titulo" style="margin-top:26px">As etapas</h2>
+    <dl>
+      <dt>Triagem</dt><dd>Agrupa a mesma história contada por vários veículos, tira o que está fora do escopo e marca o risco de cada uma.</dd>
+      <dt>Verificador</dt><dd>Segue as citações até a fonte primária (advisory do fabricante, paper, Diário Oficial, página da proposição) e procura ao menos uma corroboração independente.</dd>
+      <dt>Cético</dt><dd>Entra nas histórias de risco alto ou que o verificador não confirmou. Procura hype, manipulação e marketing disfarçado de notícia, sem ver o parecer do verificador.</dd>
+      <dt>Consenso</dt><dd>Se os dois concordam, esse é o veredito. Se divergem, fica o pior. Se divergem em dois níveis ou mais, a notícia sai marcada como <strong>contestada</strong>.</dd>
+    </dl>
+    <h2 class="secao-titulo" style="margin-top:26px">Os vereditos</h2>
+    <dl>${ORDEM.map(v => `<dt><span class="selo ${vClasse(v)}">${esc(v)}</span></dt><dd>${esc(DESCRICAO[v])}</dd>`).join('')}</dl>
+    <h2 class="secao-titulo" style="margin-top:26px">A nota de confiança</h2>
+    <p>De 0 a 100, é a média das confianças dos verificadores, menos 15 pontos quando a história é contestada. <strong>Checagem simples</strong> quer dizer que só o verificador analisou, o que acontece quando a fonte primária confirma os fatos. <strong>Checagem dupla</strong>: verificador e cético analisaram de forma independente.</p>
+    <h2 class="secao-titulo" style="margin-top:26px">Manchetes</h2>
+    <p>O veredito julga os fatos, não a manchete. Quando a manchete original exagera um fato verdadeiro, ela é reescrita e o exagero vira uma ressalva (red flag) na notícia.</p>
+    <h2 class="secao-titulo" style="margin-top:26px">Radar dark web</h2>
+    <p>O radar não é checado. Reúne o que rastreadores de ransomware e empresas de inteligência de ameaças publicam na web comum, sem acesso a Tor, sem nomes de vítimas e sem links para vazamentos.</p>
+  </article>` }),
 };
 
+// ---------- Roteamento ----------
+let rotaAnterior = '';
 function rotear() {
-  const [rota, ...resto] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
+  const hash = location.hash.replace(/^#\/?/, '');
+  const [caminho] = hash.split('?');
+  const [rota, ...resto] = caminho.split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });
   const arg = resto.join('/');
-  const html = {
+  if (caminho !== rotaAnterior.split('?')[0]) limite = POR_PAGINA;
+  const tela = {
     '': () => telas.inicio(), area: () => telas.area(arg), tag: () => telas.tag(arg), data: () => telas.data(arg),
-    busca: () => telas.busca(arg), tags: () => telas.tags(), arquivo: () => telas.arquivo(),
-    n: () => telas.noticia(arg), e: () => telas.edicao(arg),
-    dossies: () => telas.dossies(), d: () => telas.dossie(arg),
+    busca: () => telas.busca(arg), tags: () => telas.tags(), arquivo: () => telas.arquivo(), veredito: () => telas.veredito(arg),
+    n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), metodo: () => telas.metodo(),
   }[rota];
-  document.getElementById('app').innerHTML = html ? html() : '<p class="vazio">Página não encontrada.</p>';
+  const r = (tela && tela()) || { titulo: 'Página não encontrada', html: '<p class="vazio">Página não encontrada. <a href="#/">Voltar para a capa</a>.</p>' };
+  const app = document.getElementById('app');
+  app.innerHTML = r.html;
+  document.title = r.titulo ? `${r.titulo} · Dr. Watsonews` : 'Dr. Watsonews · checagem diária';
+  document.body.classList.toggle('interna', rota !== '');
   const atual = rota === 'area' ? 'area/' + arg : rota;
-  document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('ativo', a.dataset.rota === atual));
-  window.scrollTo(0, 0);
+  document.querySelectorAll('#menu a').forEach(a => a.dataset.rota === atual ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const mesmaPagina = rotaAnterior && caminho === rotaAnterior.split('?')[0];
+  if (!mesmaPagina) { window.scrollTo(0, 0); if (rotaAnterior !== '') app.focus({ preventScroll: true }); }
+  rotaAnterior = hash || ' ';
 }
 
+document.addEventListener('click', ev => {
+  const mais = ev.target.closest('[data-mais]');
+  if (mais) { const y = scrollY; limite += POR_PAGINA; rotear(); scrollTo(0, y); return; }
+  const aba = ev.target.closest('[data-aba]');
+  if (aba) { trocarAba(aba.dataset.aba); return; }
+  const ir = ev.target.closest('[data-ir]');
+  if (ir) { const alvo = document.getElementById(ir.dataset.ir); if (alvo) { alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); alvo.focus({ preventScroll: true }); } }
+});
+document.addEventListener('keydown', ev => {
+  const aba = ev.target.closest?.('[data-aba]');
+  if (!aba || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(ev.key)) return;
+  ev.preventDefault();
+  const todas = [...document.querySelectorAll('[data-aba]')];
+  const i = { ArrowRight: todas.indexOf(aba) + 1, ArrowLeft: todas.indexOf(aba) - 1, Home: 0, End: todas.length - 1 }[ev.key];
+  trocarAba(todas[(i + todas.length) % todas.length].dataset.aba);
+});
+document.getElementById('pular').addEventListener('click', ev => { ev.preventDefault(); document.getElementById('app').focus(); });
 document.getElementById('busca').addEventListener('submit', ev => {
   ev.preventDefault();
   const q = ev.target.q.value.trim();
@@ -311,17 +804,20 @@ document.getElementById('busca').addEventListener('submit', ev => {
 });
 
 const raiz = document.documentElement;
+const escuroAgora = () => raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const rotuloTema = () => { const e = escuroAgora(); document.getElementById('tema-rotulo').textContent = e ? 'Claro' : 'Escuro'; document.getElementById('tema').setAttribute('aria-label', e ? 'Usar tema claro' : 'Usar tema escuro'); };
 try { const t = localStorage.getItem('tema'); if (t) raiz.dataset.theme = t; } catch {}
+rotuloTema();
 document.getElementById('tema').addEventListener('click', () => {
-  const escuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  raiz.dataset.theme = escuro ? 'light' : 'dark';
+  raiz.dataset.theme = escuroAgora() ? 'light' : 'dark';
   try { localStorage.setItem('tema', raiz.dataset.theme); } catch {}
+  rotuloTema();
 });
 
 const maisRecente = noticias[0]?.meta.data;
 document.getElementById('data-edicao').textContent = maisRecente ? 'Edição de ' + dataBR(maisRecente) : '';
 document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês`;
-document.getElementById('rodape').textContent = 'Gerado em ' + new Date(DADOS.gerado).toLocaleString('pt-BR') + ' a partir do cofre Obsidian.';
+document.getElementById('rodape').innerHTML = `Gerado em ${esc(new Date(DADOS.gerado).toLocaleString('pt-BR'))} a partir do cofre Obsidian · <a href="#/metodo">Como checamos</a>`;
 addEventListener('hashchange', rotear);
 rotear();
 </script>

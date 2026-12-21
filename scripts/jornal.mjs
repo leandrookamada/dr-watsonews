@@ -13,7 +13,8 @@ const COFRE = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')).cofr
 
 // Frontmatter só no subconjunto que o pipeline escreve: `chave: valor` e listas `[a, b]`.
 export function parseNota(texto) {
-  const raw = texto.replace(/\r\n/g, '\n');
+  // Notas gravadas pelo pipeline externo (PowerShell) podem vir com BOM UTF-8, que quebraria o `^---`.
+  const raw = texto.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
   const meta = {};
   if (m) {
@@ -47,6 +48,7 @@ if (process.argv.includes('--check')) {
   assert.ok(meta.contestado === false);
   assert.ok(meta.tags.join() === 'tech,ia');
   assert.ok(corpo === 'texto');
+  assert.ok(parseNota('\uFEFF---\ntitulo: x\n---\ny').meta.titulo === 'x');
   console.log('parser ok');
   process.exit(0);
 }
