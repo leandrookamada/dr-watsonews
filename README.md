@@ -139,7 +139,7 @@ Com o cofre fora do projeto, libere a escrita nele para o Claude Code em `.claud
 
 `node scripts/supabase.mjs` copia o cofre para três tabelas no Supabase: `noticias`, `edicoes` e `dossies`. O cofre continua sendo a fonte; rodar de novo atualiza as linhas sem duplicar. Nota apagada do cofre não é apagada do banco. As tabelas não têm acesso público: só a chave secreta lê e grava.
 
-1. Crie as tabelas rodando `supabase/migrations/20261222163519_cofre.sql` no projeto.
+1. Crie as tabelas rodando `supabase/migrations/20261222164150_cofre.sql` no projeto.
 2. Defina as variáveis de ambiente `SUPABASE_URL` (`https://<ref>.supabase.co`) e `SUPABASE_SECRET_KEY` (`sb_secret_...`, em Settings > API Keys). Nunca coloque a chave secreta no Git nem no jornal.
 3. Confira com `node scripts/supabase.mjs --simular` e envie com `node scripts/supabase.mjs`.
 
