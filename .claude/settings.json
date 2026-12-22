@@ -9,6 +9,7 @@
       "Write(cofre/**)",
       "Edit(cofre/**)",
       "Bash(node scripts/jornal.mjs)",
+      "Bash(node scripts/supabase.mjs)",
       "Bash(node scripts/coletar.mjs:*)"
     ]
   }

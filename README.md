@@ -143,6 +143,8 @@ Com o cofre fora do projeto, libere a escrita nele para o Claude Code em `.claud
 2. Defina as variáveis de ambiente `SUPABASE_URL` (`https://<ref>.supabase.co`) e `SUPABASE_SECRET_KEY` (`sb_secret_...`, em Settings > API Keys). Nunca coloque a chave secreta no Git nem no jornal.
 3. Confira com `node scripts/supabase.mjs --simular` e envie com `node scripts/supabase.mjs`.
 
+Com `SUPABASE_URL` definida, `/elementar` e `/estudo` enviam sozinhos ao terminar.
+
 ### Rodar em nuvem
 
 Uma área marcada com a linha `Execução: só nuvem` no topo do seu arquivo roda numa sessão do [Claude Code na web](https://claude.ai/code), não na sua máquina. Assim a coleta e a leitura das fontes saem do ambiente em nuvem, e o que chega até você é só o texto da edição.

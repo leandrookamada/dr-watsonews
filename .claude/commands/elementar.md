@@ -113,6 +113,8 @@ Se a nota de edição de hoje já existir, acrescente `## Atualização HH:MM` s
 
 Rode `node scripts/jornal.mjs`. Ele regera `jornal/index.html` a partir do cofre.
 
+Se `SUPABASE_URL` estiver definida no ambiente, rode também `node scripts/supabase.mjs`, que copia o cofre para o banco. Se falhar, a edição continua valendo: registre a mensagem na resposta final e siga.
+
 ## 6. Resposta final
 
-Responda com os Destaques e o caminho da nota de edição. Nada mais.
+Responda com os Destaques e o caminho da nota de edição e, se o envio ao Supabase falhou, a mensagem de erro. Nada mais.

@@ -91,7 +91,7 @@ Só depois da etapa 4, porque assim as questões cobrem o texto final. Um subage
    Depois vêm "Como usar este material" (as três partes e as convenções) e o sumário em tabela. Não use wikilinks: o jornal não os renderiza.
 3. **Rodapé "Como este dossiê foi feito":** as frentes, as rodadas do Watson, a revisão externa (modelo e o que mudou), os livros de apoio e o que ficou "(não verificado)".
 4. **Anexos:** copie os arquivos de lab para `<cofre>/dossies/anexos/AAAA-MM-DD-estudo-<slug>/`. **Antes, apague chaves privadas, tokens e segredos** (`*.key` e qualquer arquivo com `PRIVATE KEY`). O keylog de uma sessão pública já encerrada pode ficar.
-5. Rode `node scripts/jornal.mjs`.
+5. Rode `node scripts/jornal.mjs`. Se `SUPABASE_URL` estiver definida no ambiente, rode também `node scripts/supabase.mjs`, que copia o cofre para o banco. Se falhar, o dossiê continua valendo: registre a mensagem na resposta final e siga.
 
 ## 7. Resposta final
 
