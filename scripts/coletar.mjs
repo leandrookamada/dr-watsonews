@@ -120,6 +120,8 @@ function linksNoCofre(dias) {
 // "Execução: só nuvem" no arquivo da área: a coleta só roda com WATSON_NUVEM=1 (variável do ambiente em nuvem),
 // para que os acessos dessa área nunca saiam da máquina local.
 export const soNuvem = (md, env) => /^Execução:\s*só nuvem/mi.test(md) && !env.WATSON_NUVEM;
+// Área sem feed (ex.: ferramentas): entra por comando próprio, não pela coleta diária.
+export const sobDemanda = md => /^Modo:\s*sob demanda/mi.test(md);
 
 const fmtData = d => d.toISOString().slice(0, 16).replace('T', ' ');
 
@@ -152,6 +154,8 @@ if (process.argv.includes('--check')) {
   assert.equal(soNuvem('# Área\n\nModo: radar\nExecução: só nuvem\n', {}), true);
   assert.equal(soNuvem('Execução: só nuvem', { WATSON_NUVEM: '1' }), false);
   assert.equal(soNuvem('# Área: tech', {}), false);
+  assert.equal(sobDemanda('# Área\n\nModo: sob demanda\n'), true);
+  assert.equal(sobDemanda('# Área\n\nModo: radar\n'), false);
   console.log('coleta ok');
   process.exit(0);
 }
@@ -168,6 +172,10 @@ const md = readFileSync(arqArea, 'utf8');
 if (soNuvem(md, process.env)) {
   console.error(`A área ${area} roda só em nuvem (defina WATSON_NUVEM=1 no ambiente em nuvem). Nada foi baixado.`);
   process.exit(3);
+}
+if (sobDemanda(md)) {
+  console.error(`A área ${area} é sob demanda e não tem coleta. Use o comando dela (ex.: /ferramenta nmap).`);
+  process.exit(4);
 }
 const fontes = fontesDaArea(md);
 const corte = Date.now() - horas * 36e5;

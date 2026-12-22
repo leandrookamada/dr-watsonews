@@ -299,6 +299,7 @@ footer a { color: var(--tinta-2); }
       <a href="#/area/politica" data-rota="area/politica">Política</a>
       <a href="#/area/ia" data-rota="area/ia">IA</a>
       <a href="#/area/darkweb" data-rota="area/darkweb">Radar dark web</a>
+      <a href="#/ferramentas" data-rota="ferramentas">Ferramentas</a>
       <a href="#/dossies" data-rota="dossies">Dossiês</a>
       <a href="#/arquivo" data-rota="arquivo">Arquivo</a>
       <a href="#/tags" data-rota="tags">Assuntos</a>
@@ -313,7 +314,7 @@ footer a { color: var(--tinta-2); }
 <script id="dados" type="application/json">__DADOS__</script>
 <script>
 const DADOS = JSON.parse(document.getElementById('dados').textContent);
-const AREAS = { tech: 'Tech', politica: 'Política', ia: 'IA', darkweb: 'Radar dark web' };
+const AREAS = { tech: 'Tech', politica: 'Política', ia: 'IA', darkweb: 'Radar dark web', ferramentas: 'Ferramentas' };
 const AREAS_CHECADAS = ['tech', 'politica', 'ia'];
 const ORDEM = ['CONFIRMADO', 'PROVÁVEL', 'EXAGERADO', 'NÃO VERIFICÁVEL', 'BULLSHIT'];
 const DESCRICAO = {
@@ -322,6 +323,18 @@ const DESCRICAO = {
   'EXAGERADO': 'Há base factual, mas a história afirma mais do que as evidências mostram.',
   'NÃO VERIFICÁVEL': 'Sem evidência suficiente para afirmar. Não vira notícia: fica na tabela “Descartado” da edição.',
   'BULLSHIT': 'Contrariado pelas evidências, ou hype e marketing disfarçados de notícia. Também fica só em “Descartado”.',
+};
+// Recomendação das fichas de ferramenta: descrição e classe de cor (reaproveita as dos vereditos).
+const RECOMENDACAO = {
+  'ADOTAR': ['Escolha padrão para a função.', 'v-confirmado'],
+  'EXPERIMENTAR': ['Muito boa ou promissora, com ressalva que pede teste no seu ambiente.', 'v-provavel'],
+  'SITUACIONAL': ['Vale em casos específicos, ou há alternativa melhor para o uso geral.', 'v-exagerado'],
+  'EVITAR': ['Abandonada, insegura ou superada.', 'v-bullshit'],
+};
+const LAB = {
+  real: 'Laboratório real: o tutorial foi executado e as saídas são as obtidas.',
+  parcial: 'Laboratório parcial: parte executada, parte tirada da documentação.',
+  documental: 'Sem execução: comandos e saídas vêm da documentação oficial.',
 };
 const POR_PAGINA = 30;
 
@@ -334,7 +347,7 @@ const tagsDe = n => (n.meta.tags || []).filter(t => t !== n.meta.area && t !== '
 const plural = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
 const lnk = {
   n: id => '#/n/' + encodeURIComponent(id), e: id => '#/e/' + encodeURIComponent(id), d: id => '#/d/' + encodeURIComponent(id),
-  tag: t => '#/tag/' + encodeURIComponent(t), data: d => '#/data/' + encodeURIComponent(d), veredito: v => '#/veredito/' + slug(v),
+  f: id => '#/f/' + encodeURIComponent(id), tag: t => '#/tag/' + encodeURIComponent(t), data: d => '#/data/' + encodeURIComponent(d), veredito: v => '#/veredito/' + slug(v),
 };
 
 // ---------- Dados ----------
@@ -364,6 +377,10 @@ const edicoes = DADOS.edicoes.filter(e => e.meta && e.meta.data).sort((a, b) => 
 const edPorId = Object.fromEntries(edicoes.map(e => [e.id, e]));
 const dossies = (DADOS.dossies || []).sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
 const dosPorId = Object.fromEntries(dossies.map(d => [d.id, d]));
+const ferramentas = (DADOS.ferramentas || []).filter(f => f.meta && f.meta.titulo)
+  .map(f => ({ ...f, busca: slug([f.meta.titulo, f.meta.resumo, f.meta.categoria, (f.meta.tags || []).join(' ')].join(' ')) }))
+  .sort((a, b) => String(a.meta.titulo).localeCompare(String(b.meta.titulo), 'pt-BR'));
+const ferPorId = Object.fromEntries(ferramentas.map(f => [f.id, f]));
 
 const edicaoDaNoticia = n => {
   const m = String(DADOS.noticias.find(x => x.id === n.id)?.corpo || '').match(/^Edição:\s*\[\[([^\]|]+)/m);
@@ -437,6 +454,18 @@ function cartao(n, { linha = true, data = true, chapeuArea = false } = {}) {
     <div class="rodape-cartao">${selo(n)}${fontesTxt(n)}${data ? `<span>${esc(dataBR(n.meta.data))}</span>` : ''}${chipsTags(n, 2)}</div>
   </div>`;
 }
+
+function seloFerramenta(f) {
+  const r = f.meta.recomendacao, [desc, classe] = RECOMENDACAO[r] || ['', ''];
+  return r ? `<span class="selo ${classe}" title="${esc(desc)}">${esc(r)}${f.meta.nota != null ? ' · ' + esc(f.meta.nota) + '/5' : ''}</span>` : '';
+}
+const cartaoFerramenta = (f, comCategoria) => `<div class="cartao">
+    ${comCategoria ? `<div class="chapeu">${esc(f.meta.categoria || 'Ferramenta')}</div>` : ''}
+    <h3><a href="${lnk.f(f.id)}">${esc(f.meta.titulo)}</a></h3>
+    ${f.meta.resumo ? `<p>${esc(f.meta.resumo)}</p>` : ''}
+    <div class="rodape-cartao">${seloFerramenta(f)}${f.meta.versao ? `<span>v${esc(f.meta.versao)}</span>` : ''}<span>${esc(dataBR(f.meta.data))}</span>${chipsTags(f, 3)}</div></div>`;
+// Fichas que casam com a busca ou a tag, acima da lista de notícias.
+const introFerramentas = lista => lista.length ? { vazio: 'Nenhuma notícia.', intro: `<h2 class="dia-titulo">Ferramentas</h2><div class="lista">${lista.map(f => cartaoFerramenta(f, true)).join('')}</div>` } : {};
 
 function contaVereditos(lista) {
   const c = {};
@@ -531,6 +560,14 @@ function trocarAba(k) {
   document.getElementById('aba-' + k)?.focus();
 }
 
+// Corpo longo (dossiê ou ferramenta) com índice. O índice sai dos h2 renderizados: "## " dentro de bloco de código não conta.
+function corpoComIndice(corpo, rotulo) {
+  const el = markdownEl(corpo);
+  const indice = [...el.querySelectorAll('h2')].map((h, i) => { h.id = 'sec-' + i; h.tabIndex = -1; return h.textContent; });
+  const nav = indice.length > 3 ? `<div class="indice" role="navigation" aria-label="${rotulo}" style="margin-bottom:20px"><h2 class="secao-titulo">${rotulo}</h2><ol class="meta-txt">${indice.map((t, i) => `<li><button type="button" data-ir="sec-${i}">${esc(t)}</button></li>`).join('')}</ol></div>` : '';
+  return { indice, html: `${nav}<div class="corpo">${el.innerHTML}</div>` };
+}
+
 // ---------- Telas ----------
 let limite = POR_PAGINA;
 
@@ -589,6 +626,7 @@ const telas = {
         ${ORDEM.slice(0, 3).map(v => `<li><a class="selo ${vClasse(v)}" href="${lnk.veredito(v)}">${esc(v)}</a> ${esc(DESCRICAO[v])}</li>`).join('')}
         <li class="meta-txt">O número ao lado é a confiança, de 0 a 100. <a href="#/metodo">Método completo</a></li></ul></section>
       ${dossies.length ? `<section><h3 class="secao-titulo">Dossiês</h3><ul class="lista-simples">${dossies.slice(0, 4).map(d => `<li><a href="${lnk.d(d.id)}">${esc(d.meta.titulo)}</a> <span class="meta-txt">${esc(dataBR(d.meta.data))}</span></li>`).join('')}</ul></section>` : ''}
+      ${ferramentas.length ? `<section><h3 class="secao-titulo">Ferramentas</h3><ul class="lista-simples">${[...ferramentas].sort((x, y) => String(y.meta.data).localeCompare(String(x.meta.data))).slice(0, 4).map(f => `<li><a href="${lnk.f(f.id)}">${esc(f.meta.titulo)}</a> <span class="meta-txt">${esc(f.meta.categoria || '')}</span></li>`).join('')}</ul></section>` : ''}
       <section><h3 class="secao-titulo">Assuntos de hoje</h3>${nuvem(capa, 18)}</section>
       ${datasAnt.length ? `<section><h3 class="secao-titulo">Edições anteriores</h3><ul class="lista-simples">${datasAnt.map(d => `<li><a href="${lnk.data(d)}">${esc(dataLonga(d))}</a> <span class="meta-txt">${noticias.filter(n => n.meta.data === d).length}</span></li>`).join('')}</ul><p><a class="tag" href="#/arquivo">Arquivo completo →</a></p></section>` : ''}
     </aside>`;
@@ -596,7 +634,7 @@ const telas = {
     return { titulo: '', html: resumo + minuto + `<div class="capa"><div class="principal">${secoes}</div>${lateral}</div>` + abasArea() };
   },
 
-  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false } = {}) {
+  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false, vazio = 'Nada por aqui.' } = {}) {
     const v = new URLSearchParams(location.hash.split('?')[1] || '').get('v');
     const cont = contaVereditos(lista);
     const filtrada = v ? lista.filter(n => slug(n.meta.veredito) === v) : lista;
@@ -611,12 +649,13 @@ const telas = {
     }
     const resta = filtrada.length - visiveis.length;
     return { titulo, html: `<h1 class="pagina">${esc(titulo)}</h1>${intro}${filtros}
-      <div class="lista">${visiveis.length ? corpo : '<p class="vazio">Nada por aqui.</p>'}
+      <div class="lista">${visiveis.length ? corpo : `<p class="vazio">${esc(vazio)}</p>`}
       ${resta > 0 ? `<button class="mais" type="button" data-mais>Mostrar mais ${Math.min(resta, POR_PAGINA)} de ${resta}</button>` : ''}</div>` };
   },
 
   area(a) {
     if (!AREAS[a]) return null;
+    if (a === 'ferramentas') return telas.ferramentas();
     const eds = edicoes.filter(e => e.meta.area === a);
     const lista = noticias.filter(n => n.meta.area === a);
     if (a === 'darkweb' || !lista.length) {
@@ -630,7 +669,7 @@ const telas = {
       <details style="margin:8px 0"><summary class="meta-txt" style="cursor:pointer">Assuntos de ${esc(nomeArea(a))}</summary><div style="margin-top:8px">${nuvem(lista, 40)}</div></details>`;
     return telas.lista(nomeArea(a), lista, { intro, base: '#/area/' + a });
   },
-  tag: t => telas.lista('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), { base: lnk.tag(t), chapeuArea: true }),
+  tag: t => telas.lista('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), { base: lnk.tag(t), chapeuArea: true, ...introFerramentas(ferramentas.filter(f => (f.meta.tags || []).includes(t))) }),
   data: d => telas.lista(dataLonga(d), noticias.filter(n => n.meta.data === d), { base: lnk.data(d), agrupar: false, chapeuArea: true,
     intro: `<p class="meta-txt">Edições do dia: ${edicoes.filter(e => e.meta.data === d).map(e => `<a href="${lnk.e(e.id)}">${esc(nomeArea(e.meta.area))}</a>`).join(' · ') || 'nenhuma'}</p>` }),
   veredito(v) {
@@ -641,7 +680,8 @@ const telas = {
   },
   busca(q) {
     const termos = slug(q).split(/-|\s+/).filter(Boolean);
-    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true });
+    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true,
+      ...introFerramentas(ferramentas.filter(f => termos.length && termos.every(t => f.busca.includes(t)))) });
   },
   tags: () => ({ titulo: 'Assuntos', html: `<h1 class="pagina">Assuntos</h1><p class="meta-txt">Todas as tags, da mais usada para a menos usada.</p>${nuvem(noticias)}` }),
   arquivo() {
@@ -708,16 +748,42 @@ const telas = {
     const d = dosPorId[id];
     if (!d) return null;
     const corpo = d.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, '');
-    const indice = [...corpo.matchAll(/^## (.+)$/gm)].map(m => m[1]);
-    const el = markdownEl(corpo);
-    el.querySelectorAll('h2').forEach((h, i) => { h.id = 'sec-' + i; h.tabIndex = -1; });
+    const { indice, html } = corpoComIndice(corpo, 'Neste dossiê');
     return { titulo: d.meta.titulo, html: `<article class="materia${indice.length > 3 ? ' dossie-wrap' : ''}">
       <header class="m-cab"><div class="trilha"><a href="#/dossies">Dossiês</a></div>
       <div class="chapeu">Dossiê · ${esc(nomeArea(d.meta.area))}</div>
       <h1>${esc(d.meta.titulo)}</h1>
       <div class="meta-materia"><span>${esc(dataLonga(d.meta.data))}</span><span>${Math.max(1, Math.round(corpo.split(/\s+/).length / 200))} min de leitura</span>${chipsTags(d, 6)}</div></header>
-      ${indice.length > 3 ? `<div class="indice" role="navigation" aria-label="Neste dossiê" style="margin-bottom:20px"><h2 class="secao-titulo">Neste dossiê</h2><ol class="meta-txt">${indice.map((t, i) => `<li><button type="button" data-ir="sec-${i}">${esc(textoPlano(t))}</button></li>`).join('')}</ol></div>` : ''}
-      <div class="corpo">${el.innerHTML}</div>
+      ${html}
+    </article>` };
+  },
+
+  ferramentas() {
+    const cats = [...new Set(ferramentas.map(f => f.meta.categoria || 'Sem categoria'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    return { titulo: 'Ferramentas', html: `<h1 class="pagina">Ferramentas</h1>
+      <p class="meta-txt">Como funcionam, como usar em laboratório, como detectar e se vale a pena adotar. Sempre para uso autorizado.</p>
+      ${ferramentas.length ? cats.map(c => `<h2 class="dia-titulo">${esc(c)}</h2><div class="lista">${ferramentas.filter(f => (f.meta.categoria || 'Sem categoria') === c).map(f => cartaoFerramenta(f, false)).join('')}</div>`).join('')
+        : '<p class="vazio">Nenhuma ferramenta ainda. Rode <code>/ferramenta &lt;nome&gt;</code>.</p>'}` };
+  },
+  ferramenta(id) {
+    const f = ferPorId[id];
+    if (!f) return null;
+    const m = f.meta;
+    const corpo = f.corpo.replace(/\r\n/g, '\n').replace(/^\s*# .*\n/, '');
+    const { indice, html } = corpoComIndice(corpo, 'Nesta ficha');
+    const [desc, classe] = RECOMENDACAO[m.recomendacao] || [];
+    const caixa = desc ? `<div class="veredito-box ${classe}" role="note" aria-label="Avaliação da ferramenta">
+      <div><div class="vb-rotulo">Recomendação</div><div class="vb-veredito">${esc(m.recomendacao)}</div></div>
+      ${m.nota != null ? `<div class="vb-conf">Nota <span class="medidor" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, m.nota * 20))}%"></span></span><strong>${esc(m.nota)}</strong>/5</div>` : '<div></div>'}
+      <ul>${[desc, LAB[m.lab]].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
+    return { titulo: m.titulo, html: `<article class="materia${indice.length > 3 ? ' dossie-wrap' : ''}">
+      <header class="m-cab"><div class="trilha"><a href="#/ferramentas">Ferramentas</a></div>
+      <div class="chapeu">${esc(m.categoria || 'Ferramenta')}</div>
+      <h1>${esc(m.titulo)}</h1>
+      <div class="meta-materia">${m.versao ? `<span>Versão ${esc(m.versao)}</span>` : ''}${m.licenca ? `<span>${esc(m.licenca)}</span>` : ''}<span>Revisada em ${esc(dataBR(m.data))}</span><span>${Math.max(1, Math.round(corpo.split(/\s+/).length / 200))} min de leitura</span>${chipsTags(f, 6)}</div>
+      ${caixa}
+      <p class="aviso-radar"><strong>Só com autorização.</strong> Use em laboratório próprio ou em alvo com permissão por escrito. Invadir dispositivo alheio é crime (art. 154-A do Código Penal).</p></header>
+      ${html}
     </article>` };
   },
   edicao(id) {
@@ -752,6 +818,9 @@ const telas = {
     <p>O veredito julga os fatos, não a manchete. Quando a manchete original exagera um fato verdadeiro, ela é reescrita e o exagero vira uma ressalva (red flag) na notícia.</p>
     <h2 class="secao-titulo" style="margin-top:26px">Radar dark web</h2>
     <p>O radar não é checado. Reúne o que rastreadores de ransomware e empresas de inteligência de ameaças publicam na web comum, sem acesso a Tor, sem nomes de vítimas e sem links para vazamentos.</p>
+    <h2 class="secao-titulo" style="margin-top:26px">Ferramentas</h2>
+    <p>As fichas de ferramentas não recebem veredito, e sim uma recomendação e uma nota de 0 a 5: a média de eficácia, aprendizado, manutenção, segurança de uso e valor para a defesa. Cada ficha diz se o tutorial foi executado em laboratório local ou só documentado.</p>
+    <dl>${Object.entries(RECOMENDACAO).map(([r, [d, c]]) => `<dt><span class="selo ${c}">${r}</span></dt><dd>${d}</dd>`).join('')}</dl>
   </article>` }),
 };
 
@@ -766,7 +835,7 @@ function rotear() {
   const tela = {
     '': () => telas.inicio(), area: () => telas.area(arg), tag: () => telas.tag(arg), data: () => telas.data(arg),
     busca: () => telas.busca(arg), tags: () => telas.tags(), arquivo: () => telas.arquivo(), veredito: () => telas.veredito(arg),
-    n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), metodo: () => telas.metodo(),
+    n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), ferramentas: () => telas.ferramentas(), f: () => telas.ferramenta(arg), metodo: () => telas.metodo(),
   }[rota];
   const r = (tela && tela()) || { titulo: 'Página não encontrada', html: '<p class="vazio">Página não encontrada. <a href="#/">Voltar para a capa</a>.</p>' };
   const app = document.getElementById('app');
@@ -816,7 +885,7 @@ document.getElementById('tema').addEventListener('click', () => {
 
 const maisRecente = noticias[0]?.meta.data;
 document.getElementById('data-edicao').textContent = maisRecente ? 'Edição de ' + dataBR(maisRecente) : '';
-document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês`;
+document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês${ferramentas.length ? ' · ' + plural(ferramentas.length, 'ferramenta', 'ferramentas') : ''}`;
 document.getElementById('rodape').innerHTML = `Gerado em ${esc(new Date(DADOS.gerado).toLocaleString('pt-BR'))} a partir do cofre Obsidian · <a href="#/metodo">Como checamos</a>`;
 addEventListener('hashchange', rotear);
 rotear();
