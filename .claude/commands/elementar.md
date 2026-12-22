@@ -12,8 +12,6 @@ Leia `CLAUDE.md` e o arquivo da área antes de começar. O **cofre** é a pasta 
 
 **Área com `Modo: radar`** (ex.: `darkweb`): é um panorama sem checagem. Na etapa 1, rode a coleta com janela de 24h (`node scripts/coletar.mjs <área> 24`); se ela recusar a execução ("só em nuvem"), pare e repasse a mensagem, sem tentar buscar as fontes de outro jeito. Chame o Lestrade normalmente: as instruções do radar estão no arquivo da área. **Pule as etapas 2 e 3** (sem Watson, Mycroft, opinião externa nem veredito). Na etapa 4, grave só a nota de edição, no formato da seção "Edição do radar" do arquivo da área, e siga as "Regras do radar" dele. Depois, etapas 5 e 6.
 
-**Área com `Modo: sob demanda`** (ex.: `ferramentas`): não tem edição diária. Pare e indique o comando dela (`/ferramenta <nome>`).
-
 ## 1. Coleta e triagem — script + Lestrade
 
 1. Rode `node scripts/coletar.mjs <área>`. Ele baixa os feeds da área sem gastar tokens e grava `coleta/<área>.md`. Não leia esse arquivo na sessão principal: ele é para o Lestrade.
