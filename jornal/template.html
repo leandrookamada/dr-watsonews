@@ -32,7 +32,9 @@
   --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 16px; }
+/* A Playfair usa algarismos antigos por padrão ("0" parece "o"). !important porque todo atalho `font:` zera a propriedade. */
+* { font-variant-numeric: lining-nums !important; }
+html { scroll-padding-top: 68px; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 var(--texto); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 2px; }
@@ -49,8 +51,8 @@ a { color: inherit; }
 body.interna .logo { padding: 12px 0 8px; }
 body.interna .logo a { font-size: clamp(30px, 5vw, 44px); }
 body.interna .lema { display: none; }
-nav { border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); display: flex; align-items: center; gap: 0 18px; padding: 0; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; }
-nav .links { display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; }
+nav { position: sticky; top: 0; z-index: 5; background: var(--papel); border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); display: flex; align-items: center; gap: 0 18px; padding: 0; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; }
+nav .links { display: flex; gap: 0 18px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 nav .links::-webkit-scrollbar { display: none; }
 nav a { text-decoration: none; padding: 12px 0 10px; white-space: nowrap; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--destaque); }
@@ -119,9 +121,11 @@ h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6
 .manchetes li { break-inside: avoid; padding: 7px 0; border-bottom: 1px dotted var(--regra-2); font-size: 15.5px; line-height: 1.35; }
 .manchetes a { text-decoration: none; }
 .manchetes a:hover { text-decoration: underline; }
-.ponto { display: inline-block; font: 700 10px var(--meta); letter-spacing: .06em; margin-right: 6px; vertical-align: 1px; }
+button.ver-aba { display: none; width: 100%; margin: 14px 0 0; min-height: 44px; }
+.ponto { display: inline-block; font: 700 11px var(--meta); letter-spacing: .06em; margin-right: 6px; vertical-align: 1px; }
 
-/* Lateral */
+/* Lateral: acompanha a rolagem; o `top` vem de ajustarLateral(). */
+@media (min-width: 761px) { .lateral { position: sticky; top: 68px; align-self: start; } }
 .lateral section { margin-bottom: 28px; }
 .lateral .lista-simples { list-style: none; padding: 0; margin: 0; font-size: 15px; }
 .lateral .lista-simples li { padding: 6px 0; border-bottom: 1px dotted var(--regra-2); }
@@ -184,7 +188,10 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .corpo table { border-collapse: collapse; width: 100%; font: 14px var(--meta); display: block; overflow-x: auto; }
 .corpo th, .corpo td { border-bottom: 1px solid var(--regra-2); padding: 6px 8px; text-align: left; vertical-align: top; }
 .corpo blockquote { margin: 0 0 16px; padding: 4px 14px; border-left: 3px solid var(--destaque); color: var(--tinta-2); }
+.corpo blockquote p { margin: 0; }
 .corpo img { max-width: 100%; }
+.corpo .ed-lista { list-style: none; margin: 0; padding: 0; }
+.ed-lista .cartao { padding: 12px 0; border-bottom: 1px solid var(--regra-2); }
 .corpo .abertura > p:first-child::first-letter { font: 900 3.4em/0.85 var(--titulo); float: left; padding: 6px 8px 0 0; }
 .corpo .pqi { background: var(--realce); padding: 12px 16px; border-left: 4px solid var(--destaque); }
 .corpo .contestado-txt { padding: 10px 14px; border-left: 4px solid var(--v-exagerado); background: var(--cartao); }
@@ -246,7 +253,7 @@ footer a { color: var(--tinta-2); }
   .materia-wrap .relacionadas section { margin-bottom: 24px; }
   article.dossie-wrap { max-width: 1240px; display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-areas: "cab cab" "indice corpo"; column-gap: 52px; }
   .dossie-wrap .m-cab { grid-area: cab; }
-  .dossie-wrap .indice { grid-area: indice; position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
+  .dossie-wrap .indice { grid-area: indice; position: sticky; top: 68px; align-self: start; max-height: calc(100vh - 84px); overflow: auto; }
   .dossie-wrap .indice ol { columns: auto; }
   .dossie-wrap .corpo { grid-area: corpo; max-width: 780px; }
 }
@@ -272,15 +279,18 @@ footer a { color: var(--tinta-2); }
   .capa { grid-template-columns: 1fr; }
   .principal { border-right: 0; padding-right: 0; }
   .grade { grid-template-columns: 1fr; }
-  .manchetes { columns: 1; }
-  nav { flex-wrap: wrap; }
+  .manchetes { display: none; }
+  button.ver-aba { display: block; }
+  /* A busca fica na linha de cima e sai da tela ao rolar; só o menu continua fixo. */
+  nav { flex-wrap: wrap; top: -55px; }
+  nav:has(form:focus-within) { top: 0; }
   nav .links { width: 100%; }
-  nav form { margin-left: 0; width: 100%; padding: 0 0 8px; }
+  nav form { order: -1; margin-left: 0; width: 100%; height: 52px; padding: 8px 0 4px; }
   nav input { width: 100%; }
   .relacionadas { grid-template-columns: 1fr; }
   .veredito-box { grid-template-columns: 1fr; }
   .faixa .contagem { display: none; }
-  nav .links { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
+  nav .links { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 15%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -377,10 +387,17 @@ function noticiasDaEdicao(e) {
   const resto = noticias.filter(n => n.meta.area === e.meta.area && n.meta.data === e.meta.data && !vistos.includes(n));
   return [...vistos, ...resto];
 }
-const descartadas = e => secaoMd(e.corpo, 'Descartado').split('\n').filter(l => /^\|/.test(l) && !/^\|\s*-/.test(l)).length - 1;
+// Linhas da tabela sem o cabeçalho e com veredito; a linha "nenhuma", que o pipeline escreve quando não há descarte, não conta.
+const descartadas = e => secaoMd(e.corpo.replace(/\r\n/g, '\n'), 'Descartado').split('\n').filter(l => /^\|/.test(l) && !/^\|\s*:?-/.test(l)).slice(1)
+  .filter(l => /[^\s\-–—]/.test(l.split('|')[2] || '')).length;
 
 // ---------- Markdown ----------
 function wikilinks(md) {
+  // "(…[[id]])" no fim de um destaque: o título já está dito na frase, então vira só um "ler →".
+  md = md.replace(/\s*\(\[\[([^\]|]+)\]\]\)([.;,]?)/g, (tudo, id, pontuacao) => {
+    const n = porId[id.trim()];
+    return n ? `${pontuacao} [ler →](${lnk.n(n.id)} "${String(n.meta.titulo).replace(/["\\]/g, '')}")` : tudo;
+  });
   return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, rotulo) => {
     id = id.trim();
     if (porId[id]) return `[${rotulo || porId[id].meta.titulo}](${lnk.n(id)})`;
@@ -428,10 +445,10 @@ const chipsTags = (n, max = 3) => tagsDe(n).slice(0, max).map(t => `<a class="ta
 const fontesTxt = n => n.nFontes ? `<span title="${esc(n.dominios.join(', '))}">${plural(n.nFontes, 'fonte', 'fontes')}</span>` : '';
 const checagemTxt = n => n.meta.checagem === 'dupla' ? '<span title="Verificador e cético, de forma independente">checagem dupla</span>' : n.meta.checagem === 'simples' ? '<span title="Só o verificador">checagem simples</span>' : '';
 
-function cartao(n, { linha = true, data = true, chapeuArea = false } = {}) {
-  const chapeu = chapeuArea ? nomeArea(n.meta.area) + (n.meta.secao ? ' · ' + n.meta.secao : '') : (n.meta.secao || nomeArea(n.meta.area));
+function cartao(n, { linha = true, data = true, chapeu = true, chapeuArea = false } = {}) {
+  const txtChapeu = chapeuArea ? nomeArea(n.meta.area) + (n.meta.secao ? ' · ' + n.meta.secao : '') : (n.meta.secao || nomeArea(n.meta.area));
   return `<div class="cartao">
-    <div class="chapeu">${esc(chapeu)}</div>
+    ${chapeu ? `<div class="chapeu">${esc(txtChapeu)}</div>` : ''}
     <h3><a href="${lnk.n(n.id)}">${esc(n.meta.titulo || n.id)}</a></h3>
     ${linha ? `<p>${esc(linhaFina(n))}</p>` : ''}
     <div class="rodape-cartao">${selo(n)}${fontesTxt(n)}${data ? `<span>${esc(dataBR(n.meta.data))}</span>` : ''}${chipsTags(n, 2)}</div>
@@ -574,7 +591,8 @@ const telas = {
           <div class="rodape-cartao">${selo(lider)}${fontesTxt(lider)}${checagemTxt(lider)}${chipsTags(lider)}</div>
         </div>
         ${grade.length ? `<div class="grade">${grade.map(n => cartao(n, { data: false })).join('')}</div>` : ''}
-        ${demais.length ? `<ul class="manchetes">${demais.map(n => `<li>${ponto(n)}<a href="${lnk.n(n.id)}">${esc(n.meta.titulo)}</a></li>`).join('')}</ul>` : ''}
+        ${demais.length ? `<ul class="manchetes">${demais.map(n => `<li>${ponto(n)}<a href="${lnk.n(n.id)}">${esc(n.meta.titulo)}</a></li>`).join('')}</ul>
+          <button class="mais ver-aba" type="button" data-ver-aba="${b.a}">Mais ${plural(demais.length, 'notícia', 'notícias')} de ${esc(nomeArea(b.a))} ↓</button>` : ''}
       </section>`;
     }).join('');
 
@@ -596,7 +614,7 @@ const telas = {
     return { titulo: '', html: resumo + minuto + `<div class="capa"><div class="principal">${secoes}</div>${lateral}</div>` + abasArea() };
   },
 
-  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false } = {}) {
+  lista(titulo, lista, { intro = '', vazio = 'Nada por aqui.', base, filtrar = true, agrupar = true, chapeuArea = false } = {}) {
     const v = new URLSearchParams(location.hash.split('?')[1] || '').get('v');
     const cont = contaVereditos(lista);
     const filtrada = v ? lista.filter(n => slug(n.meta.veredito) === v) : lista;
@@ -611,14 +629,18 @@ const telas = {
     }
     const resta = filtrada.length - visiveis.length;
     return { titulo, html: `<h1 class="pagina">${esc(titulo)}</h1>${intro}${filtros}
-      <div class="lista">${visiveis.length ? corpo : '<p class="vazio">Nada por aqui.</p>'}
+      <div class="lista">${visiveis.length ? corpo : `<p class="vazio">${vazio}</p>`}
       ${resta > 0 ? `<button class="mais" type="button" data-mais>Mostrar mais ${Math.min(resta, POR_PAGINA)} de ${resta}</button>` : ''}</div>` };
   },
 
   area(a) {
     if (!AREAS[a]) return null;
     const eds = edicoes.filter(e => e.meta.area === a);
-    const lista = noticias.filter(n => n.meta.area === a);
+    // Dentro de cada dia, a mesma ordem editorial da capa.
+    const ordem = new Map();
+    eds.forEach(e => noticiasDaEdicao(e).forEach(n => ordem.has(n) || ordem.set(n, ordem.size)));
+    const lista = noticias.filter(n => n.meta.area === a)
+      .sort((x, y) => String(y.meta.data).localeCompare(String(x.meta.data)) || (ordem.get(x) ?? 1e9) - (ordem.get(y) ?? 1e9));
     if (a === 'darkweb' || !lista.length) {
       return { titulo: nomeArea(a), html: `<h1 class="pagina">${esc(nomeArea(a))}</h1>
         ${a === 'darkweb' ? '<p class="aviso-radar"><strong>Radar, não checagem.</strong> Tudo aqui é alegação de criminosos ou relato de empresas de inteligência de ameaças. Sem nomes de vítimas e sem acesso a Tor.</p>' : ''}
@@ -641,7 +663,8 @@ const telas = {
   },
   busca(q) {
     const termos = slug(q).split(/-|\s+/).filter(Boolean);
-    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true });
+    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true,
+      vazio: 'Nenhuma notícia tem todos esses termos. Tente menos palavras ou veja os <a href="#/tags">assuntos</a>.' });
   },
   tags: () => ({ titulo: 'Assuntos', html: `<h1 class="pagina">Assuntos</h1><p class="meta-txt">Todas as tags, da mais usada para a menos usada.</p>${nuvem(noticias)}` }),
   arquivo() {
@@ -674,9 +697,12 @@ const telas = {
       <div class="vb-link"><a href="#/metodo">Como checamos</a> · texto escrito por agentes de IA a partir das fontes listadas</div>
     </div>` : '';
 
-    const mesmaEd = (ed ? noticiasDaEdicao(ed) : noticias.filter(x => x.meta.area === n.meta.area && x.meta.data === n.meta.data)).filter(x => x !== n).slice(0, 6);
+    // Começa pela próxima da edição e dá a volta, para dar para ler a edição em sequência.
+    const daEd = ed ? noticiasDaEdicao(ed) : noticias.filter(x => x.meta.area === n.meta.area && x.meta.data === n.meta.data);
+    const pos = daEd.indexOf(n);
+    const mesmaEd = [...daEd.slice(pos + 1), ...daEd.slice(0, Math.max(0, pos))].slice(0, 6);
     const tagRel = tagsDe(n).map(t => [t, noticias.filter(x => x !== n && !mesmaEd.includes(x) && (x.meta.tags || []).includes(t))]).filter(([, l]) => l.length).sort((a, b) => a[1].length - b[1].length)[0];
-    const item = x => `<li>${ponto(x)}<a href="${lnk.n(x.id)}">${esc(x.meta.titulo)}</a> <span class="meta-txt">${esc(dataBR(x.meta.data))}</span></li>`;
+    const item = x => `<li>${ponto(x)}<a href="${lnk.n(x.id)}">${esc(x.meta.titulo)}</a>${x.meta.data !== n.meta.data ? ` <span class="meta-txt">${esc(dataBR(x.meta.data))}</span>` : ''}</li>`;
 
     return { titulo: n.meta.titulo, html: `<article class="materia materia-wrap">
       <header class="m-cab"><div class="trilha"><a href="#/area/${esc(n.meta.area)}">${esc(nomeArea(n.meta.area))}</a>${ed ? ` › <a href="${lnk.e(ed.id)}">Edição de ${esc(dataBR(ed.meta.data))}</a>` : ''}</div>
@@ -692,7 +718,7 @@ const telas = {
       </div>
       <div class="rodape-cartao m-tags" style="margin-top:18px">${chipsTags(n, 10)}</div>
     <aside class="relacionadas" aria-label="Relacionadas">
-      ${mesmaEd.length ? `<section><h2 class="secao-titulo">Da mesma edição</h2><ul>${mesmaEd.map(item).join('')}</ul>${ed ? `<p><a class="tag" href="${lnk.e(ed.id)}">Edição completa →</a></p>` : ''}</section>` : ''}
+      ${mesmaEd.length ? `<section><h2 class="secao-titulo">A seguir nesta edição</h2><ul>${mesmaEd.map(item).join('')}</ul>${ed ? `<p><a class="tag" href="${lnk.e(ed.id)}">Edição completa →</a></p>` : ''}</section>` : ''}
       ${tagRel ? `<section><h2 class="secao-titulo">Mais sobre #${esc(tagRel[0])}</h2><ul>${tagRel[1].slice(0, 6).map(item).join('')}</ul><p><a class="tag" href="${lnk.tag(tagRel[0])}">Todas →</a></p></section>` : ''}
     </aside></article>` };
   },
@@ -724,14 +750,24 @@ const telas = {
     const e = edPorId[id];
     if (!e) return null;
     const lista = noticiasDaEdicao(e);
-    const corpo = e.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, '');
+    let corpo = e.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, '');
+    if (!descartadas(e)) corpo = corpo.replace(/(\n## Descartado[^\n]*\n)\s*(?:\|[^\n]*(?:\n|$))+/, '$1\nNada foi descartado nesta edição.\n');
+    const el = markdownEl(corpo);
+    // Itens "[[id]] · VEREDITO · NN" viram cartões com selo.
+    el.querySelectorAll('li').forEach(li => {
+      const a = li.firstElementChild;
+      const n = a?.matches('a[href^="#/n/"]') && li.firstChild === a && porId[decodeURIComponent(a.getAttribute('href').slice(4))];
+      if (!n || !/^\s*(·[^·]*){0,3}$/.test(li.textContent.slice(a.textContent.length))) return;
+      li.innerHTML = cartao(n, { linha: false, data: false, chapeu: false });
+      li.parentElement.className = 'ed-lista';
+    });
     return { titulo: `Edição ${nomeArea(e.meta.area)} de ${dataBR(e.meta.data)}`, html: `<article class="materia">
       <div class="trilha"><a href="#/area/${esc(e.meta.area)}">${esc(nomeArea(e.meta.area))}</a> › <a href="${lnk.data(e.meta.data)}">${esc(dataBR(e.meta.data))}</a></div>
       <div class="chapeu">${e.meta.area === 'darkweb' ? 'Radar · sem checagem' : 'Edição'}</div>
-      <h1>${esc(nomeArea(e.meta.area))}: ${esc(dataLonga(e.meta.data))}</h1>
+      <h1>${esc(nomeArea(e.meta.area))} · ${esc(dataLonga(e.meta.data).toLowerCase())}</h1>
       ${e.meta.area === 'darkweb' ? '<p class="aviso-radar"><strong>Radar, não checagem.</strong> Tudo aqui é alegação de criminosos ou relato de empresas de inteligência de ameaças.</p>' : ''}
       ${lista.length ? `<div style="margin-bottom:18px">${barraVereditos(lista)}</div>` : ''}
-      <div class="corpo">${markdown(corpo)}</div>
+      <div class="corpo">${el.innerHTML}</div>
     </article>` };
   },
   metodo: () => ({ titulo: 'Como checamos', html: `<article class="materia metodo">
@@ -756,13 +792,30 @@ const telas = {
 };
 
 // ---------- Roteamento ----------
+// Cada entrada do histórico guarda rolagem e itens carregados, para o Voltar cair no mesmo ponto.
+history.scrollRestoration = 'manual';
+let visitas = {};
+try { visitas = JSON.parse(sessionStorage.getItem('visitas')) || {}; } catch {}
+let visita = null;
+const guardarVisita = () => { if (visita) visitas[visita] = { y: scrollY, limite }; };
+addEventListener('pagehide', () => { guardarVisita(); try { sessionStorage.setItem('visitas', JSON.stringify(visitas)); } catch {} });
+
 let rotaAnterior = '';
 function rotear() {
   const hash = location.hash.replace(/^#\/?/, '');
   const [caminho] = hash.split('?');
   const [rota, ...resto] = caminho.split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });
   const arg = resto.join('/');
+  const chave = history.state?.v;
+  let volta = null;
+  if (!visita || chave !== visita) {
+    guardarVisita();
+    visita = chave || Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    volta = visitas[visita];
+    if (!chave) history.replaceState({ v: visita }, '');
+  }
   if (caminho !== rotaAnterior.split('?')[0]) limite = POR_PAGINA;
+  if (volta) limite = volta.limite;
   const tela = {
     '': () => telas.inicio(), area: () => telas.area(arg), tag: () => telas.tag(arg), data: () => telas.data(arg),
     busca: () => telas.busca(arg), tags: () => telas.tags(), arquivo: () => telas.arquivo(), veredito: () => telas.veredito(arg),
@@ -775,12 +828,29 @@ function rotear() {
   document.body.classList.toggle('interna', rota !== '');
   const atual = rota === 'area' ? 'area/' + arg : rota;
   document.querySelectorAll('#menu a').forEach(a => a.dataset.rota === atual ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const menu = document.getElementById('menu');
+  const ativo = menu.querySelector('[aria-current]');
+  if (ativo) menu.scrollLeft = ativo.offsetLeft - menu.offsetLeft - (menu.clientWidth - ativo.offsetWidth) / 2;
+  document.querySelector('#busca input').value = rota === 'busca' ? arg : '';
+  ajustarLateral();
   const mesmaPagina = rotaAnterior && caminho === rotaAnterior.split('?')[0];
-  if (!mesmaPagina) { window.scrollTo(0, 0); if (rotaAnterior !== '') app.focus({ preventScroll: true }); }
+  if (volta) window.scrollTo(0, volta.y);
+  else if (!mesmaPagina) window.scrollTo(0, 0);
+  if (!mesmaPagina && rotaAnterior !== '') app.focus({ preventScroll: true });
   rotaAnterior = hash || ' ';
 }
 
+// Lateral mais alta que a tela: gruda pelo fim, para a parte de baixo não ficar inacessível.
+function ajustarLateral() {
+  const l = document.querySelector('.lateral');
+  if (l) l.style.top = Math.min(68, innerHeight - l.offsetHeight - 16) + 'px';
+}
+addEventListener('resize', ajustarLateral);
+document.fonts?.ready.then(ajustarLateral);
+
 document.addEventListener('click', ev => {
+  const ver = ev.target.closest('[data-ver-aba]');
+  if (ver) { trocarAba(ver.dataset.verAba); document.getElementById('abas-area').scrollIntoView(); return; }
   const mais = ev.target.closest('[data-mais]');
   if (mais) { const y = scrollY; limite += POR_PAGINA; rotear(); scrollTo(0, y); return; }
   const aba = ev.target.closest('[data-aba]');
@@ -816,7 +886,7 @@ document.getElementById('tema').addEventListener('click', () => {
 
 const maisRecente = noticias[0]?.meta.data;
 document.getElementById('data-edicao').textContent = maisRecente ? 'Edição de ' + dataBR(maisRecente) : '';
-document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês`;
+document.getElementById('contagem').textContent = [plural(noticias.length, 'notícia', 'notícias'), plural(edicoes.length, 'edição', 'edições'), dossies.length && plural(dossies.length, 'dossiê', 'dossiês')].filter(Boolean).join(' · ');
 document.getElementById('rodape').innerHTML = `Gerado em ${esc(new Date(DADOS.gerado).toLocaleString('pt-BR'))} a partir do cofre Obsidian · <a href="#/metodo">Como checamos</a>`;
 addEventListener('hashchange', rotear);
 rotear();
