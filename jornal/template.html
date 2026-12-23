@@ -13,7 +13,7 @@
 <style>
 :root {
   --papel: #f6f1e7; --tinta: #1b1a17; --tinta-2: #55514a; --regra: #1b1a17; --regra-2: #cfc6b4;
-  --destaque: #8c1d18; --cartao: #fbf8f1; --realce: #efe6d2;
+  --destaque: #8c1d18; --cartao: #fbf8f1; --realce: #efe6d2; --codigo: #1e1d1a; --codigo-tinta: #ece6d9;
   --v-confirmado: #1f6b3a; --v-provavel: #1d4f8a; --v-exagerado: #9a5200; --v-nao-verificavel: #6b6b6b; --v-bullshit: #a3161b;
   --titulo: "Playfair Display", Georgia, "Times New Roman", serif;
   --texto: "Source Serif 4", Georgia, serif;
@@ -22,13 +22,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833;
-    --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f;
+    --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
     --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
   }
 }
 :root[data-theme="dark"] {
   --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833;
-  --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f;
+  --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
   --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
 }
 * { box-sizing: border-box; }
@@ -36,6 +36,7 @@ html { scroll-padding-top: 16px; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 var(--texto); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 2px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pular { position: absolute; left: -9999px; top: 8px; background: var(--tinta); color: var(--papel); padding: 8px 12px; font: 14px var(--meta); z-index: 10; }
 .pular:focus { left: 8px; }
 .folha { max-width: 2400px; margin: 0 auto; padding: 0 clamp(16px, 2.6vw, 56px) 48px; }
@@ -228,6 +229,56 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .ac-corpo { padding: 0 0 18px; }
 .ac-corpo .evidencias ol { font-size: 15px; }
 .ac-corpo h4 { font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; margin: 16px 0 4px; }
+/* Baker Street (guias) */
+.bs-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 48px; padding: 10px 0 18px; }
+.bs-topo h1.pagina { font-size: clamp(36px, 5vw, 56px); }
+.bs-topo > div:first-child { flex: 1 1 480px; max-width: 680px; }
+.bs-topo p { margin: 0; font-size: 19px; line-height: 1.45; color: var(--tinta-2); }
+.bs-topo .filtros a { min-height: 44px; padding: 7px 16px; }
+.bs-destaque { border-top: 3px solid var(--regra); display: flex; flex-wrap: wrap; gap: 24px 56px; padding: 24px 0 30px; }
+.bs-destaque > div:first-child { flex: 1.25 1 420px; min-width: 0; }
+.bs-destaque h2 { font: 900 clamp(32px, 4.2vw, 54px)/1.06 var(--titulo); margin: 8px 0 14px; text-wrap: balance; overflow-wrap: break-word; }
+.bs-destaque h2 a { text-decoration: none; }
+.bs-destaque h2 a:hover { text-decoration: underline; }
+.bs-destaque p { margin: 0 0 16px; font-size: 20px; line-height: 1.5; color: var(--tinta-2); max-width: 34em; }
+.bs-sumario { flex: 1 1 340px; min-width: 0; background: var(--cartao); border: 1px solid var(--regra-2); padding: 18px 24px 14px; align-self: flex-start; }
+.bs-sumario h3 { font: 700 22px/1.2 var(--titulo); text-align: center; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 3px double var(--regra); }
+.bs-sumario ul { list-style: none; margin: 0; padding: 0; }
+.bs-sumario li { padding: 8px 0; border-bottom: 1px dotted var(--regra-2); }
+.bs-sumario li:last-child { border-bottom: 0; }
+.bs-grade { border-top: 3px solid var(--regra); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap: 40px; }
+.bs-grade .cartao { padding: 18px 0; border-bottom: 1px solid var(--regra-2); min-width: 0; }
+.bs-grade .cartao h3 { font-size: 24px; overflow-wrap: break-word; }
+.bs-nota { margin-top: 24px; }
+.guia h1 { text-wrap: balance; overflow-wrap: break-word; }
+.guia .g-resumo { font-size: 20px; line-height: 1.45; color: var(--tinta-2); margin: 0 0 16px; text-wrap: balance; }
+.guia .corpo { min-width: 0; }
+.guia .corpo h2 { font-size: 27px; line-height: 1.2; margin: 38px 0 10px; }
+.guia .corpo > :first-child, .guia .corpo > :first-child > h2 { margin-top: 0; }
+.guia .indice ul { list-style: none; margin: 0; padding: 0; }
+.guia .indice li { padding: 5px 0; }
+.g-caixa { background: var(--cartao); border: 1px solid var(--regra-2); padding: 18px 24px 8px; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 4px 44px; }
+.g-caixa > section { flex: 1 1 260px; min-width: 0; }
+.guia .corpo .g-caixa h2 { font-size: 20px; margin: 0 0 6px; }
+.g-caixa ul, .g-caixa ol { margin: 0 0 12px; padding-left: 20px; }
+.g-caixa p { margin: 0 0 12px; }
+.g-passo { display: flex; gap: 20px; padding: 22px 0 8px; border-top: 1px solid var(--regra-2); }
+.g-passo > .g-num { flex: none; min-width: 44px; font: 900 50px/1 var(--titulo); font-variant-numeric: lining-nums; color: var(--destaque); }
+.g-passo > div { flex: 1; min-width: 0; }
+.guia .corpo .g-passo h2 { margin: 4px 0 8px; font-size: 25px; }
+.guia .g-codigo { display: flex; align-items: stretch; background: var(--codigo); border-radius: 3px; margin: 0 0 16px; }
+.guia .g-codigo pre { flex: 1; min-width: 0; margin: 0; padding: 13px 16px; background: none; color: var(--codigo-tinta); font-size: 14.5px; line-height: 1.6; }
+.guia .g-codigo pre code { background: none; padding: 0; font-size: 1em; }
+.g-codigo button { flex: none; align-self: flex-start; min-width: 88px; min-height: 48px; padding: 0 14px; border: 0; background: none; color: var(--codigo-tinta); font: 600 13.5px var(--meta); cursor: pointer; }
+.g-codigo button:hover { text-decoration: underline; }
+.g-codigo button:focus-visible { outline-color: var(--codigo-tinta); outline-offset: -4px; }
+.g-continue { margin-top: 44px; }
+.guia .corpo .g-continue h2 { font: 700 13px var(--meta); margin: 0; }
+.g-continue ul { list-style: none; margin: 0; padding: 0; }
+.g-continue li { padding: 10px 0; border-bottom: 1px dotted var(--regra-2); }
+.g-continue a { text-decoration: none; font: 700 19px/1.3 var(--titulo); }
+.g-continue a:hover { text-decoration: underline; }
+
 .vazio { padding: 40px 0; color: var(--tinta-2); font-style: italic; }
 .metodo dt { font: 700 15px var(--meta); margin-top: 14px; }
 .metodo dd { margin: 4px 0 0 0; }
@@ -300,11 +351,12 @@ footer a { color: var(--tinta-2); }
       <a href="#/area/ia" data-rota="area/ia">IA</a>
       <a href="#/area/darkweb" data-rota="area/darkweb">Radar dark web</a>
       <a href="#/dossies" data-rota="dossies">Dossiês</a>
+      <a href="#/baker-street" data-rota="baker-street">Baker Street</a>
       <a href="#/arquivo" data-rota="arquivo">Arquivo</a>
       <a href="#/tags" data-rota="tags">Assuntos</a>
       <a href="#/metodo" data-rota="metodo">Como checamos</a>
     </div>
-    <form id="busca" role="search"><input type="search" name="q" placeholder="Buscar notícias…" aria-label="Buscar notícias"></form>
+    <form id="busca" role="search"><input type="search" name="q" placeholder="Buscar notícias e guias…" aria-label="Buscar notícias e guias"></form>
   </nav>
   <main id="app" tabindex="-1"></main>
   <footer id="rodape"></footer>
@@ -333,7 +385,7 @@ const dataLonga = d => { try { const s = new Date(d + 'T12:00:00').toLocaleDateS
 const tagsDe = n => (n.meta.tags || []).filter(t => t !== n.meta.area && t !== 'dossie');
 const plural = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
 const lnk = {
-  n: id => '#/n/' + encodeURIComponent(id), e: id => '#/e/' + encodeURIComponent(id), d: id => '#/d/' + encodeURIComponent(id),
+  n: id => '#/n/' + encodeURIComponent(id), e: id => '#/e/' + encodeURIComponent(id), d: id => '#/d/' + encodeURIComponent(id), g: id => '#/g/' + encodeURIComponent(id),
   tag: t => '#/tag/' + encodeURIComponent(t), data: d => '#/data/' + encodeURIComponent(d), veredito: v => '#/veredito/' + slug(v),
 };
 
@@ -365,6 +417,19 @@ const edPorId = Object.fromEntries(edicoes.map(e => [e.id, e]));
 const dossies = (DADOS.dossies || []).sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
 const dosPorId = Object.fromEntries(dossies.map(d => [d.id, d]));
 
+// Guias de Baker Street: texto de quem faz o jornal, sem checagem nem veredito. Rascunhos já ficam fora no jornal.mjs.
+const semCodigo = md => md.replace(/```[\s\S]*?(?:```|$)/g, '');
+const guias = (DADOS.guias || []).map(g => {
+  const corpo = g.corpo.replace(/\r\n/g, '\n').trim().replace(/^# .*(?:\n|$)/, '').trim();
+  const titulos = [...semCodigo(corpo).matchAll(/^## +(.+)$/gm)].map(m => m[1].trim());
+  const tags = [].concat(g.meta.tags || []).map(t => String(t).replace(/^#/, ''));
+  const meta = { ...g.meta, tags, titulo: g.meta.titulo || g.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' '), categoria: String(g.meta.categoria || 'Geral') };
+  return { id: g.id, meta, corpo, titulos, passos: titulos.filter(t => /^\d+\.\s/.test(t)).length,
+    leitura: Math.max(1, Math.round(corpo.split(/\s+/).length / 200)),
+    busca: slug([meta.titulo, meta.resumo, meta.categoria, corpo, tags.join(' ')].join(' ')) };
+}).sort((a, b) => String(b.meta.data || '').localeCompare(String(a.meta.data || '')) || String(a.meta.titulo).localeCompare(String(b.meta.titulo)));
+const guiaPorId = Object.fromEntries(guias.map(g => [g.id, g]));
+
 const edicaoDaNoticia = n => {
   const m = String(DADOS.noticias.find(x => x.id === n.id)?.corpo || '').match(/^Edição:\s*\[\[([^\]|]+)/m);
   if (m && edPorId[m[1].trim()]) return edPorId[m[1].trim()];
@@ -381,10 +446,13 @@ const descartadas = e => secaoMd(e.corpo, 'Descartado').split('\n').filter(l => 
 
 // ---------- Markdown ----------
 function wikilinks(md) {
-  return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, rotulo) => {
+  // Trechos de código passam intactos: `[[ -f x ]]` em shell não é wikilink.
+  return md.replace(/```[\s\S]*?(?:```|$)|`[^`\n]*`|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (tudo, id, rotulo) => {
+    if (!id) return tudo;
     id = id.trim();
     if (porId[id]) return `[${rotulo || porId[id].meta.titulo}](${lnk.n(id)})`;
     if (dosPorId[id]) return `[${rotulo || dosPorId[id].meta.titulo}](${lnk.d(id)})`;
+    if (guiaPorId[id]) return `[${rotulo || guiaPorId[id].meta.titulo}](${lnk.g(id)})`;
     if (edPorId[id]) return `[${rotulo || 'Edição ' + nomeArea(edPorId[id].meta.area) + ' de ' + dataBR(edPorId[id].meta.data)}](${lnk.e(id)})`;
     return rotulo || id;
   });
@@ -436,6 +504,59 @@ function cartao(n, { linha = true, data = true, chapeuArea = false } = {}) {
     ${linha ? `<p>${esc(linhaFina(n))}</p>` : ''}
     <div class="rodape-cartao">${selo(n)}${fontesTxt(n)}${data ? `<span>${esc(dataBR(n.meta.data))}</span>` : ''}${chipsTags(n, 2)}</div>
   </div>`;
+}
+
+const metaGuia = g => `${g.meta.data ? `<span>${esc(dataBR(g.meta.data))}</span>` : ''}<span>${g.passos ? plural(g.passos, 'passo', 'passos') : g.leitura + ' min de leitura'}</span>`;
+const cartaoGuia = g => `<div class="cartao">
+    <div class="chapeu">${esc(g.meta.categoria)}</div>
+    <h3><a href="${lnk.g(g.id)}">${esc(g.meta.titulo)}</a></h3>
+    ${g.meta.resumo ? `<p>${esc(g.meta.resumo)}</p>` : ''}
+    <div class="rodape-cartao">${metaGuia(g)}${chipsTags(g, 2)}</div>
+  </div>`;
+// Guias que batem com uma tag ou busca, acima da lista de notícias.
+const blocoGuias = lista => lista.length ? `<section style="margin:16px 0 24px"><h2 class="secao-titulo" style="border-top:0;margin:0">Em Baker Street</h2><div class="bs-grade">${lista.map(cartaoGuia).join('')}</div></section>` : '';
+
+// Corpo do guia: "No fim, você tem" e "Antes de começar" viram caixa, "## 1. Título" vira passo numerado,
+// e todo bloco de código ganha botão de copiar.
+function corpoGuia(g) {
+  const el = markdownEl(g.corpo);
+  el.querySelectorAll('pre').forEach(pre => {
+    const caixa = document.createElement('div');
+    caixa.className = 'g-codigo';
+    pre.replaceWith(caixa);
+    pre.tabIndex = 0;
+    caixa.append(pre);
+    caixa.insertAdjacentHTML('beforeend', '<button type="button" data-copiar aria-live="polite">Copiar</button>');
+  });
+  const saida = document.createElement('div');
+  const indice = [];
+  let alvo = saida, caixa = null;
+  for (const no of [...el.childNodes]) {
+    if (no.nodeName !== 'H2') { alvo.append(no); continue; }
+    const titulo = no.textContent.trim();
+    const passo = titulo.match(/^(\d+)\.\s+(.+)$/);
+    no.id = 'sec-' + indice.length;
+    no.tabIndex = -1;
+    indice.push(titulo);
+    if (/^(no fim, você tem|antes de começar)/i.test(titulo)) {
+      if (!caixa) { caixa = document.createElement('div'); caixa.className = 'g-caixa'; saida.append(caixa); }
+      alvo = document.createElement('section');
+      caixa.append(alvo);
+    } else {
+      caixa = null;
+      alvo = saida;
+      if (passo) {
+        const sec = document.createElement('section');
+        sec.className = 'g-passo';
+        sec.innerHTML = `<span class="g-num" aria-hidden="true">${passo[1]}</span><div></div>`;
+        saida.append(sec);
+        alvo = sec.lastChild;
+        no.innerHTML = no.innerHTML.replace(/^\s*\d+\.\s+/, `<span class="so-leitor">Passo ${passo[1]}: </span>`);
+      }
+    }
+    alvo.append(no);
+  }
+  return { html: saida.innerHTML, indice };
 }
 
 function contaVereditos(lista) {
@@ -589,6 +710,7 @@ const telas = {
         ${ORDEM.slice(0, 3).map(v => `<li><a class="selo ${vClasse(v)}" href="${lnk.veredito(v)}">${esc(v)}</a> ${esc(DESCRICAO[v])}</li>`).join('')}
         <li class="meta-txt">O número ao lado é a confiança, de 0 a 100. <a href="#/metodo">Método completo</a></li></ul></section>
       ${dossies.length ? `<section><h3 class="secao-titulo">Dossiês</h3><ul class="lista-simples">${dossies.slice(0, 4).map(d => `<li><a href="${lnk.d(d.id)}">${esc(d.meta.titulo)}</a> <span class="meta-txt">${esc(dataBR(d.meta.data))}</span></li>`).join('')}</ul></section>` : ''}
+      ${guias.length ? `<section><h3 class="secao-titulo">Baker Street</h3><ul class="lista-simples">${guias.slice(0, 3).map(g => `<li><a href="${lnk.g(g.id)}">${esc(g.meta.titulo)}</a> <span class="meta-txt">${esc(g.meta.categoria)}</span></li>`).join('')}</ul><p><a class="tag" href="#/baker-street">Todos os guias →</a></p></section>` : ''}
       <section><h3 class="secao-titulo">Assuntos de hoje</h3>${nuvem(capa, 18)}</section>
       ${datasAnt.length ? `<section><h3 class="secao-titulo">Edições anteriores</h3><ul class="lista-simples">${datasAnt.map(d => `<li><a href="${lnk.data(d)}">${esc(dataLonga(d))}</a> <span class="meta-txt">${noticias.filter(n => n.meta.data === d).length}</span></li>`).join('')}</ul><p><a class="tag" href="#/arquivo">Arquivo completo →</a></p></section>` : ''}
     </aside>`;
@@ -630,7 +752,12 @@ const telas = {
       <details style="margin:8px 0"><summary class="meta-txt" style="cursor:pointer">Assuntos de ${esc(nomeArea(a))}</summary><div style="margin-top:8px">${nuvem(lista, 40)}</div></details>`;
     return telas.lista(nomeArea(a), lista, { intro, base: '#/area/' + a });
   },
-  tag: t => telas.lista('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), { base: lnk.tag(t), chapeuArea: true }),
+  tag: t => telas.comGuias('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), guias.filter(g => g.meta.tags.includes(t)), { base: lnk.tag(t), chapeuArea: true }),
+  // Lista de notícias com os guias correspondentes acima. Só guias: não mostra "Nada por aqui".
+  comGuias(titulo, lista, gs, opcoes) {
+    if (gs.length && !lista.length) return { titulo, html: `<h1 class="pagina">${esc(titulo)}</h1>${blocoGuias(gs)}` };
+    return telas.lista(titulo, lista, { ...opcoes, intro: blocoGuias(gs) });
+  },
   data: d => telas.lista(dataLonga(d), noticias.filter(n => n.meta.data === d), { base: lnk.data(d), agrupar: false, chapeuArea: true,
     intro: `<p class="meta-txt">Edições do dia: ${edicoes.filter(e => e.meta.data === d).map(e => `<a href="${lnk.e(e.id)}">${esc(nomeArea(e.meta.area))}</a>`).join(' · ') || 'nenhuma'}</p>` }),
   veredito(v) {
@@ -641,9 +768,10 @@ const telas = {
   },
   busca(q) {
     const termos = slug(q).split(/-|\s+/).filter(Boolean);
-    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true });
+    const bate = x => termos.every(t => x.busca.includes(t));
+    return telas.comGuias(`Busca: “${q}”`, noticias.filter(bate), guias.filter(bate), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true });
   },
-  tags: () => ({ titulo: 'Assuntos', html: `<h1 class="pagina">Assuntos</h1><p class="meta-txt">Todas as tags, da mais usada para a menos usada.</p>${nuvem(noticias)}` }),
+  tags: () => ({ titulo: 'Assuntos', html: `<h1 class="pagina">Assuntos</h1><p class="meta-txt">Todas as tags, da mais usada para a menos usada.</p>${nuvem([...noticias, ...guias])}` }),
   arquivo() {
     const datas = [...new Set([...noticias.map(n => n.meta.data), ...edicoes.map(e => e.meta.data)])].sort().reverse();
     return { titulo: 'Arquivo', html: `<h1 class="pagina">Arquivo</h1><div class="lista">${datas.map(d => {
@@ -720,6 +848,45 @@ const telas = {
       <div class="corpo">${el.innerHTML}</div>
     </article>` };
   },
+  bakerStreet() {
+    const c = new URLSearchParams(location.hash.split('?')[1] || '').get('c');
+    const cats = {};
+    guias.forEach(g => { (cats[slug(g.meta.categoria)] ??= { nome: g.meta.categoria, q: 0 }).q++; });
+    const lista = cats[c] ? guias.filter(g => slug(g.meta.categoria) === c) : guias;
+    const lider = lista.find(g => g.meta.destaque === true) || lista[0];
+    const resto = lista.filter(g => g !== lider);
+    const filtros = Object.keys(cats).length > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por categoria">
+      <a href="#/baker-street" aria-current="${!cats[c]}">Todos ${guias.length}</a>
+      ${Object.entries(cats).sort((a, b) => a[1].nome.localeCompare(b[1].nome)).map(([k, v]) => `<a href="#/baker-street?c=${encodeURIComponent(k)}" aria-current="${k === c}">${esc(v.nome)} ${v.q}</a>`).join('')}</div>` : '';
+    return { titulo: 'Baker Street', html: `<div class="bs-topo"><div><h1 class="pagina">Baker Street</h1>
+      <p>Guias de quem usa: como organizar os agentes, como criar um ambiente para cada tarefa e o que deu certo no caminho.</p></div>${filtros}</div>
+      ${lider ? `<section class="bs-destaque" aria-label="Guia em destaque"><div>
+        <div class="chapeu">${esc(lider.meta.categoria)}</div>
+        <h2><a href="${lnk.g(lider.id)}">${esc(lider.meta.titulo)}</a></h2>
+        ${lider.meta.resumo ? `<p>${esc(lider.meta.resumo)}</p>` : ''}
+        <div class="rodape-cartao">${metaGuia(lider)}${chipsTags(lider, 4)}</div></div>
+        ${lider.titulos.length > 1 ? `<div class="bs-sumario"><h3>Neste guia</h3><ul>${lider.titulos.slice(0, 7).map(t => `<li>${esc(textoPlano(t))}</li>`).join('')}</ul></div>` : ''}
+      </section>` : '<p class="vazio">Nenhum guia ainda. Crie uma nota em <code>baker-street/</code> no cofre ou rode <code>/baker-street</code>.</p>'}
+      ${resto.length ? `<section class="bs-grade" aria-label="Outros guias">${resto.map(cartaoGuia).join('')}</section>` : ''}
+      <p class="meta-txt bs-nota">Os guias não passam pela checagem do jornal. Por isso não têm selo de veredito.</p>` };
+  },
+  guia(id) {
+    const g = guiaPorId[id];
+    if (!g) return null;
+    const { html, indice } = corpoGuia(g);
+    const mesmos = guias.filter(x => x !== g && x.meta.categoria === g.meta.categoria);
+    const continuar = [...mesmos, ...guias.filter(x => x !== g && !mesmos.includes(x))].slice(0, 3);
+    return { titulo: g.meta.titulo, html: `<article class="materia guia${indice.length > 2 ? ' dossie-wrap' : ''}">
+      <header class="m-cab"><div class="trilha"><a href="#/baker-street">Baker Street</a> › <a href="#/baker-street?c=${encodeURIComponent(slug(g.meta.categoria))}">${esc(g.meta.categoria)}</a></div>
+      <h1>${esc(g.meta.titulo)}</h1>
+      ${g.meta.resumo ? `<p class="g-resumo">${esc(g.meta.resumo)}</p>` : ''}
+      <div class="meta-materia">${metaGuia(g)}${chipsTags(g, 6)}<span>guia, sem checagem</span></div></header>
+      ${indice.length > 2 ? `<div class="indice" role="navigation" aria-label="Neste guia" style="margin-bottom:20px"><h2 class="secao-titulo">Neste guia</h2><ul class="meta-txt">${indice.map((t, i) => `<li><button type="button" data-ir="sec-${i}">${esc(t)}</button></li>`).join('')}</ul></div>` : ''}
+      <div class="corpo">${html}
+        ${continuar.length ? `<section class="g-continue"><h2 class="secao-titulo">Continue por aqui</h2><ul>${continuar.map(x => `<li><a href="${lnk.g(x.id)}">${esc(x.meta.titulo)}</a></li>`).join('')}</ul></section>` : ''}
+      </div>
+    </article>` };
+  },
   edicao(id) {
     const e = edPorId[id];
     if (!e) return null;
@@ -752,6 +919,8 @@ const telas = {
     <p>O veredito julga os fatos, não a manchete. Quando a manchete original exagera um fato verdadeiro, ela é reescrita e o exagero vira uma ressalva (red flag) na notícia.</p>
     <h2 class="secao-titulo" style="margin-top:26px">Radar dark web</h2>
     <p>O radar não é checado. Reúne o que rastreadores de ransomware e empresas de inteligência de ameaças publicam na web comum, sem acesso a Tor, sem nomes de vítimas e sem links para vazamentos.</p>
+    <h2 class="secao-titulo" style="margin-top:26px">Baker Street</h2>
+    <p>Os guias de Baker Street também não são checados. São textos de quem faz o jornal sobre como as coisas são montadas, e não notícias.</p>
   </article>` }),
 };
 
@@ -767,20 +936,35 @@ function rotear() {
     '': () => telas.inicio(), area: () => telas.area(arg), tag: () => telas.tag(arg), data: () => telas.data(arg),
     busca: () => telas.busca(arg), tags: () => telas.tags(), arquivo: () => telas.arquivo(), veredito: () => telas.veredito(arg),
     n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), metodo: () => telas.metodo(),
+    'baker-street': () => telas.bakerStreet(), g: () => telas.guia(arg),
   }[rota];
   const r = (tela && tela()) || { titulo: 'Página não encontrada', html: '<p class="vazio">Página não encontrada. <a href="#/">Voltar para a capa</a>.</p>' };
   const app = document.getElementById('app');
   app.innerHTML = r.html;
   document.title = r.titulo ? `${r.titulo} · Dr. Watsonews` : 'Dr. Watsonews · checagem diária';
   document.body.classList.toggle('interna', rota !== '');
-  const atual = rota === 'area' ? 'area/' + arg : rota;
+  const atual = rota === 'area' ? 'area/' + arg : rota === 'g' ? 'baker-street' : rota;
   document.querySelectorAll('#menu a').forEach(a => a.dataset.rota === atual ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const mesmaPagina = rotaAnterior && caminho === rotaAnterior.split('?')[0];
   if (!mesmaPagina) { window.scrollTo(0, 0); if (rotaAnterior !== '') app.focus({ preventScroll: true }); }
   rotaAnterior = hash || ' ';
 }
 
+// Em file:// a API de clipboard pode não existir; aí o texto fica selecionado e o execCommand tenta copiar.
+async function copiarCodigo(botao) {
+  const pre = botao.parentElement.querySelector('pre');
+  let ok = false;
+  try { await navigator.clipboard.writeText(pre.textContent.replace(/\n$/, '')); ok = true; } catch {
+    getSelection().selectAllChildren(pre);
+    try { ok = document.execCommand('copy'); } catch {}
+  }
+  botao.textContent = ok ? 'Copiado' : 'Selecionado';
+  setTimeout(() => { botao.textContent = 'Copiar'; }, 2000);
+}
+
 document.addEventListener('click', ev => {
+  const cop = ev.target.closest('[data-copiar]');
+  if (cop) { copiarCodigo(cop); return; }
   const mais = ev.target.closest('[data-mais]');
   if (mais) { const y = scrollY; limite += POR_PAGINA; rotear(); scrollTo(0, y); return; }
   const aba = ev.target.closest('[data-aba]');
@@ -816,7 +1000,7 @@ document.getElementById('tema').addEventListener('click', () => {
 
 const maisRecente = noticias[0]?.meta.data;
 document.getElementById('data-edicao').textContent = maisRecente ? 'Edição de ' + dataBR(maisRecente) : '';
-document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês`;
+document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês${guias.length ? ' · ' + plural(guias.length, 'guia', 'guias') : ''}`;
 document.getElementById('rodape').innerHTML = `Gerado em ${esc(new Date(DADOS.gerado).toLocaleString('pt-BR'))} a partir do cofre Obsidian · <a href="#/metodo">Como checamos</a>`;
 addEventListener('hashchange', rotear);
 rotear();
