@@ -8,6 +8,10 @@ O resultado são notas em um cofre [Obsidian](https://obsidian.md) (uma por not�
 
 **As notícias publicadas ficam em outro repositório: [O Giro do Watson](https://github.com/leandrookamada/giro-do-watson).** Este aqui guarda só o código e o método.
 
+## Identidade visual
+
+Logo, personagem animado, tokens e o guia de UX/UI ficam em [`marca/`](marca/README.md). Tudo é gerado por `node scripts/marca.mjs`.
+
 ## Inspiração e créditos
 
 A ideia vem do [frank_investigator](https://github.com/akitaonrails/frank_investigator), de akitaonrails: extrair alegações, seguir citações até a fonte primária, classificar a autoridade das fontes, tratar veículos do mesmo grupo editorial como uma voz só, caçar manipulação e decidir por consenso.
