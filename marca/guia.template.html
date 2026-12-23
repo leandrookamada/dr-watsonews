@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de UX/UI do Dr. Watsonews</title>
+<meta name="claude:search" content="Guia de identidade visual e interface do jornal Dr. Watsonews. Traz logo, personagem em pixel art com animações, cores, fontes, tamanhos, grade, modos claro, escuro e noturno, componentes, telas e acessibilidade. Visual de jornal antigo com um mascote pixelado. Também chamado de design system, style guide ou manual da marca.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+{{tokens}}
+</style>
+<style>
+/* O guia usa os próprios tokens. */
+:root { color-scheme: light; }
+:root[data-theme="dark"], :root[data-lab]:not([data-theme="light"]) { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 var(--texto); overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 2px; }
+main, header.topo, nav.guia > div, footer { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+img { max-width: 100%; height: auto; }
+img.px { display: inline-block; vertical-align: bottom; image-rendering: pixelated; }
+.so-escuro { display: none !important; }
+:root[data-theme="dark"] .so-escuro, :root[data-lab]:not([data-theme="light"]) .so-escuro { display: inline-block !important; }
+:root[data-theme="dark"] .so-claro, :root[data-lab]:not([data-theme="light"]) .so-claro { display: none !important; }
+
+header.topo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; padding-top: 40px; }
+header.topo h1 { font: 900 clamp(44px, 7.4vw, 92px)/.98 var(--titulo); letter-spacing: -.01em; margin: 0 0 18px; }
+header.topo p { font-size: 20px; line-height: 1.45; margin: 0 0 32px; max-width: 32em; }
+header.topo img { width: 416px; justify-self: end; }
+header.topo > div:last-child { text-align: right; line-height: 0; }
+
+nav.guia { position: sticky; top: 0; z-index: 2; background: var(--papel); border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); }
+nav.guia > div { display: flex; gap: 0 22px; align-items: center; }
+nav.guia .links { flex: 1; display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; }
+nav.guia a { flex: none; font: 600 14px var(--meta); text-decoration: none; padding: 14px 0 12px; }
+nav.guia a:hover { color: var(--destaque); }
+.modos { flex: none; display: flex; }
+.modos button { font: 600 13px var(--meta); min-height: 44px; padding: 0 10px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--tinta-2); cursor: pointer; }
+.modos button[aria-pressed="true"] { color: var(--tinta); border-color: var(--destaque); }
+
+main > section { padding: 56px 0 8px; }
+main > section > h2 { font: 900 clamp(32px, 4.4vw, 50px)/1.05 var(--titulo); margin: 0 0 12px; padding-top: 14px; border-top: 3px solid var(--regra); }
+h3 { font: 700 25px/1.2 var(--titulo); margin: 40px 0 10px; }
+h4 { font: 700 16px/1.3 var(--meta); margin: 0 0 8px; }
+p, li { max-width: 44em; }
+p { margin: 0 0 14px; }
+.nota { font-size: 15.5px; color: var(--tinta-2); }
+code { font: .86em var(--mono); overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: 15px/1.45 var(--meta); margin: 12px 0 20px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--regra-2); }
+thead th { font-weight: 700; border-bottom: 1px solid var(--regra); }
+tbody th { font-weight: 600; }
+td i, .paleta i { display: inline-block; width: 28px; height: 28px; margin-right: 8px; vertical-align: middle; border: 1px solid var(--borda-controle); padding: 6px; }
+td i b { display: block; width: 100%; height: 100%; }
+.duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 56px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 28px 32px; margin: 18px 0 24px; padding: 0; list-style: none; }
+.grade > * { font-size: 16px; line-height: 1.45; }
+.grade img { margin-bottom: 12px; }
+.principios { counter-reset: none; list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 56px; }
+.principios li { padding: 16px 0; border-top: 1px solid var(--regra-2); }
+.principios strong { display: block; font: 700 21px/1.25 var(--titulo); margin-bottom: 4px; }
+
+.logos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; margin: 20px 0; }
+.logos figure { margin: 0; padding: 32px 24px 16px; display: grid; gap: 22px; align-content: space-between; justify-items: center; grid-column: span 4; background: #fbf8f1; color: #1b1a17; min-height: 220px; }
+.logos .l6 { grid-column: span 6; } .logos .noite { background: #171614; color: #ece6d9; } .logos .chapado { background: #8c1d18; color: #f6f1e7; }
+.logos figcaption { font: 14px/1.4 var(--meta); text-align: center; }
+.logos img { image-rendering: auto; }
+.protecao { display: inline-block; background: repeating-linear-gradient(45deg, var(--regra-2) 0 1px, transparent 1px 7px); border: 1px dashed var(--borda-controle); padding: 12px; margin: 8px 0 12px; }
+.protecao span { display: block; background: var(--papel); line-height: 0; }
+.escada { display: flex; flex-wrap: wrap; gap: 20px 36px; align-items: end; margin: 16px 0 24px; }
+.escada div { text-align: center; font: 14px var(--meta); }
+.escada img { margin: 0 auto 8px; max-width: none; }
+.paleta { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; }
+/* Baker Street: o dia em cima e a noite embaixo, no mesmo arquivo. */
+:root { --noite: 0; } :root[data-theme="dark"], :root[data-lab]:not([data-theme="light"]) { --noite: 1; }
+.rua { position: relative; height: 208px; margin: 20px 0 32px; image-rendering: pixelated; background: url({{img:rua/rua.svg}}) right 96px top calc(var(--noite) * -208px) / 384px 416px repeat-x; }
+.rua i { position: absolute; right: 0; bottom: 0; width: 96px; height: 208px; background: url({{img:rua/221b.svg}}) 0 calc(var(--noite) * -208px) / 96px 416px no-repeat; }
+.rua b { position: absolute; left: clamp(12px, 2.4vw, 32px); top: 18px; padding: 14px 24px; font: 900 clamp(24px, 4vw, 40px)/1 var(--titulo); letter-spacing: .02em; text-transform: uppercase; background: var(--cartao); border: 3px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--cartao), inset 0 0 0 3px var(--regra-2); }
+.portas { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 20px 0; font: 600 14px/1.4 var(--meta); }
+.portas div { width: 104px; } .portas i { display: block; height: 96px; margin-bottom: 10px; image-rendering: pixelated; background: var(--p) 0 calc(var(--noite) * -96px) / 96px 192px no-repeat; }
+.casas { display: flex; gap: 24px; margin: 16px 0; } .casas span { min-width: 52px; text-align: center; font: 900 28px/50px var(--titulo); font-variant-numeric: lining-nums; background: var(--tinta); color: var(--papel); border: 1px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta), inset 0 0 0 3px var(--papel); }
+.anima { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 20px 0; }
+.anima img { margin-top: 80px; } .anima[style] img { margin-top: 0; } .anima img[alt*="inteiro"] { margin-top: 0; }
+.anima h4 { margin: 14px 0 0; } .anima p { font-size: 16px; line-height: 1.45; margin: 4px 0 0; }
+.anima button { all: unset; cursor: pointer; font: 600 14px var(--meta); min-height: 44px; line-height: 44px; text-decoration: underline; }
+.anima button:focus-visible { outline: 2px solid var(--destaque); }
+
+.tipos > div { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 6px 32px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--regra-2); }
+.tipos p { margin: 0; overflow-wrap: anywhere; } .tipos small { font: 14px/1.45 var(--meta); color: var(--tinta-2); }
+.regua { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 16px; align-items: center; font: 14px var(--meta); margin: 14px 0 24px; }
+.regua i { display: block; height: 16px; background: var(--destaque); }
+
+/* Componentes, com o mesmo CSS do jornal nas medidas de meta */
+.comp { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 56px; padding: 26px 0; border-top: 1px solid var(--regra-2); align-items: start; }
+.comp h3 { margin: 0 0 14px; } .comp ul { margin: 0; padding-left: 18px; font: 15px/1.5 var(--meta); } .comp li { margin-bottom: 5px; }
+.linha { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.selo { font: 700 12px var(--meta); letter-spacing: .06em; padding: 4px 8px; border: 1.5px solid currentColor; border-radius: 2px; white-space: nowrap; }
+.v1 { color: var(--v-confirmado); } .v2 { color: var(--v-provavel); } .v3 { color: var(--v-exagerado); } .v4 { color: var(--v-nao-verificavel); } .v5 { color: var(--v-bullshit); }
+.botao { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--meta); min-height: 44px; padding: 0 16px; background: none; border: 1px solid var(--borda-controle); border-radius: 3px; color: var(--tinta); cursor: pointer; }
+.botao:hover { background: var(--realce); }
+.pilula { font: 600 13px var(--meta); min-height: 44px; padding: 0 16px; border: 1px solid var(--borda-controle); border-radius: 999px; background: none; color: var(--tinta); cursor: pointer; }
+.pilula[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.campo { font: 16px var(--meta); height: 44px; width: 220px; padding: 0 12px; border: 1px solid var(--borda-controle); border-radius: 3px; background: var(--cartao); color: var(--tinta); }
+.menu { display: flex; flex-wrap: wrap; gap: 0 18px; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); }
+.menu span { padding: 14px 0 12px; border-bottom: 2px solid transparent; } .menu .on { color: var(--destaque); border-color: var(--destaque); }
+.chapeu { font: 700 12px var(--meta); text-transform: uppercase; letter-spacing: .12em; color: var(--destaque); }
+.cartao h4 { font: 700 20px/1.22 var(--titulo); margin: 4px 0 6px; } .cartao p { font-size: 16px; color: var(--tinta-2); margin: 0 0 10px; }
+.rod { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font: 13px var(--meta); color: var(--tinta-2); }
+.barra { display: flex; height: 10px; border-radius: 2px; overflow: hidden; }
+.legenda { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 12px var(--meta); color: var(--tinta-2); margin-top: 6px; } .legenda i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
+.caixa { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; color: var(--v-provavel); border: 1.5px solid currentColor; border-left-width: 6px; padding: 12px 16px; background: var(--cartao); }
+.caixa small { font: 13px var(--meta); color: var(--tinta-2); display: block; } .caixa strong { font: 900 22px/1.1 var(--titulo); }
+.medidor { display: inline-block; width: 120px; height: 8px; background: var(--regra-2); border-radius: 2px; margin: 0 8px; vertical-align: middle; } .medidor i { display: block; height: 100%; background: currentColor; border-radius: 2px; }
+.radar { border: 1.5px dashed var(--tinta-2); padding: 12px 14px; background: var(--cartao); } .radar b { display: inline-block; font: 700 12px var(--meta); letter-spacing: .1em; text-transform: uppercase; padding: 3px 7px; background: var(--tinta); color: var(--papel); }
+.terminal { background: var(--t-fundo); border: 1px solid var(--t-borda); color: var(--t-tinta); border-radius: 4px; font: 15px/1.6 var(--mono); padding: 12px 16px; } .terminal.scroll { white-space: pre; font-size: 14px; margin: 14px 0 20px; } .terminal b { color: var(--t-sinal); }
+.carimbao { display: inline-block; border: 4px double currentColor; padding: 14px 20px; transform: rotate(-4deg); text-align: center; font: 13px/1.5 var(--mono); } .carimbao strong { display: block; font-size: 27px; line-height: 1.15; }
+.estado { display: flex; gap: 20px; align-items: center; } .estado p { margin: 0; } .estado img { flex: none; }
+
+.fio { display: grid; gap: 6px; font: 13px/1.3 var(--meta); } .fio > *, .fio .sub > * { background: var(--realce); padding: 8px 10px; }
+.fio .sub { display: grid; gap: 6px; padding: 0; background: none; }
+.telas { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 32px; margin: 14px 0 28px; align-items: start; }
+footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2); }
+
+@media (max-width: 860px) {
+  .duas, .comp, header.topo { grid-template-columns: minmax(0, 1fr); }
+  header.topo > div:last-child { text-align: center; } header.topo img { width: 256px; } header.topo p { margin-bottom: 8px; }
+  .anima { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos figure, .logos .l6 { grid-column: span 12; min-height: 0; }
+  .tipos > div { grid-template-columns: minmax(0, 1fr); }
+  .telas { grid-template-columns: minmax(0, 1fr); }
+  nav.guia > div { flex-wrap: wrap; } nav.guia .links { flex: 1 0 100%; } main > section { padding-top: 40px; } nav.guia { position: static; }
+}
+@media (max-width: 600px) {
+  table { font-size: 14px; } .stack thead { display: none; } .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--regra-2); }
+  .stack th, .stack td { display: flow-root; border: 0; padding: 3px 0; } .stack td { padding-left: 8em; }
+  .stack td::before { content: attr(data-l); float: left; width: 7.5em; margin-left: -8em; color: var(--tinta-2); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<script>
+{ // Sem escolha do visualizador, segue o sistema.
+  const r = document.documentElement;
+  if (!r.dataset.theme) r.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+</script>
+</head>
+<body>
+<header class="topo">
+  <div>
+    <h1>Guia de UX/UI</h1>
+    <p>Dr. Watsonews é um jornal vitoriano apurado por um detetive de 32 pixels. A página é sóbria, em papel e tinta. Só o personagem é pixelado, e ele aparece onde ajuda a entender o que está acontecendo.</p>
+  </div>
+  <div>{{par:personagem/investigando|416|Dr. Watson em pixel art, de chapéu-coco e bigode, levando a lupa ao olho}}</div>
+</header>
+
+<nav class="guia" aria-label="Partes do guia"><div>
+  <div class="links"><a href="#principios">Princípios</a><a href="#logo">Logo</a><a href="#personagem">Personagem</a><a href="#cores">Cores</a><a href="#fontes">Fontes</a><a href="#espaco">Espaço</a><a href="#modos">Modos</a><a href="#componentes">Componentes</a><a href="#telas">Telas</a><a href="#baker-street">Baker Street</a><a href="#acesso">Acessibilidade</a><a href="#texto">Texto</a><a href="#aplicacao">Aplicação</a></div>
+  <div class="modos" role="group" aria-label="Ver o guia no modo"><button type="button" data-modo="light">Claro</button><button type="button" data-modo="dark">Escuro</button><button type="button" data-modo="lab">Noturno</button></div>
+</div></nav>
+
+<main>
+<section id="principios">
+  <h2>Cinco princípios</h2>
+  <ul class="principios">
+    <li><strong>O veredito vem antes do enfeite</strong>Quem lê precisa saber em um segundo o que foi confirmado. Selo, cor e confiança ganham de qualquer ilustração.</li>
+    <li><strong>Só o personagem é pixelado</strong>Texto, ícone e borda continuam nítidos. Não usamos fonte de pixel, botão de videogame nem moldura de 8 bits.</li>
+    <li><strong>Cor tem função</strong>Vinho é link e ação. As cinco cores de veredito só marcam veredito ou recomendação de ferramenta.</li>
+    <li><strong>Nada depende só da cor</strong>Todo veredito tem a palavra escrita. Todo gráfico tem legenda com número.</li>
+    <li><strong>A evidência fica perto</strong>Da capa à fonte primária são dois toques: abrir a notícia e “Ver as fontes”.</li>
+  </ul>
+</section>
+
+<section id="logo">
+  <h2>Logo</h2>
+  <p>O símbolo é o busto do Watson com a lupa no olho. O nome é Playfair Display Black, já convertido em contorno. O ponto do “Dr.” é um quadrado: três pixels do personagem dentro da tipografia do jornal.</p>
+  <div class="logos">
+    <figure class="l6"><img src="{{img:logo/horizontal.svg}}" width="462" alt="Logo horizontal do Dr. Watsonews"><figcaption>Horizontal, a versão principal<br><code>logo/horizontal.svg</code></figcaption></figure>
+    <figure class="l6 noite"><img src="{{img:logo/horizontal-escuro.svg}}" width="462" alt="Logo horizontal para fundo escuro"><figcaption>Fundo escuro: contorno claro em volta do personagem<br><code>logo/horizontal-escuro.svg</code></figcaption></figure>
+    <figure><img src="{{img:logo/empilhado.svg}}" width="232" alt="Logo empilhado"><figcaption>Empilhada, para capa e espaço quadrado<br><code>logo/empilhado.svg</code></figcaption></figure>
+    <figure><img src="{{img:logo/horizontal-mono.svg}}" width="308" alt="Logo em uma cor"><figcaption>Uma cor, para carimbo e impressão<br><code>logo/horizontal-mono.svg</code></figcaption></figure>
+    <figure class="chapado"><img src="{{img:logo/palavra-negativo.svg}}" width="232" alt="Nome Dr. Watsonews em negativo"><figcaption>Só o nome, para quando o símbolo já está por perto<br><code>logo/palavra-negativo.svg</code></figcaption></figure>
+  </div>
+
+  <div class="duas">
+    <div>
+      <h3>Medidas da construção</h3>
+      <p>A unidade é <strong>1u, um pixel do personagem</strong>. As medidas do logo são contadas nela.</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">Símbolo</th><td>32 × 32u</td></tr>
+          <tr><th scope="row">Altura da maiúscula do nome</th><td>12u</td></tr>
+          <tr><th scope="row">Ponto do “Dr.”</th><td>3 × 3u</td></tr>
+          <tr><th scope="row">Símbolo até o nome, horizontal</th><td>6u</td></tr>
+          <tr><th scope="row">Símbolo até o nome, empilhado</th><td>5u</td></tr>
+          <tr><th scope="row">Horizontal completo</th><td>154 × 32u</td></tr>
+          <tr><th scope="row">Empilhado completo</th><td>116 × 50u</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Área de proteção</h3>
+      <div class="protecao"><span>{{par:logo/horizontal|308|Logo com a área de proteção marcada}}</span></div>
+      <p>Deixe 6u livres em todos os lados. Com o símbolo a 64 px, são 12 px. Nenhum texto, borda ou foto entra nessa faixa.</p>
+    </div>
+  </div>
+
+  <h3>Tamanhos do símbolo</h3>
+  <p>Pixel art só fica nítida em múltiplo inteiro. Use 32, 64, 96, 128, 160, 192 ou 256 px. Abaixo de 32 px entra a versão mini, redesenhada em 16 × 16 sem a lupa.</p>
+  <div class="escada">
+    <div><img class="px" src="{{img:icones/favicon.svg}}" width="16" alt="Mini a 16 pixels"><br>16, mini</div>
+    <div>{{par:logo/simbolo|32|Símbolo a 32 pixels}}<br>32</div>
+    <div>{{par:logo/simbolo|64|Símbolo a 64 pixels}}<br>64</div>
+    <div>{{par:logo/simbolo|96|Símbolo a 96 pixels}}<br>96</div>
+    <div>{{par:logo/simbolo|160|Símbolo a 160 pixels}}<br>160</div>
+  </div>
+
+  <table class="stack">
+    <thead><tr><th>Onde</th><th>Versão</th><th>Computador</th><th>Celular</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cabeçalho da capa</th><td>Símbolo animado acima do nome em texto</td><td>96 px, nome até 84 px</td><td>64 px, nome a 40 px</td></tr>
+      <tr><th scope="row">Cabeçalho das páginas internas</th><td>Símbolo parado à esquerda do nome</td><td>64 px, nome a 44 px</td><td>32 px, nome a 30 px</td></tr>
+      <tr><th scope="row">Aba do navegador</th><td>Mini</td><td>16, 32 e 48 px</td><td>16, 32 e 48 px</td></tr>
+      <tr><th scope="row">Ícone na tela inicial</th><td>Símbolo sobre papel</td><td>192 e 512 px</td><td>180 px (iOS), 192 px</td></tr>
+      <tr><th scope="row">Avatar de rede social e GitHub</th><td>Símbolo sobre papel</td><td>1024 px</td><td>1024 px</td></tr>
+      <tr><th scope="row">README</th><td>Horizontal</td><td>462 px de largura</td><td>até 100%</td></tr>
+      <tr><th scope="row">Mínimo</th><td>Horizontal, empilhado, só o nome</td><td>154, 116 e 80 px de largura</td><td>igual</td></tr>
+    </tbody>
+  </table>
+  <p>No jornal, o nome do cabeçalho continua sendo texto de verdade, e o símbolo entra ao lado com <code>alt=""</code>. O logo em arquivo é para README, imagem de compartilhamento e apresentação.</p>
+
+  <h3>O que não fazer</h3>
+  <ul>
+    <li>Esticar, girar, inclinar ou aplicar sombra e brilho.</li>
+    <li>Usar tamanho quebrado, como 50 px, ou suavizar os pixels ao redimensionar um PNG.</li>
+    <li>Trocar as cores do personagem. Se faltar contraste, use a versão escura ou a de uma cor.</li>
+    <li>Pôr a versão clara sobre fundo escuro: o contorno some.</li>
+    <li>Trocar o chapéu-coco por boné de caçador ou pôr cachimbo. Isso é o Sherlock.</li>
+  </ul>
+</section>
+
+<section id="personagem">
+  <h2>Personagem</h2>
+  <p>É o Dr. Watson, não o Sherlock. No projeto, quem faz o trabalho são os coadjuvantes. Três traços o definem e não podem faltar: <strong>chapéu-coco com fita vinho, bigode de pontas viradas e gravata-borboleta</strong>. A lupa é o quarto elemento e só sai de cena quando ele lê ou cumprimenta.</p>
+
+  <h3>Animações</h3>
+  <div class="anima">
+    <div>{{par:personagem/investigando|160|Watson examina com a lupa}}<h4>Investigando</h4><p>{{duracao:investigando}}, uma volta na capa, contínua em vídeo.</p></div>
+    <div>{{par:personagem/lendo|160|Watson lê o jornal e vira a página}}<h4>Lendo</h4><p>{{duracao:lendo}}, contínua. Espera de mais de 1 segundo.</p></div>
+    <div>{{par:personagem/cumprimento|160|Watson tira o chapéu}}<h4>Cumprimento</h4><p>{{duracao:cumprimento}}, toca uma vez. Fim da edição.</p><button type="button" id="repetir">Repetir</button></div>
+    <div>{{par:personagem/corpo|160|Watson de corpo inteiro}}<h4>Corpo inteiro</h4><p>{{duracao:corpo}}, para aos 4,5 s. Página não encontrada.</p></div>
+  </div>
+  <ul>
+    <li>A animação troca de quadro sem transição. Nada de suavizar, girar ou deslizar entre pixels.</li>
+    <li>Só uma animação por tela. As demais ficam paradas.</li>
+    <li>GIF só onde SVG não entra, como em e-mail.</li>
+  </ul>
+  <p>Dentro de <code>&lt;img&gt;</code>, o navegador não avisa o SVG de que a pessoa pediu movimento reduzido. Por isso a animação entra sempre assim, com o quadro parado no <code>&lt;source&gt;</code>:</p>
+  <pre class="terminal scroll">&lt;picture&gt;
+  &lt;source media="(prefers-reduced-motion: reduce)" srcset="marca/logo/simbolo.svg"&gt;
+  &lt;img src="marca/personagem/investigando.svg" width="96" height="96" alt=""&gt;
+&lt;/picture&gt;</pre>
+  <table class="stack">
+    <thead><tr><th>Animação</th><th>Quadro parado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>investigando</code></th><td><code>logo/simbolo</code></td></tr>
+      <tr><th scope="row"><code>lendo</code></th><td><code>personagem/pose-lendo</code></td></tr>
+      <tr><th scope="row"><code>cumprimento</code></th><td><code>personagem/pose-parado</code></td></tr>
+      <tr><th scope="row"><code>corpo</code></th><td><code>personagem/pose-corpo</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>O elenco</h3>
+  <div class="anima" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div>{{par:personagem/lestrade|160|Lestrade, de capacete da polícia, consulta o bloco de notas}}<h4>Lestrade, a triagem</h4><p>Capacete da Scotland Yard, costeletas, lápis atrás da orelha e bloco de notas. Rosto magro e pressa.</p></div>
+    <div>{{par:logo/simbolo|160|Watson com a lupa}}<h4>Watson, o verificador</h4><p>Chapéu-coco, bigode e lupa. É o único que aparece no logo.</p></div>
+    <div>{{par:personagem/mycroft|160|Mycroft, de cartola e monóculo, desconfiado}}<h4>Mycroft, o cético</h4><p>Cartola, monóculo e sobrancelha erguida. Rosto largo, boca para baixo.</p></div>
+  </div>
+  <p>Todos têm uma peça vinho, que os liga à marca. Lestrade e Mycroft servem para explicar as etapas em “Como checamos”, na apresentação e na imagem de compartilhamento. Nunca substituem o Watson no logo.</p>
+
+  <h3>Uma expressão por veredito</h3>
+  <ul class="grade" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <li>{{par:personagem/pose-confirmado|128|Watson sorrindo}}<br><span class="selo v1">CONFIRMADO</span><br>Sorriso.</li>
+    <li>{{par:personagem/pose-provavel|128|Watson cauteloso olhando de lado}}<br><span class="selo v2">PROVÁVEL</span><br>Olha de lado, cauteloso.</li>
+    <li>{{par:personagem/pose-exagerado|128|Watson com sobrancelha erguida}}<br><span class="selo v3">EXAGERADO</span><br>Uma sobrancelha erguida.</li>
+    <li>{{par:personagem/pose-nao-verificavel|128|Watson procurando com a lupa}}<br><span class="selo v4">NÃO VERIFICÁVEL</span><br>Ainda procurando.</li>
+    <li>{{par:personagem/pose-bullshit|128|Watson bravo}}<br><span class="selo v5">BULLSHIT</span><br>Bravo, boca aberta.</li>
+  </ul>
+  <p>As expressões servem para explicar a escala na página “Como checamos”, com 64 px. <strong>Não entram em notícia, manchete ou lista</strong>: uma careta ao lado de uma pessoa ou partido vira opinião, e o jornal só julga fatos.</p>
+
+  <h3>Onde ele aparece e onde não</h3>
+  <table class="stack">
+    <thead><tr><th>Lugar</th><th>Aparece?</th><th>Como</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cabeçalho</th><td>Sim</td><td>Animado na capa, parado nas internas</td></tr>
+      <tr><th scope="row">Lista vazia, busca sem resultado</th><td>Sim</td><td><code>pose-parado</code>, 96 px</td></tr>
+      <tr><th scope="row">Página não encontrada</th><td>Sim</td><td>Corpo inteiro, 96 × 144 px</td></tr>
+      <tr><th scope="row">Fim da capa</th><td>Sim</td><td>Cumprimento, 64 px, uma vez</td></tr>
+      <tr><th scope="row">Corpo da notícia e caixa do veredito</th><td>Não</td><td>A checagem fala sozinha</td></tr>
+      <tr><th scope="row">Radar dark web</th><td>Não</td><td>Crime e vítima não combinam com mascote</td></tr>
+      <tr><th scope="row">Avisos legais das ferramentas</th><td>Não</td><td>Aviso sério, sem personagem</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Paleta do desenho</h3>
+  <ul class="paleta">{{paleta}}</ul>
+  <p class="nota">A letra é o código usado em <code>marca/sprites.mjs</code>. A luz vem de cima e da esquerda. O traço tem 1 pixel. Não entra cor nova sem trocar o arquivo.</p>
+</section>
+
+<section id="cores">
+  <h2>Cores</h2>
+  <p>Papel, tinta e um vinho. Numa tela comum, conte com cerca de 85% de papel, 12% de tinta e 3% de cor. São os mesmos valores do jornal, em <code>marca/tokens.css</code>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Token</th><th>Claro</th><th>Escuro</th><th>Noturno</th></tr></thead>
+    <tbody>{{tabela-cores}}</tbody>
+  </table></div>
+
+  <div class="duas">
+    <div>
+      <h3>Para que serve cada uma</h3>
+      <table>
+        <tbody>
+          <tr><th scope="row"><code>--papel</code></th><td>Fundo da página</td></tr>
+          <tr><th scope="row"><code>--cartao</code></th><td>Caixa, campo e código sobre o papel</td></tr>
+          <tr><th scope="row"><code>--realce</code></th><td>Fundo ao passar o mouse e “Por que importa”</td></tr>
+          <tr><th scope="row"><code>--tinta</code></th><td>Título e texto</td></tr>
+          <tr><th scope="row"><code>--tinta-2</code></th><td>Linha fina, data e legenda</td></tr>
+          <tr><th scope="row"><code>--regra</code>, <code>--regra-2</code></th><td>Fio forte de seção e fio leve entre itens</td></tr>
+          <tr><th scope="row"><code>--borda-controle</code></th><td>Borda de botão, campo e filtro. Contraste mínimo de 3</td></tr>
+          <tr><th scope="row"><code>--destaque</code></th><td>Link ativo, chapéu da notícia, foco</td></tr>
+          <tr><th scope="row"><code>--sinal</code>, <code>--t-*</code></th><td>Só no Laboratório 221B</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Contraste medido</h3>
+      <p>Pior caso de cada cor de texto sobre papel, cartão e realce. O mínimo é 4,5.</p>
+      <table>
+        <thead><tr><th>Texto</th><th>Claro</th><th>Escuro</th><th>Noturno</th></tr></thead>
+        <tbody>{{contraste}}</tbody>
+      </table>
+    </div>
+  </div>
+  <p>Vermelho de <code>BULLSHIT</code> e vinho de destaque são parecidos no claro. Por isso o selo tem sempre borda e palavra, e o link nunca tem borda.</p>
+</section>
+
+<section id="fontes">
+  <h2>Fontes</h2>
+  <p>Quatro famílias, cada uma com um trabalho. As de fora vêm do Google Fonts, com licença aberta (OFL).</p>
+  <table class="stack">
+    <thead><tr><th>Família</th><th>Pesos</th><th>Uso</th><th>Reserva</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Playfair Display</th><td>700, 900</td><td>Nome, manchete e título</td><td>Georgia</td></tr>
+      <tr><th scope="row">Source Serif 4</th><td>400, 400 itálico, 600</td><td>Texto corrido, linha fina e lema</td><td>Georgia</td></tr>
+      <tr><th scope="row">Fonte do sistema</th><td>400, 600, 700</td><td>Menu, selo, data, botão e tabela</td><td>Segoe UI</td></tr>
+      <tr><th scope="row">IBM Plex Mono</th><td>400, 600</td><td>Código; no Laboratório, substitui a do sistema</td><td>Consolas</td></tr>
+    </tbody>
+  </table>
+  <h3>Escala</h3>
+  <div class="tipos">
+    <div><p style="font:900 clamp(40px,8vw,84px)/1 var(--titulo);letter-spacing:-.01em">Dr. Watsonews</p><small>Nome na capa<br>900, 40 a 84 px, entrelinha 1</small></div>
+    <div><p style="font:900 clamp(30px,5vw,46px)/1.08 var(--titulo)">Título da notícia</p><small>Título da matéria<br>900, 30 a 46 px, entrelinha 1,08</small></div>
+    <div><p style="font:900 clamp(26px,3.4vw,38px)/1.1 var(--titulo)">Manchete da área</p><small>Manchete<br>900, 26 a 38 px, entrelinha 1,1</small></div>
+    <div><p style="font:900 26px/1.1 var(--titulo)">Tech</p><small>Nome da área<br>900, 26 px, entrelinha 1,1</small></div>
+    <div><p style="font:700 20px/1.22 var(--titulo)">Título de cartão na grade</p><small>Cartão<br>700, 20 px, entrelinha 1,22</small></div>
+    <div><p style="font-size:19px;color:var(--tinta-2)">A linha fina resume o fato em uma frase.</p><small>Linha fina<br>400, 19 px, entrelinha 1,55</small></div>
+    <div><p>O texto da notícia tem até 760 px de largura, para a linha não cansar.</p><small>Texto<br>400, 17 px (16,5 no celular), entrelinha 1,55</small></div>
+    <div><p style="font:700 13px var(--meta);text-transform:uppercase;letter-spacing:.1em">Edições anteriores</p><small>Título de seção<br>700, 13 px, maiúsculas, espaço 0,1 em</small></div>
+    <div><p style="font:13px/1.4 var(--meta);color:var(--tinta-2)">2 fontes · checagem dupla · 3 min de leitura</p><small>Apoio<br>400, 13 px, entrelinha 1,4</small></div>
+    <div><p class="chapeu">Cybersecurity</p><small>Chapéu e selo<br>700, 12 px, maiúsculas. É o menor texto permitido</small></div>
+  </div>
+  <p style="margin-top:18px">Maiúsculas só até 14 px e em rótulo curto. Itálico só no lema e em citação. Número em tabela alinha à direita.</p>
+</section>
+
+<section id="espaco">
+  <h2>Espaço e grade</h2>
+  <div class="duas">
+    <div>
+      <h3>Espaços</h3>
+      <div class="regua">
+        <span>4 px, <code>--e-1</code></span><i style="width:4px"></i><span>8 px, <code>--e-2</code></span><i style="width:8px"></i><span>12 px, <code>--e-3</code></span><i style="width:12px"></i><span>16 px, <code>--e-4</code></span><i style="width:16px"></i><span>24 px, <code>--e-5</code></span><i style="width:24px"></i><span>32 px, <code>--e-6</code></span><i style="width:32px"></i><span>48 px, <code>--e-7</code></span><i style="width:48px"></i><span>64 px, <code>--e-8</code></span><i style="width:64px"></i>
+      </div>
+      <p>Dentro de um cartão, 4 a 12. Entre cartões, 14 a 24. Entre colunas, 32. Entre seções, 32 a 64.</p>
+    </div>
+    <div>
+      <h3>Fios, cantos e sombras</h3>
+      <table>
+        <tbody>
+          <tr><th scope="row">Fio duplo de 3 px</th><td>Topo do menu, uma vez por página</td></tr>
+          <tr><th scope="row">Fio de 3 px</th><td>Começo de seção</td></tr>
+          <tr><th scope="row">Fio de 1 px</th><td>Entre cartões</td></tr>
+          <tr><th scope="row">Pontilhado de 1 px</th><td>Entre itens de lista de links</td></tr>
+          <tr><th scope="row">Tracejado de 1,5 px</th><td>Conteúdo sem checagem (radar)</td></tr>
+          <tr><th scope="row">Canto</th><td>2 px no selo, 3 px no botão, 4 px no terminal, redondo só no filtro</td></tr>
+          <tr><th scope="row">Sombra</th><td>Nenhuma. Jornal é plano</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3>Larguras de tela</h3>
+  <table class="stack">
+    <thead><tr><th>Tela</th><th>Capa</th><th>Notícia</th><th>Menu</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Até 760 px</th><td>1 coluna, margem de 16 px</td><td>1 coluna, caixa do veredito antes do texto</td><td>Rola para o lado, busca embaixo</td></tr>
+      <tr><th scope="row">761 a 1199 px</th><td>2 colunas, 2 para 1, com 32 px entre elas</td><td>1 coluna de 740 px</td><td>Uma linha, busca de 150 px</td></tr>
+      <tr><th scope="row">1200 a 1799 px</th><td>2 colunas, 2 para 1</td><td>Texto de até 760 px e lateral de 300 a 360 px</td><td>Uma linha; busca de 220 px a partir de 1360 px</td></tr>
+      <tr><th scope="row">1800 px ou mais</th><td>3 áreas lado a lado e lateral de 380 px</td><td>Lateral de 400 px (desde 1700 px)</td><td>Uma linha</td></tr>
+    </tbody>
+  </table>
+  <p>A folha vai até 2400 px, com margem lateral de 16 a 56 px. Lista simples tem até 780 px. O Laboratório tem até 1320 px.</p>
+</section>
+
+<section id="modos">
+  <h2>Modos</h2>
+  <p>Os botões Claro, Escuro e Noturno no menu deste guia trocam tudo ao vivo, inclusive o contorno do personagem.</p>
+  <table class="stack">
+    <thead><tr><th>Modo</th><th>Quando entra</th><th>O que muda</th><th>Personagem</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Claro</th><td>Padrão, ou escolha da pessoa</td><td>Tinta sobre papel</td><td>Contorno escuro</td></tr>
+      <tr><th scope="row">Escuro</th><td>O sistema pede, ou escolha da pessoa</td><td>Papel vira preto quente, nunca preto puro. Cores de veredito clareiam</td><td>Arquivos <code>-escuro</code></td></tr>
+      <tr><th scope="row">Noturno</th><td>Só no Laboratório 221B, se a pessoa não fixou o claro</td><td>Verde de terminal no lugar do vinho, Plex Mono nos rótulos</td><td>Arquivos <code>-escuro</code></td></tr>
+      <tr><th scope="row">Movimento reduzido</th><td><code>prefers-reduced-motion</code></td><td>Sem rolagem suave e sem animação</td><td>Quadro parado, por <code>&lt;picture&gt;</code></td></tr>
+      <tr><th scope="row">Contraste forçado</th><td><code>forced-colors</code></td><td>Cores do sistema. A barra de vereditos precisa de <code>forced-color-adjust: none</code></td><td>Sem mudança</td></tr>
+      <tr><th scope="row">Impressão</th><td><code>@media print</code></td><td>Fundo branco, texto de 11 pt, sem menu, busca e lateral. Endereço da fonte escrito ao lado do link</td><td>Versão de uma cor, 64 px</td></tr>
+    </tbody>
+  </table>
+  <p>A escolha fica guardada no navegador, na chave <code>tema</code>. O botão mostra o modo para onde vai (“Escuro” quando está claro). O papel não vira branco puro em nenhum modo de tela.</p>
+</section>
+
+<section id="componentes">
+  <h2>Componentes</h2>
+  <p>São as medidas do jornal, e valem para componente novo. O conteúdo dos exemplos é fictício.</p>
+
+  <div class="comp"><div><h3>Menu</h3><div class="menu"><span class="on">Hoje</span><span>Tech</span><span>Política</span><span>IA</span><span>Arquivo</span></div></div>
+    <ul><li>44 px de altura por item, 18 px entre itens (13 px até 1359 px de tela)</li><li>Letra 600, 13 px, maiúsculas, espaço 0,08 em</li><li>Página atual: vinho, fio de 2 px embaixo e <code>aria-current="page"</code></li><li>No celular rola para o lado, com o fim esmaecido para mostrar que continua</li></ul></div>
+
+  <div class="comp"><div><h3>Botão e busca</h3><div class="linha"><button class="botao" type="button">Mostrar mais 30</button><input class="campo" id="ex-busca" type="search" placeholder="Buscar…" aria-label="Exemplo de busca"></div></div>
+    <ul><li>44 px de altura, 16 px de margem interna, canto de 3 px, borda de 1 px</li><li>Botão com letra 600 de 14 px. Campo com 16 px: menor que isso, o iPhone dá zoom sozinho</li><li>Mouse em cima: fundo <code>--realce</code>. Foco: contorno vinho de 2 px, afastado 2 px</li><li>Desativado: 50% de opacidade e o motivo escrito ao lado</li><li>Não há botão cheio de cor. O jornal não tem ação que precise gritar</li></ul></div>
+
+  <div class="comp"><div><h3>Filtro</h3><div class="linha" id="filtros"><button class="pilula" type="button" aria-pressed="true">Todas 21</button><button class="pilula" type="button" aria-pressed="false">Confirmado 9</button><button class="pilula" type="button" aria-pressed="false">Provável 6</button></div></div>
+    <ul><li>44 px de altura, 16 px de margem lateral, canto redondo, 8 px entre filtros</li><li>Ligado: tinta com texto papel</li><li>Mostra sempre a quantidade. Filtro com zero não aparece</li></ul></div>
+
+  <div class="comp"><div><h3>Selo de veredito</h3><div class="linha"><span class="selo v1">CONFIRMADO · 90</span><span class="selo v2">PROVÁVEL · 72</span><span class="selo v3">EXAGERADO · 61</span></div></div>
+    <ul><li>25 px de altura, margem interna de 4 × 8 px, borda de 1,5 px, canto de 2 px</li><li>Letra 700 de 12 px, maiúsculas</li><li>O número é a confiança, de 0 a 100, sem “%”</li><li><code>NÃO VERIFICÁVEL</code> e <code>BULLSHIT</code> só aparecem na tabela “Descartado” e em “Como checamos”</li></ul></div>
+
+  <div class="comp"><div><h3>Barra de vereditos</h3><div class="barra" role="img" aria-label="9 confirmadas, 6 prováveis, 6 exageradas"><span style="width:43%;background:var(--v-confirmado)"></span><span style="width:28.5%;background:var(--v-provavel)"></span><span style="width:28.5%;background:var(--v-exagerado)"></span></div><div class="legenda"><span><i style="background:var(--v-confirmado)"></i>confirmado 9</span><span><i style="background:var(--v-provavel)"></i>provável 6</span><span><i style="background:var(--v-exagerado)"></i>exagerado 6</span></div></div>
+    <ul><li>10 px de altura, largura toda da coluna, mínimo de 240 px</li><li>Ordem fixa, do melhor para o pior</li><li>Legenda de 12 px com quadrado de 9 px, palavra e número</li></ul></div>
+
+  <div class="comp"><div><h3>Cartão de notícia</h3><div class="cartao"><span class="chapeu">Cybersecurity</span><h4>Fabricante corrige falha explorada antes do aviso</h4><p>O boletim confirma a correção, mas não diz quantos clientes foram afetados.</p><div class="rod"><span class="selo v2">PROVÁVEL · 72</span><span>2 fontes</span><span>#patch</span></div></div></div>
+    <ul><li>Ordem: chapéu, título, linha fina, rodapé com selo</li><li>14 px acima e abaixo, fio leve no fim, sem fundo e sem borda lateral</li><li>Título com até 3 linhas e linha fina com até 2</li><li>Grade de 2 colunas com 28 px entre elas; 1 coluna quando a área tem até 560 px e 4 a partir de 1000 px</li><li>O link é o título. O cartão inteiro não é clicável</li></ul></div>
+
+  <div class="comp"><div><h3>Caixa do veredito</h3><div class="caixa"><div><small>Veredito</small><strong>PROVÁVEL</strong></div><small style="color:var(--tinta)">Confiança <span class="medidor" style="color:var(--v-provavel)"><i style="width:72%"></i></span> 72/100</small></div></div>
+    <ul><li>Borda de 1,5 px na cor do veredito e 6 px à esquerda</li><li>Margem interna de 12 × 16 px, veredito em Playfair 900 de 22 px</li><li>Medidor de 120 × 8 px, sempre com o número</li><li>No celular vem antes do texto. Em tela larga fica na lateral, com 300 a 400 px</li></ul></div>
+
+  <div class="comp"><div><h3>Radar, sem checagem</h3><div class="radar"><b>Radar · sem checagem</b><p style="margin:8px 0 0">Alegações publicadas por rastreadores. O jornal não confirmou nenhuma.</p></div></div>
+    <ul><li>Borda tracejada de 1,5 px: é o sinal visual de “não checado”. Não use tracejado para mais nada</li><li>Etiqueta de 12 px, papel sobre tinta</li><li>Nunca leva selo de veredito nem personagem</li></ul></div>
+
+  <div class="comp"><div><h3>Terminal e carimbo</h3><div class="terminal"><b>221b:~$</b> buscar nmap</div><div style="padding:22px 12px 0"><span class="carimbao v1"><strong>ADOTAR</strong>nota 4,4 de 5</span></div></div>
+    <ul><li>Só no Laboratório 221B</li><li>Terminal: fundo escuro em todos os modos, Plex Mono de 15 px, canto de 4 px, 12 × 16 px de margem interna</li><li>Carimbo: borda dupla de 4 px, inclinado 4 graus, palavra de 27 px. Um por ficha</li><li>Na lista, versão reta de 13 px com borda de 1,5 px</li></ul></div>
+
+  <div class="comp"><div><h3>Abas e acordeão</h3><div class="menu" style="border-top:0;border-bottom:2px solid var(--regra);text-transform:none;letter-spacing:0"><span class="on" style="color:var(--tinta);padding-inline:16px">Tech 7</span><span style="padding-inline:16px">Política 7</span><span style="padding-inline:16px">IA 7</span></div></div>
+    <ul><li>Aba com 44 px de altura e 16 px nas laterais, letra 700 de 14 px</li><li>Aba ativa: fio vinho de 3 px. Setas, Home e End trocam de aba</li><li>Item do acordeão: 14 px acima e abaixo, título de 20 px, sinal de 24 px à direita, área de toque na linha toda</li></ul></div>
+
+  <div class="comp"><div><h3>Ícones</h3><div class="linha"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Trocar modo</span></div></div>
+    <ul><li>16 × 16 px, traço de 1,5 px, na cor do texto, em SVG no próprio HTML</li><li>Sempre ao lado de uma palavra. Hoje só o botão de modo precisa de ícone</li><li>Setas (→ ↓ ›) são texto. Sem emoji na interface</li></ul></div>
+
+  <h3>Estados</h3>
+  <div class="grade">
+    <div class="estado">{{par:personagem/pose-parado|96|}}<p><strong>Vazio.</strong> Nenhuma notícia com esse filtro. Tente “Todas”.</p></div>
+    <div class="estado">{{par:personagem/lendo|96|}}<p><strong>Esperando.</strong> Lendo as fontes. Só depois de 1 segundo.</p></div>
+    <div class="estado">{{par:personagem/corpo|64|}}<p><strong>Não encontrada.</strong> Esta página não existe. Volte para a capa.</p></div>
+  </div>
+</section>
+
+<section id="telas">
+  <h2>Telas e caminhos</h2>
+  <p>Todo caminho começa na capa e termina na fonte. São três perguntas, nesta ordem: o que aconteceu hoje, dá para confiar, onde está a prova.</p>
+  <h3>Capa</h3>
+  <div class="telas">
+    <div class="fio"><div>Faixa: data, contagem, modo (44 px)</div><div style="padding:22px 10px;text-align:center">Símbolo de 96 px e nome de até 84 px, lema</div><div>Menu e busca (51 px)</div><div>Resumo do dia e barra de vereditos</div><div class="sub" style="grid-template-columns:2fr 1fr"><div style="min-height:150px">Áreas: manchete, 4 cartões, lista de títulos</div><div>Radar, como ler os selos, dossiês, guias, ferramentas, assuntos, edições anteriores</div></div><div>Todas as notícias em abas por área</div><div>Cumprimento de 64 px e rodapé</div></div>
+    <div class="fio"><div>Faixa</div><div style="text-align:center">Símbolo 64, nome 40</div><div>Menu, rola</div><div>Busca</div><div>Resumo do dia</div><div style="min-height:90px">Áreas, uma embaixo da outra</div><div>Lateral vira o fim da página</div><div>Abas</div></div>
+  </div>
+  <h3>Notícia</h3>
+  <div class="telas">
+    <div class="fio"><div>Cabeçalho interno: símbolo de 64 px e nome de 44 px, sem lema</div><div>Trilha, chapéu, título de até 46 px, data e tempo de leitura</div><div class="sub" style="grid-template-columns:2fr 1fr"><div style="min-height:140px">Texto de até 760 px: abertura, por que importa, evidências, ressalvas</div><div class="sub"><div>Caixa do veredito</div><div>Da mesma edição</div></div></div></div>
+    <div class="fio"><div>Símbolo 32, nome 30</div><div>Título de 30</div><div>Caixa do veredito</div><div style="min-height:90px">Texto</div><div>Evidências</div><div>Relacionadas</div></div>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Tela</th><th>Endereço</th><th>Pergunta que responde</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Capa</th><td><code>#/</code></td><td>O que aconteceu hoje?</td></tr>
+      <tr><th scope="row">Área</th><td><code>#/area/tech</code></td><td>O que há sobre o que eu sigo?</td></tr>
+      <tr><th scope="row">Notícia</th><td><code>#/n/…</code></td><td>Dá para confiar, e por quê?</td></tr>
+      <tr><th scope="row">Edição</th><td><code>#/e/…</code></td><td>O que entrou e o que foi descartado?</td></tr>
+      <tr><th scope="row">Laboratório e ficha</th><td><code>#/ferramentas</code>, <code>#/f/…</code></td><td>Vale usar esta ferramenta?</td></tr>
+      <tr><th scope="row">Dossiê</th><td><code>#/d/…</code></td><td>Como isso funciona a fundo?</td></tr>
+      <tr><th scope="row">Baker Street e guia</th><td><code>#/baker-street</code>, <code>#/g/…</code></td><td>Como eu faço?</td></tr>
+      <tr><th scope="row">Arquivo, assuntos e busca</th><td><code>#/arquivo</code>, <code>#/tags</code>, <code>#/busca/…</code></td><td>Onde estava aquela notícia?</td></tr>
+      <tr><th scope="row">Método</th><td><code>#/metodo</code></td><td>Como o jornal decide?</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Movimento da interface</h3>
+  <p>Fora do personagem, quase nada se move. Mudança de cor ao passar o mouse é imediata. Rolagem até a evidência é suave e fica instantânea com movimento reduzido. Não há elemento que entra deslizando, carrossel nem paralaxe.</p>
+</section>
+
+<section id="baker-street">
+  <h2>Baker Street</h2>
+  <p>A área de guias é uma rua, e cada guia é uma porta. Troque o modo no menu: de noite, janelas e lampiões acendem.</p>
+  <div class="rua" role="img" aria-label="Fachadas da Baker Street, com a placa da rua e a casa 221B"><i></i><b aria-hidden="true">Baker Street</b></div>
+  <h3>Portas por categoria</h3>
+  <div class="portas"><div><i style="--p:url({{img:rua/porta-vinho.svg}})"></i>Agentes<br>vinho</div><div><i style="--p:url({{img:rua/porta-petroleo.svg}})"></i>Ambientes<br>petróleo</div><div><i style="--p:url({{img:rua/porta-latao.svg}})"></i>Rotinas<br>latão</div><div><i style="--p:url({{img:rua/porta-grafite.svg}})"></i>Outras<br>grafite</div></div>
+  <p>Fechada na lista; aberta com o mouse, com o teclado e na página do guia. A cor é só da porta: em texto, borda ou selo, cor quer dizer veredito, e guia não tem veredito.</p>
+  <h3>Número de casa</h3>
+  <div class="casas" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+  <table class="stack">
+    <thead><tr><th>Peça</th><th>Medida</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rua</th><td>208 px de altura, 2 px por pixel</td><td>Só no topo da lista. Repete para os lados</td></tr>
+      <tr><th scope="row">221B</th><td>96 × 208 px, a 96 px da borda direita; no celular, encostada</td><td>Uma por tela, com o Dr. Watson de 64 × 96 px. Ele toca uma vez e para</td></tr>
+      <tr><th scope="row">Placa grande</th><td>Nome de 27 a 46 px, em maiúsculas; borda de 3 px e fio interno</td><td>É o título da página</td></tr>
+      <tr><th scope="row">Placa pequena</th><td>44 px de altura, letra de 15 px</td><td>No guia, é o link de volta para a área</td></tr>
+      <tr><th scope="row">Porta</th><td>48 × 96 px; 72 × 144 no destaque e no guia; 48 × 96 no celular</td><td>Apoiada na linha de baixo do cartão ou do cabeçalho</td></tr>
+      <tr><th scope="row">Número de casa</th><td>52 px, letra de 28 px</td><td>Só em passo numerado. Tracejado de 4 px liga ao próximo</td></tr>
+      <tr><th scope="row">Página do guia</th><td>Até 820 px</td><td>Porta aberta, sumário fixo, texto e desenhos. Sem fachada</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="acesso">
+  <h2>Acessibilidade</h2>
+  <p>A meta é WCAG 2.2 nível AA. Antes de publicar uma tela nova, confira:</p>
+  <ul>
+    <li>Texto com contraste de 4,5 ou mais; borda de controle e gráfico com 3 ou mais, nos três modos.</li>
+    <li>Alvo de toque de 44 px de altura em botão, campo, filtro, menu e aba. Etiqueta, legenda e link de lista podem ter 24 px. Link no meio do texto é exceção.</li>
+    <li>Tudo funciona pelo teclado, com foco visível e o atalho “Pular para o conteúdo” em primeiro.</li>
+    <li>A troca de tela leva o foco para o conteúdo e muda o título da aba do navegador.</li>
+    <li>Personagem decorativo tem <code>alt=""</code>. Quando ele explica algo, o <code>alt</code> diz o quê.</li>
+    <li>Nada se move sozinho por mais de 5 segundos. Na capa, a animação ({{duracao:investigando}}) para aos 4,3 s, com a lupa no olho, quando o quadro é igual a <code>logo/simbolo.svg</code>. Ela toca na primeira visita à capa e recomeça com o mouse em cima. A de espera é exceção, porque termina com a espera.</li>
+    <li>Com zoom de 200% e tela de 320 px, a página não rola para o lado.</li>
+  </ul>
+</section>
+
+<section id="texto">
+  <h2>Texto da interface</h2>
+  <p>Direto, em português do dia a dia, com humor só onde não há risco de confundir. Piada nunca entra em veredito, erro ou aviso legal.</p>
+  <table class="stack">
+    <thead><tr><th>Situação</th><th>Escreva</th><th>Evite</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lema</th><td>Elementar, meu caro leitor: só o que sobreviveu à checagem.</td><td>A verdade sobre as notícias</td></tr>
+      <tr><th scope="row">Busca sem resultado</th><td>Nada sobre “kerberos”. Tente uma palavra mais curta.</td><td>0 resultados</td></tr>
+      <tr><th scope="row">Sem edição no dia</th><td>Não houve edição de Política neste dia.</td><td>Erro ao carregar</td></tr>
+      <tr><th scope="row">Dúvida na checagem</th><td>A fonte primária não pôde ser lida.</td><td>Provavelmente é verdade</td></tr>
+      <tr><th scope="row">Contestado</th><td>Os verificadores divergiram. Ficou o veredito pior.</td><td>Polêmica!</td></tr>
+      <tr><th scope="row">Botão</th><td>Ver as 4 fontes</td><td>Clique aqui</td></tr>
+    </tbody>
+  </table>
+  <p>Vereditos em maiúsculas no selo e em minúsculas na legenda. Datas como 05/01/2026 ou “Segunda-feira, 5 de janeiro de 2026”. Decimal com vírgula.</p>
+</section>
+
+<section id="aplicacao">
+  <h2>Aplicação no jornal</h2>
+  <p>O jornal segue este guia. A arte entra embutida no HTML por <code>node scripts/jornal.mjs</code>, que troca cada <code>{&#123;marca:arquivo}}</code> do template pelo desenho, e o jornal continua sendo um arquivo só.</p>
+  <table class="stack">
+    <thead><tr><th>Para</th><th>No template, use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Mostrar o personagem</th><td><code>boneco('pose-parado', 96)</code>. Já traz as versões clara e escura</td></tr>
+      <tr><th scope="row">Animar</th><td><code>animarBoneco(elemento)</code>. Para sozinho e respeita movimento reduzido</td></tr>
+      <tr><th scope="row">Tela vazia</th><td><code>vazio('Nenhum dossiê ainda.')</code></td></tr>
+    </tbody>
+  </table>
+  <h3>Imagem de compartilhamento</h3>
+  <p>1200 × 630 px, em <code>marca/compartilhar.png</code>. Nome no alto, lema embaixo e o elenco apoiado na faixa vinho. É igual em todos os modos.</p>
+  <img src="{{img:logo/compartilhar.svg}}" width="1200" height="630" alt="Dr. Watsonews, com Lestrade, Watson e Mycroft lado a lado">
+</section>
+</main>
+<footer>Gerado por <code>node scripts/marca.mjs</code> a partir de <code>marca/guia.template.html</code>, <code>marca/tokens.css</code>, <code>marca/sprites.mjs</code> e <code>marca/rua.mjs</code>.</footer>
+
+<script>
+{
+  const r = document.documentElement, botoes = [...document.querySelectorAll('[data-modo]')];
+  const atual = () => r.hasAttribute('data-lab') && r.dataset.theme !== 'light' ? 'lab' : r.dataset.theme || 'light';
+  const marcar = () => botoes.forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === atual()));
+  botoes.forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.modo;
+    r.toggleAttribute('data-lab', m === 'lab');
+    r.dataset.theme = m === 'lab' ? 'dark' : m;
+    marcar();
+  }));
+  new MutationObserver(marcar).observe(r, { attributes: true, attributeFilter: ['data-theme', 'data-lab'] });
+  marcar();
+  document.getElementById('filtros').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) for (const x of e.currentTarget.children) x.setAttribute('aria-pressed', x === b);
+  });
+  // A animação que toca uma vez recomeça quando a imagem é recarregada com outro endereço.
+  let vez = 0;
+  document.getElementById('repetir').addEventListener('click', e => {
+    vez++;
+    e.target.parentElement.querySelectorAll('img').forEach(i => { i.src = i.src.split('#')[0] + '#' + vez; });
+  });
+  for (const c of document.querySelectorAll('.stack tbody td')) c.dataset.l = c.closest('table').rows[0].cells[c.cellIndex].textContent;
+}
+</script>
+</body>
+</html>

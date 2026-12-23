@@ -121,6 +121,7 @@ if (process.argv.includes('--check')) {
   const area = readFileSync(caminho('areas', 'ferramentas.md'), 'utf8'), comando = readFileSync(caminho('.claude', 'commands', 'ferramenta.md'), 'utf8');
   for (const c of [...CATEGORIAS, ...RECOMENDACOES]) assert.ok(area.includes('`' + c + '`'), `areas/ferramentas.md sem ${c}`);
   for (const s of SECOES) assert.ok(comando.replace(/\r\n/g, '\n').includes(`\n## ${s}\n`), `ferramenta.md sem a seção ${s}`);
+  for (const [, f] of readFileSync(caminho('jornal', 'template.html'), 'utf8').matchAll(/\{\{marca:([^}…]+)\}\}/g)) assert.ok(existsSync(caminho('marca', f)), `template cita marca/${f}, que não existe`);
   console.log('parser ok');
   process.exit(0);
 }
@@ -148,6 +149,9 @@ const dados = {
 };
 // `<` escapado para o JSON não fechar a tag <script> se alguma nota tiver "</script>".
 const json = JSON.stringify(dados).replace(/</g, '\\u003c');
-const html = readFileSync(caminho('jornal', 'template.html'), 'utf8').replace('__DADOS__', () => json);
+// A arte entra antes dos dados, para uma nota com {{marca:…}} no texto não ser trocada.
+const MIME = { svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon' };
+const embutir = (_, f) => `data:${MIME[f.split('.').pop()]};base64,${readFileSync(caminho('marca', f)).toString('base64')}`;
+const html = readFileSync(caminho('jornal', 'template.html'), 'utf8').replace(/\{\{marca:([\w/-]+\.\w+)\}\}/g, embutir).replace('__DADOS__', () => json);
 writeFileSync(caminho('jornal', 'index.html'), html);
 console.log(`jornal/index.html: ${dados.noticias.length} notícias, ${dados.edicoes.length} edições, ${dados.dossies.length} dossiês, ${dados.ferramentas.length} ferramentas, ${dados.guias.length} guias (${notasGuias.length - dados.guias.length} em rascunho)`);
