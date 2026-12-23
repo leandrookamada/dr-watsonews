@@ -60,6 +60,10 @@ Escreva em português, direto, com frases curtas. Um passo, uma ação. Para cit
 
 **Nunca grave `rascunho: false`.** Publicar é decisão de quem revisa.
 
-## 3. Resposta final
+## 3. Validar
+
+Siga a parte 1 de `.claude/commands/validar-guia.md` com a nota que você gravou: script, dois leitores, correção e registro.
+
+## 4. Resposta final
 
 Responda com o caminho da nota, a lista dos `[CONFERIR]` que ficaram e como publicar: trocar `rascunho` para `false` e rodar `node scripts/jornal.mjs`. Nada mais.

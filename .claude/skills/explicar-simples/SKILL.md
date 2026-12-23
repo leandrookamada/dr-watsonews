@@ -127,7 +127,13 @@ Em conversa, faça uma pergunta dessas por vez e espere a resposta. Se a pessoa 
 
 ## 6. Revise duas vezes
 
-Releia do começo, uma vez como cada leitor, e corrija até tudo ser "sim".
+Se o texto virou arquivo, comece pelo script. Ele acha o que a releitura deixa passar: termo usado antes da explicação, desenho sem descrição, trecho longo demais, possível senha.
+
+```bash
+node .claude/skills/explicar-simples/scripts/validar.mjs <arquivo.md>
+```
+
+Corrija os erros e avalie os avisos. Depois releia do começo, uma vez como cada leitor, e corrija até tudo ser "sim".
 
 Como quem não programa:
 
@@ -144,6 +150,8 @@ Como quem é da área:
 - [ ] Cada seção traz algo além do óbvio: um processo, um limite, um motivo?
 - [ ] Os comandos e arquivos funcionam se forem copiados?
 - [ ] As metodologias citadas têm link para a fonte?
+
+Quem escreveu não enxerga o que faltou. Para um guia do jornal, `/validar-guia` põe dois leitores que não conhecem estas regras e registra o que elas deixaram passar. É desse registro que saem as mudanças nesta skill.
 
 ## Onde gravar
 

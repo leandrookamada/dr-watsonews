@@ -9,7 +9,8 @@
       "Write(cofre/**)",
       "Edit(cofre/**)",
       "Bash(node scripts/jornal.mjs)",
-      "Bash(node scripts/coletar.mjs:*)"
+      "Bash(node scripts/coletar.mjs:*)",
+      "Bash(node .claude/skills/explicar-simples/scripts/validar.mjs:*)"
     ]
   }
 }
