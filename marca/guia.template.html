@@ -74,6 +74,14 @@ td i b { display: block; width: 100%; height: 100%; }
 .escada div { text-align: center; font: 14px var(--meta); }
 .escada img { margin: 0 auto 8px; max-width: none; }
 .paleta { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; }
+/* Baker Street: o dia em cima e a noite embaixo, no mesmo arquivo. */
+:root { --noite: 0; } :root[data-theme="dark"], :root[data-lab]:not([data-theme="light"]) { --noite: 1; }
+.rua { position: relative; height: 208px; margin: 20px 0 32px; image-rendering: pixelated; background: url({{img:rua/rua.svg}}) right 96px top calc(var(--noite) * -208px) / 384px 416px repeat-x; }
+.rua i { position: absolute; right: 0; bottom: 0; width: 96px; height: 208px; background: url({{img:rua/221b.svg}}) 0 calc(var(--noite) * -208px) / 96px 416px no-repeat; }
+.rua b { position: absolute; left: clamp(12px, 2.4vw, 32px); top: 18px; padding: 14px 24px; font: 900 clamp(24px, 4vw, 40px)/1 var(--titulo); letter-spacing: .02em; text-transform: uppercase; background: var(--cartao); border: 3px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--cartao), inset 0 0 0 3px var(--regra-2); }
+.portas { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 20px 0; font: 600 14px/1.4 var(--meta); }
+.portas div { width: 104px; } .portas i { display: block; height: 96px; margin-bottom: 10px; image-rendering: pixelated; background: var(--p) 0 calc(var(--noite) * -96px) / 96px 192px no-repeat; }
+.casas { display: flex; gap: 24px; margin: 16px 0; } .casas span { min-width: 52px; text-align: center; font: 900 28px/50px var(--titulo); font-variant-numeric: lining-nums; background: var(--tinta); color: var(--papel); border: 1px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta), inset 0 0 0 3px var(--papel); }
 .anima { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 20px 0; }
 .anima img { margin-top: 80px; } .anima[style] img { margin-top: 0; } .anima img[alt*="inteiro"] { margin-top: 0; }
 .anima h4 { margin: 14px 0 0; } .anima p { font-size: 16px; line-height: 1.45; margin: 4px 0 0; }
@@ -149,7 +157,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
 </header>
 
 <nav class="guia" aria-label="Partes do guia"><div>
-  <div class="links"><a href="#principios">Princípios</a><a href="#logo">Logo</a><a href="#personagem">Personagem</a><a href="#cores">Cores</a><a href="#fontes">Fontes</a><a href="#espaco">Espaço</a><a href="#modos">Modos</a><a href="#componentes">Componentes</a><a href="#telas">Telas</a><a href="#acesso">Acessibilidade</a><a href="#texto">Texto</a><a href="#aplicacao">Aplicação</a></div>
+  <div class="links"><a href="#principios">Princípios</a><a href="#logo">Logo</a><a href="#personagem">Personagem</a><a href="#cores">Cores</a><a href="#fontes">Fontes</a><a href="#espaco">Espaço</a><a href="#modos">Modos</a><a href="#componentes">Componentes</a><a href="#telas">Telas</a><a href="#baker-street">Baker Street</a><a href="#acesso">Acessibilidade</a><a href="#texto">Texto</a><a href="#aplicacao">Aplicação</a></div>
   <div class="modos" role="group" aria-label="Ver o guia no modo"><button type="button" data-modo="light">Claro</button><button type="button" data-modo="dark">Escuro</button><button type="button" data-modo="lab">Noturno</button></div>
 </div></nav>
 
@@ -487,7 +495,8 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
       <tr><th scope="row">Notícia</th><td><code>#/n/…</code></td><td>Dá para confiar, e por quê?</td></tr>
       <tr><th scope="row">Edição</th><td><code>#/e/…</code></td><td>O que entrou e o que foi descartado?</td></tr>
       <tr><th scope="row">Laboratório e ficha</th><td><code>#/ferramentas</code>, <code>#/f/…</code></td><td>Vale usar esta ferramenta?</td></tr>
-      <tr><th scope="row">Dossiê e guia</th><td><code>#/d/…</code>, <code>#/g/…</code></td><td>Como isso funciona a fundo?</td></tr>
+      <tr><th scope="row">Dossiê</th><td><code>#/d/…</code></td><td>Como isso funciona a fundo?</td></tr>
+      <tr><th scope="row">Baker Street e guia</th><td><code>#/baker-street</code>, <code>#/g/…</code></td><td>Como eu faço?</td></tr>
       <tr><th scope="row">Arquivo, assuntos e busca</th><td><code>#/arquivo</code>, <code>#/tags</code>, <code>#/busca/…</code></td><td>Onde estava aquela notícia?</td></tr>
       <tr><th scope="row">Método</th><td><code>#/metodo</code></td><td>Como o jornal decide?</td></tr>
     </tbody>
@@ -495,6 +504,29 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
 
   <h3>Movimento da interface</h3>
   <p>Fora do personagem, quase nada se move. Mudança de cor ao passar o mouse é imediata. Rolagem até a evidência é suave e fica instantânea com movimento reduzido. Não há elemento que entra deslizando, carrossel nem paralaxe.</p>
+</section>
+
+<section id="baker-street">
+  <h2>Baker Street</h2>
+  <p>A área de guias é uma rua, e cada guia é uma porta. Troque o modo no menu: de noite, janelas e lampiões acendem.</p>
+  <div class="rua" role="img" aria-label="Fachadas da Baker Street, com a placa da rua e a casa 221B"><i></i><b aria-hidden="true">Baker Street</b></div>
+  <h3>Portas por categoria</h3>
+  <div class="portas"><div><i style="--p:url({{img:rua/porta-vinho.svg}})"></i>Agentes<br>vinho</div><div><i style="--p:url({{img:rua/porta-petroleo.svg}})"></i>Ambientes<br>petróleo</div><div><i style="--p:url({{img:rua/porta-latao.svg}})"></i>Rotinas<br>latão</div><div><i style="--p:url({{img:rua/porta-grafite.svg}})"></i>Outras<br>grafite</div></div>
+  <p>Fechada na lista; aberta com o mouse, com o teclado e na página do guia. A cor é só da porta: em texto, borda ou selo, cor quer dizer veredito, e guia não tem veredito.</p>
+  <h3>Número de casa</h3>
+  <div class="casas" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+  <table class="stack">
+    <thead><tr><th>Peça</th><th>Medida</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rua</th><td>208 px de altura, 2 px por pixel</td><td>Só no topo da lista. Repete para os lados</td></tr>
+      <tr><th scope="row">221B</th><td>96 × 208 px, a 96 px da borda direita; no celular, encostada</td><td>Uma por tela, com o Dr. Watson de 64 × 96 px. Ele toca uma vez e para</td></tr>
+      <tr><th scope="row">Placa grande</th><td>Nome de 27 a 46 px, em maiúsculas; borda de 3 px e fio interno</td><td>É o título da página</td></tr>
+      <tr><th scope="row">Placa pequena</th><td>44 px de altura, letra de 15 px</td><td>No guia, é o link de volta para a área</td></tr>
+      <tr><th scope="row">Porta</th><td>48 × 96 px; 72 × 144 no destaque e no guia; 48 × 96 no celular</td><td>Apoiada na linha de baixo do cartão ou do cabeçalho</td></tr>
+      <tr><th scope="row">Número de casa</th><td>52 px, letra de 28 px</td><td>Só em passo numerado. Tracejado de 4 px liga ao próximo</td></tr>
+      <tr><th scope="row">Página do guia</th><td>Até 820 px</td><td>Porta aberta, sumário fixo, texto e desenhos. Sem fachada</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section id="acesso">
@@ -544,7 +576,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
   <img src="{{img:logo/compartilhar.svg}}" width="1200" height="630" alt="Dr. Watsonews, com Lestrade, Watson e Mycroft lado a lado">
 </section>
 </main>
-<footer>Gerado por <code>node scripts/marca.mjs</code> a partir de <code>marca/guia.template.html</code>, <code>marca/tokens.css</code> e <code>marca/sprites.mjs</code>.</footer>
+<footer>Gerado por <code>node scripts/marca.mjs</code> a partir de <code>marca/guia.template.html</code>, <code>marca/tokens.css</code>, <code>marca/sprites.mjs</code> e <code>marca/rua.mjs</code>.</footer>
 
 <script>
 {

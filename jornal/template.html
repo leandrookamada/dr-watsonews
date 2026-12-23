@@ -248,12 +248,32 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .ac-corpo .evidencias ol { font-size: 15px; }
 .ac-corpo h4 { font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; margin: 16px 0 4px; }
 /* Baker Street (guias) */
-.bs-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 48px; padding: 10px 0 18px; }
-.bs-topo h1.pagina { font-size: clamp(36px, 5vw, 56px); }
+/* A rua: cada desenho traz o dia em cima e a noite embaixo; --noite escolhe a metade. 1 pixel do desenho = 2 px. */
+:root { --noite: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --noite: 1; } }
+:root[data-theme="dark"] { --noite: 1; }
+.bs-rua, .bs-casa, .porta { background-repeat: no-repeat; image-rendering: pixelated; }
+.bs-rua { position: relative; height: 208px; margin: 20px 0 0; background-image: url({{marca:rua/rua.svg}}); background-repeat: repeat-x; background-size: 384px 416px; background-position: right 96px top calc(var(--noite) * -208px); }
+.bs-casa { position: absolute; right: 96px; bottom: 0; width: 96px; height: 208px; background-image: url({{marca:rua/221b.svg}}); background-size: 96px 416px; background-position: 0 calc(var(--noite) * -208px); }
+.bs-casa .boneco { position: absolute; left: -26px; bottom: 6px; }
+.placa { display: inline-block; background: var(--cartao); color: var(--tinta); border: 3px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--cartao), inset 0 0 0 3px var(--regra-2); }
+.bs-rua .placa { position: absolute; z-index: 1; left: clamp(12px, 2.4vw, 32px); top: 18px; padding: 12px 24px 13px; }
+.bs-rua .placa h1 { margin: 0; font: 900 clamp(27px, 4vw, 46px)/1 var(--titulo); letter-spacing: .02em; text-transform: uppercase; }
+.bs-rua .placa p { margin: 8px 0 0; font: 700 12px/1.3 var(--meta); letter-spacing: .06em; text-transform: uppercase; color: var(--destaque); }
+/* A cor da porta é da categoria, nunca de um veredito. O nome da categoria está sempre escrito ao lado. */
+.porta { flex: none; display: block; width: 48px; height: 96px; background-size: 96px 192px; background-position: 0 calc(var(--noite) * -96px); }
+.porta.aberta, .cartao:hover > .porta, .cartao:focus-within > .porta, .bs-destaque:hover > .porta, .bs-destaque:focus-within > .porta { background-position-x: -48px; }
+.porta-vinho { background-image: url({{marca:rua/porta-vinho.svg}}); }
+.porta-petroleo { background-image: url({{marca:rua/porta-petroleo.svg}}); }
+.porta-latao { background-image: url({{marca:rua/porta-latao.svg}}); }
+.porta-grafite { background-image: url({{marca:rua/porta-grafite.svg}}); }
+.porta.grande { width: 72px; height: 144px; background-size: 144px 288px; background-position-y: calc(var(--noite) * -144px); }
+.porta.grande.aberta, .bs-destaque:hover > .porta.grande, .bs-destaque:focus-within > .porta.grande { background-position-x: -72px; }
+.bs-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 48px; padding: 18px 0; }
 .bs-topo > div:first-child { flex: 1 1 480px; max-width: 680px; }
 .bs-topo p { margin: 0; font-size: 19px; line-height: 1.45; color: var(--tinta-2); }
-.bs-destaque { border-top: 3px solid var(--regra); display: flex; flex-wrap: wrap; gap: 24px 56px; padding: 24px 0 30px; }
-.bs-destaque > div:first-child { flex: 1.25 1 420px; min-width: 0; }
+.bs-destaque { border-top: 3px solid var(--regra); display: flex; flex-wrap: wrap; gap: 24px 32px; padding: 24px 0 30px; }
+.bs-destaque > .bs-chamada { flex: 1.25 1 420px; min-width: 0; }
 .bs-destaque h2 { font: 900 clamp(32px, 4.2vw, 54px)/1.06 var(--titulo); margin: 8px 0 14px; text-wrap: balance; overflow-wrap: break-word; }
 .bs-destaque h2 a { text-decoration: none; }
 .bs-destaque h2 a:hover { text-decoration: underline; }
@@ -264,7 +284,8 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .bs-sumario li { padding: 8px 0; border-bottom: 1px dotted var(--regra-2); }
 .bs-sumario li:last-child { border-bottom: 0; }
 .bs-grade { border-top: 3px solid var(--regra); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap: 40px; }
-.bs-grade .cartao { padding: 18px 0; border-bottom: 1px solid var(--regra-2); min-width: 0; }
+.bs-grade .cartao { display: flex; align-items: flex-end; gap: 18px; padding: 18px 0 0; border-bottom: 1px solid var(--regra-2); min-width: 0; }
+.bs-grade .cartao > div { flex: 1; min-width: 0; align-self: flex-start; padding-bottom: 16px; }
 .bs-grade .cartao h3 { font-size: 24px; overflow-wrap: break-word; }
 .bs-nota { margin-top: 24px; }
 .guia h1 { text-wrap: balance; overflow-wrap: break-word; }
@@ -273,6 +294,12 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .guia .corpo h2 { font-size: 27px; line-height: 1.2; margin: 38px 0 10px; }
 .guia .corpo > :first-child, .guia .corpo > :first-child > h2 { margin-top: 0; }
 article.guia { max-width: 820px; }
+/* Na página do guia a porta já está aberta, apoiada na linha do cabeçalho. */
+.g-entrada { display: flex; align-items: flex-end; gap: 28px; }
+.g-entrada > div { flex: 1; min-width: 0; }
+.g-entrada .trilha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 14px; }
+.g-entrada .trilha .placa { color: var(--tinta); padding: 0 14px; line-height: 38px; font: 900 15px/38px var(--titulo); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.g-entrada .trilha .placa:hover { color: var(--destaque); }
 /* Sumário do guia: fechado, é uma barra que acompanha a leitura; aberto, a lista cobre o texto sem empurrá-lo. */
 .g-sumario { position: sticky; top: 0; z-index: 5; margin: 0 0 28px; background: var(--papel); }
 .g-sumario summary { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 20px; background: var(--cartao); border: 1px solid var(--regra-2); border-top: 3px solid var(--regra); cursor: pointer; list-style: none; font: 700 21px/1.2 var(--titulo); }
@@ -293,10 +320,12 @@ article.guia { max-width: 820px; }
 .guia .corpo .g-caixa h2 { font-size: 20px; margin: 0 0 6px; }
 .g-caixa ul, .g-caixa ol { margin: 0 0 12px; padding-left: 20px; }
 .g-caixa p { margin: 0 0 12px; }
-.g-passo { display: flex; gap: 20px; padding: 22px 0 8px; border-top: 1px solid var(--regra-2); }
-.g-passo > .g-num { flex: none; min-width: 44px; font: 900 50px/1 var(--titulo); font-variant-numeric: lining-nums; color: var(--destaque); }
+/* Passos: número de casa, ligado ao próximo pela calçada. */
+.g-passo { position: relative; display: flex; gap: 24px; padding: 0 0 26px; }
+.g-passo > .g-num { flex: none; align-self: flex-start; position: relative; min-width: 52px; padding: 0 8px; text-align: center; font: 900 28px/50px var(--titulo); font-variant-numeric: lining-nums; background: var(--tinta); color: var(--papel); border: 1px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta), inset 0 0 0 3px var(--papel); }
+.g-passo:has(+ .g-passo)::before { content: ""; position: absolute; left: 24px; top: 52px; bottom: 0; width: 4px; background: repeating-linear-gradient(var(--regra-2) 0 12px, transparent 12px 18px); }
 .g-passo > div { flex: 1; min-width: 0; }
-.guia .corpo .g-passo h2 { margin: 4px 0 8px; font-size: 25px; }
+.guia .corpo .g-passo h2 { margin: 9px 0 8px; font-size: 25px; }
 .guia .g-codigo { display: flex; align-items: stretch; background: var(--codigo); border-radius: 3px; margin: 0 0 16px; }
 .guia .g-codigo pre { flex: 1; min-width: 0; margin: 0; padding: 13px 16px; background: none; color: var(--codigo-tinta); font-size: 14.5px; line-height: 1.6; }
 .guia .g-codigo pre code { background: none; padding: 0; font-size: 1em; }
@@ -305,10 +334,14 @@ article.guia { max-width: 820px; }
 .g-codigo button:focus-visible { outline-color: var(--codigo-tinta); outline-offset: -4px; }
 .g-continue { margin-top: 44px; }
 .guia .corpo .g-continue h2 { font: 700 13px var(--meta); margin: 0; }
-.g-continue ul { list-style: none; margin: 0; padding: 0; }
-.g-continue li { padding: 10px 0; border-bottom: 1px dotted var(--regra-2); }
-.g-continue a { text-decoration: none; font: 700 19px/1.3 var(--titulo); }
-.g-continue a:hover { text-decoration: underline; }
+.g-continue .bs-grade { border-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); column-gap: 28px; }
+.guia .corpo .g-continue h3 { margin: 0; font-size: 19px; }
+@media (max-width: 600px) {
+  .bs-casa { right: 0; }
+  .bs-destaque { gap: 24px 16px; } .bs-destaque > .bs-chamada { flex-basis: 0; } .g-entrada { gap: 16px; }
+  .porta.grande { width: 48px; height: 96px; background-size: 96px 192px; background-position-y: calc(var(--noite) * -96px); }
+  .porta.grande.aberta, .bs-destaque:hover > .porta.grande, .bs-destaque:focus-within > .porta.grande { background-position-x: -48px; }
+}
 
 .vazio { display: flex; align-items: center; gap: 20px; padding: 40px 0; color: var(--tinta-2); }
 .vazio p { margin: 0; }
@@ -473,8 +506,11 @@ footer a { color: var(--tinta-2); }
     --v-confirmado: #1f6b3a !important; --v-provavel: #1d4f8a !important; --v-exagerado: #9a5200 !important; --v-nao-verificavel: #646464 !important; --v-bullshit: #a3161b !important; }
   body { font-size: 11pt; }
   .folha { max-width: none; padding: 0; }
-  .pular, #tema, nav, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .lab-cmd, [data-ir], [data-copiar] { display: none !important; }
+  .pular, #tema, nav, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .porta, .bs-casa, .lab-cmd, [data-ir], [data-copiar] { display: none !important; }
   .so-impressao { display: inline; }
+  #app { outline: 0; }
+  .bs-rua { height: auto; background: none; } .bs-rua .placa { position: static; }
+  .g-passo > .g-num { background: none; color: #000; box-shadow: none; }
   .capa, article.materia-wrap, article.dossie-wrap { display: block; max-width: none; }
   article.materia, .materia-wrap .m-corpo, .dossie-wrap .corpo { max-width: none; }
   .principal { border: 0; padding: 0; }
@@ -713,11 +749,18 @@ function cartao(n, { linha = true, data = true, chapeuArea = false } = {}) {
 }
 
 const metaGuia = g => `${g.meta.data ? `<span>${esc(dataBR(g.meta.data))}</span>` : ''}<span>${g.passos ? plural(g.passos, 'passo', 'passos') : g.leitura + ' min de leitura'}</span>`;
-const cartaoGuia = g => `<div class="cartao">
+// Cor da porta por categoria. Categoria nova usa a porta grafite.
+const PORTAS = { agentes: 'vinho', ambientes: 'petroleo', rotinas: 'latao' };
+// A porta fechada também leva ao guia. Fica fora do teclado e do leitor de tela, porque o título ao lado já é o link.
+const portaGuia = (g, extra = '', aberta = false) => {
+  const classe = `class="porta porta-${PORTAS[slug(g.meta.categoria)] || 'grafite'}${extra}${aberta ? ' aberta' : ''}" aria-hidden="true"`;
+  return aberta ? `<span ${classe}></span>` : `<a ${classe} href="${lnk.g(g.id)}" tabindex="-1"></a>`;
+};
+const cartaoGuia = g => `<div class="cartao">${portaGuia(g)}<div>
     <div class="chapeu">${esc(g.meta.categoria)}</div>
     <h3><a href="${lnk.g(g.id)}">${esc(g.meta.titulo)}</a></h3>
     ${g.meta.resumo ? `<p>${esc(g.meta.resumo)}</p>` : ''}
-    <div class="rodape-cartao">${metaGuia(g)}${chipsTags(g, 2)}</div>
+    <div class="rodape-cartao">${metaGuia(g)}${chipsTags(g, 2)}</div></div>
   </div>`;
 // Guias que batem com uma tag ou busca, acima da lista de notícias.
 const blocoGuias = lista => lista.length ? `<section style="margin:16px 0 24px"><h2 class="secao-titulo" style="border-top:0;margin:0">Em Baker Street</h2><div class="bs-grade">${lista.map(cartaoGuia).join('')}</div></section>` : '';
@@ -1143,9 +1186,9 @@ const telas = {
     const filtros = Object.keys(cats).length > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por categoria">
       <a href="#/baker-street" aria-current="${!cats[c]}">Todos ${guias.length}</a>
       ${Object.entries(cats).sort((a, b) => a[1].nome.localeCompare(b[1].nome)).map(([k, v]) => `<a href="#/baker-street?c=${encodeURIComponent(k)}" aria-current="${k === c}">${esc(v.nome)} ${v.q}</a>`).join('')}</div>` : '';
-    return { titulo: 'Baker Street', html: `<div class="bs-topo"><div><h1 class="pagina">Baker Street</h1>
-      <p>Guias de quem usa: como organizar os agentes, como criar um ambiente para cada tarefa e o que deu certo no caminho.</p></div>${filtros}</div>
-      ${lider ? `<section class="bs-destaque" aria-label="Guia em destaque"><div>
+    return { titulo: 'Baker Street', html: `<div class="bs-rua"><div class="placa"><h1>Baker Street</h1><p>Guias de quem faz o jornal</p></div><div class="bs-casa">${boneco('corpo', 64)}</div></div>
+      <div class="bs-topo"><div><p>Como organizar os agentes, como criar um ambiente para cada tarefa e o que deu certo no caminho.</p></div>${filtros}</div>
+      ${lider ? `<section class="bs-destaque" aria-label="Guia em destaque">${portaGuia(lider, ' grande')}<div class="bs-chamada">
         <div class="chapeu">${esc(lider.meta.categoria)}</div>
         <h2><a href="${lnk.g(lider.id)}">${esc(lider.meta.titulo)}</a></h2>
         ${lider.meta.resumo ? `<p>${esc(lider.meta.resumo)}</p>` : ''}
@@ -1162,13 +1205,13 @@ const telas = {
     const mesmos = guias.filter(x => x !== g && x.meta.categoria === g.meta.categoria);
     const continuar = [...mesmos, ...guias.filter(x => x !== g && !mesmos.includes(x))].slice(0, 3);
     return { titulo: g.meta.titulo, html: `<article class="materia guia">
-      <header class="m-cab"><div class="trilha"><a href="#/baker-street">Baker Street</a> › <a href="#/baker-street?c=${encodeURIComponent(slug(g.meta.categoria))}">${esc(g.meta.categoria)}</a></div>
+      <header class="m-cab"><div class="g-entrada">${portaGuia(g, ' grande', true)}<div><div class="trilha"><a class="placa" href="#/baker-street">Baker Street</a><a href="#/baker-street?c=${encodeURIComponent(slug(g.meta.categoria))}">${esc(g.meta.categoria)}</a></div>
       <h1>${esc(g.meta.titulo)}</h1>
-      ${g.meta.resumo ? `<p class="g-resumo">${esc(g.meta.resumo)}</p>` : ''}
+      ${g.meta.resumo ? `<p class="g-resumo">${esc(g.meta.resumo)}</p>` : ''}</div></div>
       <div class="meta-materia">${metaGuia(g)}${chipsTags(g, 6)}<span>guia, sem checagem</span></div></header>
       ${indice.length > 2 ? sumarioGuia(indice) : ''}
       <div class="corpo">${html}
-        ${continuar.length ? `<section class="g-continue"><h2 class="secao-titulo">Continue por aqui</h2><ul>${continuar.map(x => `<li><a href="${lnk.g(x.id)}">${esc(x.meta.titulo)}</a></li>`).join('')}</ul></section>` : ''}
+        ${continuar.length ? `<section class="g-continue"><h2 class="secao-titulo">Outras portas da rua</h2><div class="bs-grade">${continuar.map(x => `<div class="cartao">${portaGuia(x)}<div><div class="chapeu">${esc(x.meta.categoria)}</div><h3><a href="${lnk.g(x.id)}">${esc(x.meta.titulo)}</a></h3></div></div>`).join('')}</div></section>` : ''}
       </div>
     </article>` };
   },

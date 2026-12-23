@@ -33,6 +33,7 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 - Papel, tinta e vinho, Playfair Display e Source Serif 4.
 - Fio duplo, fio grosso e colunas de jornal.
 - Laboratório 221B como edição noturna.
+- Baker Street como uma rua ([briefing 4](4-baker-street.md)).
 - Radar tracejado, para não parecer notícia checada.
 
 ## O que já foi aplicado

@@ -1,10 +1,11 @@
-// Gera os arquivos da marca (SVG, PNG, GIF, ICO e o guia) a partir de marca/sprites.mjs, marca/tokens.css e marca/guia.template.html.
+// Gera os arquivos da marca (SVG, PNG, GIF, ICO e o guia) a partir de marca/sprites.mjs, marca/rua.mjs, marca/tokens.css e marca/guia.template.html.
 // Uso: node scripts/marca.mjs   |   node scripts/marca.mjs --check (só valida os sprites e o contraste dos tokens)
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import assert from 'node:assert/strict';
+import { ALTURA_PORTA, ALTURA_RUA, LARGURA_CASA, LARGURA_PORTA, PORTAS, casa221b, corRua, porta, rua } from '../marca/rua.mjs';
 import { ANIMACOES, CAMADAS, CORES, LEMA, PALAVRA, POSES } from '../marca/sprites.mjs';
 
 const MARCA = fileURLToPath(new URL('../marca', import.meta.url));
@@ -43,7 +44,7 @@ const cor = p => p === 'X' ? TINTA_ESCURO : CORES[p];
 
 // ---------- SVG ----------
 // Junta os pixels de cada cor em retângulos, para um caminho por cor.
-function caminhos(g, x0 = 0, y0 = 0, k = 1) {
+function caminhos(g, x0 = 0, y0 = 0, k = 1, cores = cor) {
   const porCor = {}, feito = g.map(l => l.map(() => false)), n = v => +(v).toFixed(3);
   g.forEach((l, j) => l.forEach((p, i) => {
     if (p === '.' || feito[j][i]) return;
@@ -53,7 +54,7 @@ function caminhos(g, x0 = 0, y0 = 0, k = 1) {
     for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) feito[j + b][i + a] = true;
     (porCor[p] ||= []).push(`M${n(x0 + i * k)} ${n(y0 + j * k)}h${n(w * k)}v${n(h * k)}h${n(-w * k)}z`);
   }));
-  return Object.entries(porCor).map(([p, d]) => `<path fill="${cor(p)}" d="${d.join('')}"/>`).join('');
+  return Object.entries(porCor).map(([p, d]) => `<path fill="${cores(p)}" d="${d.join('')}"/>`).join('');
 }
 const svg = (w, h, titulo, dentro) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 4}" height="${h * 4}" role="img" aria-label="${titulo}"><title>${titulo}</title>${dentro}</svg>\n`;
 const pixels = d => `<g shape-rendering="crispEdges">${d}</g>`;
@@ -204,7 +205,7 @@ if (process.argv.includes('--check')) { console.log('marca ok'); process.exit(0)
 
 const arquivos = {};
 const gravar = (nome, dado) => { const f = join(MARCA, nome); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, dado); arquivos[nome] = dado; };
-for (const p of ['logo', 'personagem', 'icones']) rmSync(join(MARCA, p), { recursive: true, force: true });
+for (const p of ['logo', 'personagem', 'icones', 'rua']) rmSync(join(MARCA, p), { recursive: true, force: true });
 const suf = t => t === 'claro' ? '' : '-' + t;
 
 for (const t of ['claro', 'escuro', 'mono']) {
@@ -224,6 +225,11 @@ for (const t of ['claro', 'escuro']) {
     gravar(`personagem/pose-${p}${suf(t)}.svg`, svg(L, alt, { lestrade: 'Lestrade', mycroft: 'Mycroft' }[p] || 'Dr. Watson', pixels(caminhos(TEMA[t](compor(POSES[p], alt))))));
   }
 }
+// Baker Street: cada arquivo traz o dia em cima e a noite embaixo; a porta traz a fechada à esquerda e a aberta à direita.
+const diaENoite = (w, h, titulo, quadro) => svg(w, h * 2, titulo, pixels(quadro(false, 0) + quadro(true, h)));
+gravar('rua/rua.svg', diaENoite(LARGURA_CASA * 4, ALTURA_RUA, 'Casas da Baker Street', (n, y) => caminhos(rua(), 0, y, 1, corRua(n))));
+gravar('rua/221b.svg', diaENoite(LARGURA_CASA, ALTURA_RUA, 'Casa 221B', (n, y) => caminhos(casa221b(), 0, y, 1, corRua(n))));
+for (const c of Object.keys(PORTAS)) gravar(`rua/porta-${c}.svg`, diaENoite(LARGURA_PORTA * 2, ALTURA_PORTA, 'Porta fechada e aberta', (n, y) => caminhos(porta(), 0, y, 1, corRua(n, c)) + caminhos(porta({ aberta: true }), LARGURA_PORTA, y, 1, corRua(n, c))));
 const mini = compor(['mini'], 16, 16), simb = compor(POSES.simbolo);
 // O ícone da aba troca de contorno sozinho quando o sistema está escuro.
 gravar('icones/favicon.svg', svg(16, 16, 'Dr. Watsonews', `<style>.e{display:none}@media(prefers-color-scheme:dark){.c{display:none}.e{display:inline}}</style><g class="c">${pixels(caminhos(mini))}</g><g class="e">${pixels(caminhos(contornoClaro(mini)))}</g>`));
