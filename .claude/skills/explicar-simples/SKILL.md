@@ -1,21 +1,39 @@
 ---
 name: explicar-simples
-description: Explica tecnologia para quem não programa, com fluxogramas e desenhos antes do texto, exemplos do dia a dia e um termo novo de cada vez. Use sempre que o pedido for ensinar, explicar ou escrever um guia para iniciantes, leigos, clientes, gestores ou "quem não é da área", quando pedirem algo "mais simples", "didático", "com desenhos" ou "com fluxograma", e nos guias da Baker Street com "para iniciantes".
+description: Explica tecnologia em um texto só, que serve a quem não programa e a quem já é da área, com fluxogramas e desenhos, exemplos do dia a dia, e o termo, o processo e a metodologia por trás de cada ideia. Use sempre que o pedido for ensinar, explicar ou escrever um guia, inclusive para iniciantes, clientes, gestores ou times mistos, quando pedirem algo "mais simples", "didático", "com desenhos" ou "com fluxograma", e em todo guia da Baker Street.
 ---
 
 # Explicar simples
 
-Ensine uma ideia de tecnologia a quem não programa. O desenho explica, e o texto acompanha o desenho.
+Ensine uma ideia de tecnologia em **um texto só**, que serve a quem não programa e a quem já é da área. O desenho explica, e o texto acompanha o desenho.
 
-**Quem lê:** uma pessoa adulta e inteligente que usa computador e celular todo dia, mas nunca escreveu código. Falta vocabulário, não capacidade. Por isso, explique tudo que for técnico e não infantilize nada: sem "é facinho", sem "imagine que o computador é um amiguinho".
+**Quem lê:** duas pessoas adultas e inteligentes, lado a lado.
+
+- **Quem não programa** usa computador todo dia, mas não conhece o vocabulário. Precisa entender a ideia e saber qual é o papel dela.
+- **Quem é da área** já faz parte disso no automático. Precisa sair com algo a mais: o nome certo, o processo por trás, a metodologia, o limite, o motivo.
+
+Não faça dois guias nem uma "parte técnica" separada. Também não infantilize: sem "é facinho", sem "imagine que o computador é um amiguinho".
+
+### Como o mesmo texto serve aos dois
+
+Cada ideia sobe estes degraus, na mesma seção:
+
+1. **A ideia**, em palavras comuns, com o exemplo do guia.
+2. **O nome**: como isso se chama na tela e no time.
+3. **O processo ou a metodologia**: de onde vem a prática e que problema ela resolve ("essa lista se chama **critérios de aceite**").
+4. **Como fazer**: o caminho pelos botões primeiro. O comando equivalente vem logo depois, para quem prefere.
+5. **O limite ou a armadilha**: quando não usar, o que costuma dar errado.
+
+Quem não programa para no degrau em que se sentir atendido e não perde o fio. Arquivo de configuração e comando longo ficam recolhidos em `<details>`, com um título que diga o que há dentro. O que está recolhido é o **arquivo**, nunca a explicação dele.
 
 ## 1. Antes de escrever
 
 Responda para você mesmo:
 
 1. **O que a pessoa vai conseguir fazer ou decidir no fim?** Uma frase. O que não ajuda nisso fica de fora, mesmo que seja correto e interessante.
-2. **Quais termos ela precisa aprender?** Liste e corte até sobrarem no máximo 7. Os outros viram palavra comum ou somem.
-3. **Qual exemplo acompanha o texto inteiro?** Escolha um só, concreto, do cotidiano (o site de uma padaria, o cardápio de um restaurante). Trocar de exemplo no meio obriga a pessoa a recomeçar.
+2. **Quais termos ela precisa aprender?** Liste e corte. No texto curto, até 7. No guia completo, até 3 novos por seção, todos na tabela do fim. Os outros viram palavra comum ou somem.
+3. **O que quem já é da área vai aprender?** Se a resposta for "nada", falta o processo, a metodologia ou o limite.
+4. **Qual exemplo acompanha o texto inteiro?** Escolha um só, concreto, do cotidiano (o site de uma padaria, o cardápio de um restaurante). Os exemplos técnicos usam o mesmo: a branch se chama `feat/42-sonho-no-cardapio`, não `feat/foo`. Trocar de exemplo no meio obriga a pessoa a recomeçar.
 
 Se o pedido não deixar claro para quem é ou para que serve, faça **uma** pergunta. Se der para deduzir, siga em frente.
 
@@ -30,7 +48,7 @@ Os fatos vêm da documentação oficial. Pesquise o que você for afirmar sobre 
 
 Na comparação, o nome novo aparece no próprio desenho. Tudo bem: ali ele está ao lado da explicação.
 
-A ideia vem antes do nome. Quem lê um termo desconhecido na primeira linha para de ler; quem já entendeu a ideia só precisa de uma etiqueta para ela.
+A ideia vem antes do nome. Quem lê um termo desconhecido na primeira linha para de ler; quem já entendeu a ideia só precisa de uma etiqueta para ela. Para quem é da área, a ideia primeiro também ajuda: mostra o porquê de algo que ela faz por hábito.
 
 ## 3. Os desenhos vêm antes do texto no seu trabalho
 
@@ -75,17 +93,18 @@ O desenho explica a ideia. O print mostra **onde clicar**. Use quando a pessoa v
 - Frases curtas, uma ideia em cada. Fale com "você".
 - Diga quem faz: "o GitHub testa", não "é realizada a validação".
 - **Termo novo:** em negrito na primeira vez, com a explicação na mesma frase. Depois, use sempre a mesma palavra. Sinônimo faz a pessoa achar que é outra coisa.
-- **Palavra em inglês:** só se ela vai ver aquilo na tela. Diga o que significa e, se ajudar, como se fala.
-- **Sigla:** evite. Se for inevitável, explique pelo que faz, não só por extenso.
+- **Palavra em inglês:** use a que aparece na tela ou que o time fala. Diga o que significa. Como se fala vai na tabela do fim.
+- **Sigla:** explique pelo que faz, não só por extenso.
+- **Metodologia:** diga que problema ela resolve e quando não vale a pena, com link para a fonte original. Lista de nomes sem isso não ensina ninguém.
 - Troque "basta", "simplesmente" e "é só" pelo passo em si. Se a pessoa travar justo ali, a palavra vira ofensa.
 - **Comparação tem limite.** Diga onde ela deixa de valer, quando isso puder causar um erro.
-- **Clique antes de comando.** Mostre o caminho pelos botões do site. Só use terminal ou código se não houver outro jeito, e avise antes.
+- **Clique antes de comando.** O caminho pelos botões tem de bastar sozinho. O comando vem depois, como atalho. Se só existir por código, avise antes quem costuma cuidar disso.
 
 | Em vez de | Escreva |
 |---|---|
-| "Crie uma branch a partir da main e abra um PR." | "Trabalhe em uma cópia. Quando terminar, peça para juntar a cópia com a versão oficial." |
-| "O pipeline de CI valida o código." | "A cada mudança, o GitHub testa se nada quebrou." |
-| "Configure o ruleset para exigir approval." | "Ligue a trava: nada entra na versão oficial sem o seu ok." |
+| "Crie uma branch a partir da main e abra um PR." | "Trabalhe em uma cópia (**branch**). Quando terminar, peça para juntá-la com a versão oficial (**pull request**)." |
+| "O pipeline de CI valida o código." | "A cada mudança, o GitHub testa se nada quebrou. É a **integração contínua**, ou CI." |
+| "Configure o ruleset para exigir approval." | "Ligue a trava (**ruleset**): nada entra na versão oficial sem o ok de alguém." |
 | "Basta fazer o merge." | "Clique em **Merge pull request**. A mudança passa a valer." |
 
 ## 5. Feche com a prática
@@ -102,22 +121,39 @@ Ainda não. Falta você ler e aprovar.
 </details>
 ```
 
-- **As palavras novas:** tabela com os termos usados e uma frase para cada.
+- **As palavras novas:** tabela com os termos usados, como se fala (quando for em inglês) e uma frase para cada.
 
 Em conversa, faça uma pergunta dessas por vez e espere a resposta. Se a pessoa errar, mude o exemplo ou o desenho em vez de repetir a mesma frase.
 
-## 6. Revise como quem não sabe
+## 6. Revise duas vezes
 
-Releia do começo e corrija até tudo ser "sim":
+Se o texto virou arquivo, comece pelo script. Ele acha o que a releitura deixa passar: termo usado antes da explicação, desenho sem descrição, trecho longo demais, possível senha.
+
+```bash
+node .claude/skills/explicar-simples/scripts/validar.mjs <arquivo.md>
+```
+
+Corrija os erros e avalie os avisos. Depois releia do começo, uma vez como cada leitor, e corrija até tudo ser "sim".
+
+Como quem não programa:
 
 - [ ] Todo termo técnico foi explicado **antes** do primeiro uso, inclusive nos desenhos e no título?
-- [ ] São no máximo 7 termos novos?
+- [ ] Nenhuma seção traz mais de 3 termos novos?
+- [ ] Dá para pular todo comando e todo bloco recolhido sem perder o fio?
 - [ ] O exemplo é o mesmo do início ao fim?
 - [ ] Só com as figuras e legendas dá para entender a ideia principal?
 - [ ] A pessoa sabe qual é o papel dela e o que pode dar errado?
+
+Como quem é da área:
+
 - [ ] Nada ficou falso por ter sido simplificado?
+- [ ] Cada seção traz algo além do óbvio: um processo, um limite, um motivo?
+- [ ] Os comandos e arquivos funcionam se forem copiados?
+- [ ] As metodologias citadas têm link para a fonte?
+
+Quem escreveu não enxerga o que faltou. Para um guia do jornal, `/validar-guia` põe dois leitores que não conhecem estas regras e registra o que elas deixaram passar. É desse registro que saem as mudanças nesta skill.
 
 ## Onde gravar
 
-- **Guia para o jornal:** siga `.claude/commands/baker-street.md` para nome, frontmatter e `rascunho: true`, e acrescente a tag `iniciante`. As regras desta skill valem para o texto. Os títulos podem ser perguntas da pessoa ("Onde eu entro?") em vez de passos.
+- **Guia para o jornal:** siga `.claude/commands/baker-street.md` para nome, frontmatter e `rascunho: true`. As regras desta skill valem para o texto. Os títulos podem ser perguntas da pessoa ("Quem autoriza?") em vez de passos.
 - **Outro lugar:** entregue no formato pedido. Sem formato pedido, responda na conversa. Se ali o SVG não aparecer, faça o fluxograma em lista numerada com quem age em negrito.
