@@ -226,6 +226,27 @@ O script lê o cofre e grava tudo em um arquivo só, com as notas e a arte dentr
 
 Rode de novo sempre que editar uma nota à mão. Mudança de visual segue o [guia da marca](../marca/README.md).
 
+### As quatro áreas
+
+No centro do cabeçalho ficam **O Jornal**, **Laboratório 221B**, **Baker Street** e **Grafos**. As seções do Jornal (Hoje, Tech, Política, IA, Radar, Dossiês, Arquivo, Assuntos e Como checamos) aparecem logo abaixo, só quando você está nele.
+
+`Ctrl + Alt + ↓` vai para a próxima área e `Ctrl + Alt + ↑` volta para a anterior. Alguns sistemas usam essas teclas para outra coisa, como trocar de área de trabalho ou girar a tela. Nesse caso, o navegador não recebe o atalho: use o menu.
+
+### Grafos
+
+Mostra tudo o que está na página como pontos ligados, no estilo do Obsidian.
+
+| No desenho | O que é |
+|---|---|
+| Ponto | Notícia, edição, dossiê, ferramenta, guia ou assunto (tag). Cada tipo tem uma forma |
+| Linha | Um `[[link]]` entre duas notas, ou uma tag da nota |
+| Tamanho do ponto | Quantas ligações ele tem |
+
+- **Usar:** arraste um ponto ou o fundo, aproxime com a roda ou com dois dedos e clique para abrir. Os botões do topo escondem um tipo.
+- **Sem mouse:** a lista ao lado do desenho tem as mesmas notas e ligações.
+- **O que fica de fora:** rascunho, ficha recusada, link para nota que não existe e link dentro de bloco de código. As tags `edicao` e `dossie` também, porque só repetem o tipo da nota.
+- **Carregamento:** o desenho só aparece pronto. Com cerca de 2.000 notas, leva perto de 1 segundo; a volta para a tela é imediata.
+
 ## Problemas comuns
 
 | O que aparece | O que fazer |

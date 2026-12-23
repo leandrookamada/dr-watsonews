@@ -30,7 +30,7 @@
   --papel: #171614; --cartao: #1e1d1a; --realce: #26241f;
   --tinta: #ece6d9; --tinta-2: #a9a396;
   --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
-  --destaque: #e0645c;
+  --destaque: #e0645c; --sinal: #74f08a;
   --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
   --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
 }
@@ -40,7 +40,7 @@
     --papel: #171614; --cartao: #1e1d1a; --realce: #26241f;
     --tinta: #ece6d9; --tinta-2: #a9a396;
     --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
-    --destaque: #e0645c;
+    --destaque: #e0645c; --sinal: #74f08a;
     --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
     --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
   }

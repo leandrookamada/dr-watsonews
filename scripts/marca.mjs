@@ -227,6 +227,9 @@ for (const t of ['claro', 'escuro']) {
 }
 // Baker Street: cada arquivo traz o dia em cima e a noite embaixo; a porta traz a fechada à esquerda e a aberta à direita.
 const diaENoite = (w, h, titulo, quadro) => svg(w, h * 2, titulo, pixels(quadro(false, 0) + quadro(true, h)));
+// A lupa solta das pontas do menu, com o mesmo desenho da que o Watson segura.
+const lupa = compor([['lupa', -15, -10]], 16, 16);
+gravar('personagem/lupa.svg', diaENoite(16, 16, 'Lupa', (n, y) => caminhos(n ? contornoClaro(lupa) : lupa, 0, y)));
 gravar('rua/rua.svg', diaENoite(LARGURA_CASA * 4, ALTURA_RUA, 'Casas da Baker Street', (n, y) => caminhos(rua(), 0, y, 1, corRua(n))));
 gravar('rua/221b.svg', diaENoite(LARGURA_CASA, ALTURA_RUA, 'Casa 221B', (n, y) => caminhos(casa221b(), 0, y, 1, corRua(n))));
 // Fachada pronta, com o Dr. Watson na porta do 221B: para README e apresentação.

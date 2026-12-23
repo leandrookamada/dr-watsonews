@@ -16,7 +16,7 @@
 <style>
 :root {
   --papel: #f6f1e7; --tinta: #1b1a17; --tinta-2: #55514a; --regra: #1b1a17; --regra-2: #cfc6b4; --borda-controle: #857b69;
-  --destaque: #8c1d18; --cartao: #fbf8f1; --realce: #efe6d2; --codigo: #1e1d1a; --codigo-tinta: #ece6d9;
+  --destaque: #8c1d18; --sinal: #1c6b34; --cartao: #fbf8f1; --realce: #efe6d2; --codigo: #1e1d1a; --codigo-tinta: #ece6d9;
   --v-confirmado: #1f6b3a; --v-provavel: #1d4f8a; --v-exagerado: #9a5200; --v-nao-verificavel: #646464; --v-bullshit: #a3161b;
   --titulo: "Playfair Display", Georgia, "Times New Roman", serif;
   --texto: "Source Serif 4", Georgia, serif;
@@ -25,13 +25,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
-    --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
+    --destaque: #e0645c; --sinal: #74f08a; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
     --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
   }
 }
 :root[data-theme="dark"] {
   --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
-  --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
+  --destaque: #e0645c; --sinal: #74f08a; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
   --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
 }
 * { box-sizing: border-box; }
@@ -39,6 +39,8 @@ html { scroll-padding-top: 16px; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 var(--texto); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 2px; }
+/* O conteúdo recebe o foco pelo código ao trocar de página, para o leitor de tela: não é um controle, então não ganha moldura. */
+#app:focus-visible { outline: none; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pular { position: absolute; left: -9999px; top: 8px; background: var(--tinta); color: var(--papel); padding: 8px 12px; font: 14px var(--meta); z-index: 10; }
 .pular:focus { left: 8px; }
@@ -62,14 +64,27 @@ body.interna .logo { padding: 12px 0 8px; }
 body.interna .logo a { flex-direction: row; font-size: clamp(30px, 5vw, 44px); }
 body.interna .logo .boneco img { width: 64px; height: 64px; }
 body.interna .lema { display: none; }
-nav { border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); display: flex; align-items: center; gap: 0 18px; padding: 0; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; }
-nav .links { display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; }
-nav .links::-webkit-scrollbar { display: none; }
-nav a { text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 2px 0 0; white-space: nowrap; border-bottom: 2px solid transparent; }
-nav a:hover { color: var(--destaque); }
-nav a[aria-current="page"] { color: var(--destaque); border-bottom-color: var(--destaque); }
-nav form { margin-left: auto; padding: 4px 0; }
-nav input { font: 16px var(--meta); height: 44px; padding: 0 12px; border: 1px solid var(--borda-controle); background: var(--cartao); color: var(--tinta); border-radius: 3px; width: 220px; }
+/* As quatro áreas ficam no centro, com uma lupa em cada ponta do bloco. Os links do Jornal são o segundo nível. */
+.menu { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 16px; border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); }
+.areas { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.lupa { flex: none; width: 32px; height: 32px; background: url({{marca:personagem/lupa.svg}}) 0 calc(var(--noite) * -32px) / 32px 64px no-repeat; image-rendering: pixelated; }
+.lupa:first-child { transform: scaleX(-1); }
+.areas-nomes { position: relative; display: flex; border: 1px solid var(--regra-2); background: var(--cartao); }
+.areas-nomes a { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px 2px; font: 700 18px/1.1 var(--titulo); text-align: center; text-decoration: none; white-space: nowrap; }
+.areas-nomes a[aria-current] { color: var(--destaque); }
+/* Um indicador só: rotear() e o mouse dizem para onde ele vai. */
+.areas-marca { position: absolute; left: 0; top: 0; background: var(--realce); border-bottom: 3px solid var(--destaque); transition: transform .22s ease-out, width .22s ease-out, height .22s ease-out; }
+.atalho { margin: 0; font: 12px var(--meta); color: var(--tinta-2); white-space: nowrap; }
+.atalho kbd { font: inherit; padding: 2px 5px; border: 1px solid var(--borda-controle); border-radius: 3px; }
+.links { grid-column: 1 / -1; display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--regra-2); font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; }
+.links[hidden] { display: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a { text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 2px 0 0; white-space: nowrap; border-bottom: 2px solid transparent; }
+.links a:first-child { margin-left: auto; } .links a:last-child { margin-right: auto; }
+.links a:hover { color: var(--destaque); }
+.links a[aria-current="page"] { color: var(--destaque); border-bottom-color: var(--destaque); }
+#busca { justify-self: end; padding: 4px 0; }
+#busca input { font: 16px var(--meta); height: 44px; padding: 0 12px; border: 1px solid var(--borda-controle); background: var(--cartao); color: var(--tinta); border-radius: 3px; width: 100%; max-width: 220px; }
 #tema { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--borda-controle); color: var(--tinta); font: 12px var(--meta); letter-spacing: .04em; text-transform: uppercase; padding: 0 12px; border-radius: 3px; cursor: pointer; min-height: 44px; }
 #tema:hover { border-color: var(--tinta); }
 
@@ -382,9 +397,16 @@ footer a { color: var(--tinta-2); }
   .principal .manchete h3 { font-size: 30px; }
   .ab-painel.ab-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 761px) and (max-width: 1359px) {
-  nav .links { gap: 0 13px; }
-  nav input { width: 150px; }
+@media (max-width: 1199px) { .atalho { display: none; } .links { gap: 0 13px; } }
+/* O atalho é de teclado: em tela de toque, a dica não ajuda. */
+@media (hover: none) { .atalho { display: none; } }
+@media (min-width: 900px) { .areas { grid-column: 2; } .atalho { grid-area: 1 / 1; } }
+@media (max-width: 899px) {
+  .links { gap: 0 10px; }
+  .menu { grid-template-columns: minmax(0, 1fr); }
+  .areas { justify-self: center; }
+  #busca { justify-self: center; width: 100%; max-width: 420px; padding: 0 0 8px; }
+  #busca input { max-width: none; }
 }
 @media (max-width: 900px) {
   .minuto { grid-template-columns: 1fr; }
@@ -396,28 +418,27 @@ footer a { color: var(--tinta-2); }
   .principal { border-right: 0; padding-right: 0; }
   .grade { grid-template-columns: 1fr; }
   .manchetes { columns: 1; }
-  nav { flex-wrap: wrap; }
-  nav .links { width: 100%; }
-  nav form { margin-left: 0; width: 100%; padding: 0 0 8px; }
-  nav input { width: 100%; }
+  .areas { justify-self: stretch; gap: 4px; }
+  .areas-nomes { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .areas-nomes a { padding: 0 4px 2px; font-size: clamp(14px, 4.2vw, 18px); white-space: normal; }
+  #busca { max-width: none; }
   .relacionadas { grid-template-columns: 1fr; }
   .veredito-box { grid-template-columns: 1fr; }
   .faixa .contagem { display: none; }
   .logo .boneco img { width: 64px; height: 64px; }
   body.interna .logo .boneco img { width: 32px; height: 32px; }
-  nav .links { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
+  .links { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
 }
 /* ---------- Laboratório 221B (Ferramentas): a edição noturna do jornal ----------
    Tinta de jornal sobre preto, com verde de terminal. Com o tema claro escolhido, volta ao papel e só os terminais ficam escuros. */
-:root { --sinal: #1c6b34; --t-fundo: #11150f; --t-borda: #33382e; --t-tinta: #c9f5d0; --t-2: #83a58a; --t-sinal: #74f08a; }
+:root { --t-fundo: #11150f; --t-borda: #33382e; --t-tinta: #c9f5d0; --t-2: #83a58a; --t-sinal: #74f08a; }
 :root[data-lab] { --meta: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
 :root[data-lab]:not([data-theme="light"]) {
-  color-scheme: dark;
+  color-scheme: dark; --noite: 1;
   --papel: #0d0f0c; --tinta: #ece6d9; --tinta-2: #a5a393; --regra: #ece6d9; --regra-2: #33382e; --borda-controle: #746e64;
   --destaque: #74f08a; --cartao: #141812; --realce: #1a2118; --sinal: #74f08a; --t-fundo: #060806;
   --v-confirmado: #74f08a; --v-provavel: #6cc7f5; --v-exagerado: #f5b54a; --v-nao-verificavel: #a5a393; --v-bullshit: #ff7a6e;
 }
-:root[data-lab] nav { font-size: 12.5px; letter-spacing: 0; }
 :root[data-lab] #tema, :root[data-lab] .faixa { letter-spacing: 0; }
 .lab { max-width: 1320px; margin: 0 auto; }
 .lab .chapeu { color: var(--v-bullshit); font-size: 13px; letter-spacing: 0; text-transform: none; }
@@ -495,10 +516,60 @@ footer a { color: var(--tinta-2); }
   .lab-principal { border-right: 0; padding-right: 0; }
   .carimbao { justify-self: start; margin: 8px 0 0 6px; }
 }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* ---------- Grafos ---------- */
+.gf-espera { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 420px; }
+.gf-espera[hidden], .gf[hidden] { display: none; }
+.gf-espera > div { width: min(400px, 60vw); }
+.gf-espera p { margin: 0; }
+.gf-barra { height: 10px; margin: 8px 0; background: var(--regra-2); border-radius: 2px; overflow: hidden; }
+.gf-barra span { display: block; height: 100%; width: 0; background: var(--destaque); }
+.gf-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; margin-bottom: 14px; }
+.gf-topo p { margin: 0; }
+.gf-tipos { display: flex; flex-wrap: wrap; gap: 8px; }
+.gf-tipos button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font: 600 13px var(--meta); color: var(--tinta); background: var(--cartao); border: 1px solid var(--borda-controle); border-radius: 3px; cursor: pointer; }
+.gf-tipos button:hover { background: var(--realce); }
+.gf-tipos button[aria-pressed="false"] { background: none; color: var(--tinta-2); text-decoration: line-through; border-style: dashed; }
+.gf-tipos small { font: 400 13px var(--meta); color: var(--tinta-2); }
+.gf-forma { flex: none; width: 14px; height: 14px; overflow: visible; }
+.gf-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "tela busca" "tela lista"; gap: 8px 24px; height: clamp(460px, 100vh - 340px, 1200px); }
+.gf-tela { grid-area: tela; position: relative; min-width: 0; border: 1px solid var(--regra-2); background: var(--cartao); overflow: hidden; }
+.gf-tela canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.gf-tela canvas.no { cursor: pointer; }
+.gf-tela canvas.puxando { cursor: grabbing; }
+.gf-tela canvas:focus-visible { outline-offset: -3px; }
+.gf-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; }
+.gf-zoom button { min-width: 44px; min-height: 44px; padding: 0 12px; font: 600 14px var(--meta); color: var(--tinta); background: var(--papel); border: 1px solid var(--borda-controle); border-radius: 3px; cursor: pointer; }
+.gf-zoom button:hover { background: var(--realce); }
+.gf-info { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 8px 12px; font: 13px/1.4 var(--meta); background: var(--papel); border: 1px solid var(--regra-2); pointer-events: none; }
+.gf-info:empty { display: none; }
+.gf-busca { grid-area: busca; }
+.gf-busca input { width: 100%; height: 44px; padding: 0 12px; font: 16px var(--meta); color: var(--tinta); background: var(--cartao); border: 1px solid var(--borda-controle); border-radius: 3px; }
+.gf-busca p { margin: 6px 0 0; }
+.gf-busca p:empty { display: none; }
+.gf-lista > p { margin: 8px 0; }
+.gf-lista { grid-area: lista; overflow: auto; border-top: 3px solid var(--regra); }
+.gf-lista ul { list-style: none; margin: 0; padding: 0; }
+.gf-lista li { border-bottom: 1px dotted var(--regra-2); font-size: 15.5px; line-height: 1.35; }
+.gf-lista .gf-linha { display: flex; align-items: center; gap: 10px; }
+.gf-linha a { flex: 1; min-width: 0; padding: 10px 0; text-decoration: none; overflow-wrap: anywhere; }
+.gf-linha a:hover { text-decoration: underline; }
+.gf-linha button { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; font: 13px var(--meta); color: var(--tinta-2); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.gf-linha button:hover { color: var(--destaque); }
+.gf-lista li ul { margin: 0 0 10px 24px; }
+.gf-lista li li:last-child { border-bottom: 0; }
+@media (max-width: 1399px) { .gf-corpo { height: clamp(460px, 100vh - 395px, 1200px); } }
+@media (max-width: 899px) {
+  .gf-corpo { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "busca" "tela" "lista"; }
+  .gf-tela { height: clamp(320px, 62vh, 640px); }
+  .gf-tipos { gap: 6px; }
+  .gf-tipos button { padding: 0 8px; gap: 6px; }
+  .gf-tipos small { display: none; }
+  .gf-lista { overflow: visible; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .areas-marca { transition: none; } }
 /* Contraste forçado: a cor é o dado nestes elementos, então ela fica. */
 @media (forced-colors: active) { .barra span, .legenda i, .medidor span, .carimbao span { forced-color-adjust: none; }
-  nav a:not([aria-current]), .ab-lista button[aria-selected="false"] { border-bottom-color: Canvas; } }
+  .links a:not([aria-current]), .ab-lista button[aria-selected="false"] { border-bottom-color: Canvas; } }
 @media print {
   :root { color-scheme: light !important;
     --papel: #fff !important; --cartao: #fff !important; --realce: #fff !important; --tinta: #000 !important; --tinta-2: #444 !important; --regra: #000 !important; --regra-2: #bbb !important;
@@ -506,12 +577,13 @@ footer a { color: var(--tinta-2); }
     --v-confirmado: #1f6b3a !important; --v-provavel: #1d4f8a !important; --v-exagerado: #9a5200 !important; --v-nao-verificavel: #646464 !important; --v-bullshit: #a3161b !important; }
   body { font-size: 11pt; }
   .folha { max-width: none; padding: 0; }
-  .pular, #tema, nav, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .porta, .bs-casa, .lab-cmd, [data-ir], [data-copiar] { display: none !important; }
+  .pular, #tema, .menu, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .porta, .bs-casa, .lab-cmd, .gf-espera, .gf-tipos, .gf-tela, .gf-busca, .gf-linha button, [data-ir], [data-copiar] { display: none !important; }
   .so-impressao { display: inline; }
   #app { outline: 0; }
   .bs-rua { height: auto; background: none; } .bs-rua .placa { position: static; }
   .g-passo > .g-num { background: none; color: #000; box-shadow: none; }
   .capa, article.materia-wrap, article.dossie-wrap { display: block; max-width: none; }
+  .gf-corpo { display: block; height: auto; } .gf-lista { overflow: visible; }
   article.materia, .materia-wrap .m-corpo, .dossie-wrap .corpo { max-width: none; }
   .principal { border: 0; padding: 0; }
   .logo a { font-size: 34pt; }
@@ -531,22 +603,28 @@ footer a { color: var(--tinta-2); }
     <button id="tema" type="button"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span id="tema-rotulo">Tema</span></button></div>
   <header class="logo"><a href="#/"><span id="simbolo"></span><img class="so-impressao" src="{{marca:logo/simbolo-mono.svg}}" width="64" height="64" alt=""><span>Dr. Watsonews</span></a></header>
   <p class="lema">Elementar, meu caro leitor: só o que sobreviveu à checagem.</p>
-  <nav aria-label="Seções">
-    <div class="links" id="menu">
+  <div class="menu">
+    <nav class="areas" aria-label="Áreas do site"><span class="lupa" aria-hidden="true"></span>
+      <div class="areas-nomes" id="areas"><span class="areas-marca" aria-hidden="true"></span>
+        <a href="#/">O Jornal</a>
+        <a href="#/ferramentas">Laboratório 221B</a>
+        <a href="#/baker-street">Baker Street</a>
+        <a href="#/grafos">Grafos</a>
+      </div><span class="lupa" aria-hidden="true"></span></nav>
+    <p class="atalho" aria-hidden="true"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>↑</kbd> <kbd>↓</kbd> muda de área</p>
+    <form id="busca" role="search"><input type="search" name="q" placeholder="Buscar…" aria-label="Buscar notícias e guias"></form>
+    <nav class="links" id="menu" aria-label="Seções do Jornal">
       <a href="#/" data-rota="">Hoje</a>
       <a href="#/area/tech" data-rota="area/tech">Tech</a>
       <a href="#/area/politica" data-rota="area/politica">Política</a>
       <a href="#/area/ia" data-rota="area/ia">IA</a>
       <a href="#/area/darkweb" data-rota="area/darkweb">Radar dark web</a>
-      <a href="#/ferramentas" data-rota="ferramentas">Ferramentas</a>
       <a href="#/dossies" data-rota="dossies">Dossiês</a>
-      <a href="#/baker-street" data-rota="baker-street">Baker Street</a>
       <a href="#/arquivo" data-rota="arquivo">Arquivo</a>
       <a href="#/tags" data-rota="tags">Assuntos</a>
       <a href="#/metodo" data-rota="metodo">Como checamos</a>
-    </div>
-    <form id="busca" role="search"><input type="search" name="q" placeholder="Buscar…" aria-label="Buscar notícias e guias"></form>
-  </nav>
+    </nav>
+  </div>
   <main id="app" tabindex="-1"></main>
   <footer id="rodape"></footer>
 </div>
@@ -598,6 +676,8 @@ const ARTE = {
   'corpo': ['{{marca:personagem/corpo.svg}}', '{{marca:personagem/corpo-escuro.svg}}'],
   'pose-corpo': ['{{marca:personagem/pose-corpo.svg}}', '{{marca:personagem/pose-corpo-escuro.svg}}'],
   'cumprimento': ['{{marca:personagem/cumprimento.svg}}', '{{marca:personagem/cumprimento-escuro.svg}}'],
+  'lendo': ['{{marca:personagem/lendo.svg}}', '{{marca:personagem/lendo-escuro.svg}}'],
+  'pose-lendo': ['{{marca:personagem/pose-lendo.svg}}', '{{marca:personagem/pose-lendo-escuro.svg}}'],
   'pose-parado': ['{{marca:personagem/pose-parado.svg}}', '{{marca:personagem/pose-parado-escuro.svg}}'],
   'pose-confirmado': ['{{marca:personagem/pose-confirmado.svg}}', '{{marca:personagem/pose-confirmado-escuro.svg}}'],
   'pose-provavel': ['{{marca:personagem/pose-provavel.svg}}', '{{marca:personagem/pose-provavel-escuro.svg}}'],
@@ -605,8 +685,8 @@ const ARTE = {
   'pose-nao-verificavel': ['{{marca:personagem/pose-nao-verificavel.svg}}', '{{marca:personagem/pose-nao-verificavel-escuro.svg}}'],
   'pose-bullshit': ['{{marca:personagem/pose-bullshit.svg}}', '{{marca:personagem/pose-bullshit-escuro.svg}}'],
 };
-// Quadro parado de cada animação e quando parar, num ponto em que os dois são iguais. Nada se move por mais de 5 s.
-const ANIMADA = { investigando: ['simbolo', 4300], corpo: ['pose-corpo', 4500], cumprimento: ['pose-parado', 2700] };
+// Quadro parado de cada animação e quando parar, num ponto em que os dois são iguais. Nada se move por mais de 5 s, fora a espera, que acaba com ela.
+const ANIMADA = { investigando: ['simbolo', 4300], corpo: ['pose-corpo', 4500], cumprimento: ['pose-parado', 2700], lendo: ['pose-lendo', 60000] };
 function boneco(nome, largura, alt = '') {
   const [parado] = ANIMADA[nome] || [nome];
   const altura = nome === 'corpo' ? largura * 1.5 : largura;
@@ -672,6 +752,11 @@ const guias = (DADOS.guias || []).map(g => {
 }).sort((a, b) => String(b.meta.data || '').localeCompare(String(a.meta.data || '')) || String(a.meta.titulo).localeCompare(String(b.meta.titulo)));
 const guiaPorId = Object.fromEntries(guias.map(g => [g.id, g]));
 
+// Nota citada em [[link]]: aceita também [[pasta/nota]], [[nota#seção]] e o \| de dentro de tabela. Nome repetido: vale a última desta lista.
+const nomeDoLink = s => s.split('#')[0].split('/').pop().replace(/\\$/, '').trim();
+const NOTAS = new Map([[ferramentas, 'f'], [edicoes, 'e'], [guias, 'g'], [dossies, 'd'], [noticias, 'n']].flatMap(([lista, tipo]) => lista.map(x => [x.id, [tipo, x]])));
+const tituloEdicao = e => `Edição ${nomeArea(e.meta.area)} de ${dataBR(e.meta.data)}`;
+
 const edicaoDaNoticia = n => {
   const m = String(DADOS.noticias.find(x => x.id === n.id)?.corpo || '').match(/^Edição:\s*\[\[([^\]|]+)/m);
   if (m && edPorId[m[1].trim()]) return edPorId[m[1].trim()];
@@ -691,12 +776,8 @@ function wikilinks(md) {
   // Trechos de código passam intactos: `[[ -f x ]]` em shell não é wikilink.
   return md.replace(/```[\s\S]*?(?:```|$)|`[^`\n]*`|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (tudo, id, rotulo) => {
     if (!id) return tudo;
-    id = id.trim();
-    if (porId[id]) return `[${rotulo || porId[id].meta.titulo}](${lnk.n(id)})`;
-    if (dosPorId[id]) return `[${rotulo || dosPorId[id].meta.titulo}](${lnk.d(id)})`;
-    if (guiaPorId[id]) return `[${rotulo || guiaPorId[id].meta.titulo}](${lnk.g(id)})`;
-    if (edPorId[id]) return `[${rotulo || 'Edição ' + nomeArea(edPorId[id].meta.area) + ' de ' + dataBR(edPorId[id].meta.data)}](${lnk.e(id)})`;
-    return rotulo || id;
+    const [tipo, nota] = NOTAS.get(nomeDoLink(id)) || [];
+    return nota ? `[${rotulo || (tipo === 'e' ? tituloEdicao(nota) : nota.meta.titulo)}](${lnk[tipo](nota.id)})` : rotulo || id.trim();
   });
 }
 function markdownEl(md) {
@@ -984,6 +1065,528 @@ function terminais(el) {
   });
 }
 
+// ---------- Grafos: as notas como pontos e os [[links]] e tags como linhas ----------
+// Cada tipo tem um desenho próprio, para não depender da cor. O desenho cabe numa caixa de -1 a 1; `aro` é vazado.
+const TIPOS_GRAFO = {
+  n: { um: 'Notícia', varios: 'Notícias', cor: '--tinta-2', d: 'M1 0A1 1 0 1 1-1 0A1 1 0 1 1 1 0Z' },
+  e: { um: 'Edição', varios: 'Edições', cor: '--tinta', d: 'M-.9-.9H.9V.9H-.9Z' },
+  d: { um: 'Dossiê', varios: 'Dossiês', cor: '--tinta', d: 'M0-1.2L1.2.9H-1.2Z' },
+  f: { um: 'Ferramenta', varios: 'Ferramentas', cor: '--sinal', d: 'M-1.15 0L-.58-1H.58L1.15 0L.58 1H-.58Z' },
+  g: { um: 'Guia', varios: 'Guias', cor: '--destaque', d: 'M-.8 1.2V-.4A.8.8 0 0 1 .8-.4V1.2Z' },
+  tag: { um: 'Assunto', varios: 'Assuntos', cor: '--tinta-2', d: 'M.85 0A.85.85 0 1 1-.85 0A.85.85 0 1 1 .85 0Z', aro: true },
+};
+const formaGrafo = t => `<svg class="gf-forma" viewBox="-1.3 -1.3 2.6 2.6" aria-hidden="true"><path d="${TIPOS_GRAFO[t].d}" ${TIPOS_GRAFO[t].aro ? 'fill="none" stroke-width=".5" stroke' : 'fill'}="var(${TIPOS_GRAFO[t].cor})"/></svg>`;
+
+// As duas funções abaixo não tocam na página: a segunda também roda dentro de um Worker, e `jornal.mjs --check` testa as duas.
+// São geradoras para o trabalho poder ser fatiado: cada `yield` diz quanto já foi feito, de 0 a 1.
+// notas: [{ tipo, id, titulo, corpo, tags }]. Em id repetido entre pastas, vale a primeira: a mesma prioridade de `NOTAS`.
+function* montarGrafo(notas) {
+  const nos = [], arestas = [], vistas = new Set(), porNome = new Map(), porTag = new Map();
+  notas.forEach((n, i) => { nos.push({ tipo: n.tipo, id: n.id, titulo: n.titulo }); if (!porNome.has(n.id)) porNome.set(n.id, i); });
+  const ligar = (a, b) => {
+    const chave = a < b ? a + '-' + b : b + '-' + a;
+    if (a !== b && !vistas.has(chave)) { vistas.add(chave); arestas.push([a, b]); }
+  };
+  for (let i = 0; i < notas.length; i++) {
+    // Mesma regra de wikilinks(): o que está em bloco de código não é link.
+    for (const m of notas[i].corpo.matchAll(/```[\s\S]*?(?:```|$)|`[^`\n]*`|\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) {
+      const j = m[1] && porNome.get(nomeDoLink(m[1]));
+      if (j !== undefined) ligar(i, j);
+    }
+    for (const t of notas[i].tags) {
+      if (!porTag.has(t)) { porTag.set(t, nos.length); nos.push({ tipo: 'tag', id: t, titulo: '#' + t }); }
+      ligar(i, porTag.get(t));
+    }
+    yield (i + 1) / notas.length;
+  }
+  return { nos, arestas };
+}
+// Layout de forças: molas nas arestas, repulsão entre todos os pontos (Barnes-Hut) e um puxão leve para o centro.
+// Sem sorteio: o mesmo cofre dá sempre o mesmo desenho.
+function* layoutGrafo(n, arestas) {
+  const PASSOS = 300, MAXIMO = 900, PARADO = 0.05, REPULSAO = -150, MOLA = 34, CENTRO = 0.03, ABERTURA = 0.81, ATRITO = 0.6;
+  const x = new Float64Array(n), y = new Float64Array(n), vx = new Float64Array(n), vy = new Float64Array(n), grau = new Float64Array(n);
+  for (let i = 0; i < n; i++) { const r = 14 * Math.sqrt(i + 0.5), t = i * 2.399963; x[i] = r * Math.cos(t); y[i] = r * Math.sin(t); }
+  for (const [a, b] of arestas) { grau[a]++; grau[b]++; }
+  // Árvore de quatro ramos: filho > 0 é célula, < 0 é o ponto -filho - 1, 0 é vazio.
+  const limite = 8 * n + 64, filho = new Int32Array(4 * limite), massa = new Float64Array(limite), mx = new Float64Array(limite), my = new Float64Array(limite), lado = new Float64Array(limite), pilha = new Int32Array(1024);
+  let alfa = 1, celulas = 0;
+  const nova = l => { const c = celulas++; filho.fill(0, 4 * c, 4 * c + 4); massa[c] = mx[c] = my[c] = 0; lado[c] = l; return c; };
+  const somar = (c, i) => { massa[c]++; mx[c] += x[i]; my[c] += y[i]; };
+  function plantar() {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i < n; i++) { x0 = Math.min(x0, x[i]); x1 = Math.max(x1, x[i]); y0 = Math.min(y0, y[i]); y1 = Math.max(y1, y[i]); }
+    celulas = 0;
+    nova(Math.max(x1 - x0, y1 - y0) + 1);
+    for (let i = 0; i < n; i++) {
+      let c = 0, l = lado[0] / 2, cx = x0 + l, cy = y0 + l;
+      for (;;) {
+        somar(c, i);
+        const dir = x[i] > cx, baixo = y[i] > cy, k = 4 * c + dir + 2 * baixo, f = filho[k];
+        if (!f) { filho[k] = -i - 1; break; }
+        l /= 2; cx += dir ? l : -l; cy += baixo ? l : -l;
+        if (f > 0) { c = f; continue; }
+        if (l < 1e-6 || celulas === limite) break; // pontos no mesmo lugar: contam só na massa
+        const j = -f - 1, d = nova(2 * l);
+        filho[k] = d;
+        somar(d, j);
+        filho[4 * d + (x[j] > cx) + 2 * (y[j] > cy)] = f;
+        c = d;
+      }
+    }
+  }
+  function repelir(i) {
+    let topo = 1;
+    pilha[0] = 0;
+    while (topo) {
+      const c = pilha[--topo];
+      let dx, dy, m;
+      if (c < 0) {
+        const j = -c - 1;
+        if (j === i) continue;
+        dx = x[j] - x[i]; dy = y[j] - y[i]; m = 1;
+      } else {
+        m = massa[c]; dx = mx[c] / m - x[i]; dy = my[c] / m - y[i];
+        if (lado[c] * lado[c] / ABERTURA >= dx * dx + dy * dy) { for (let k = 4 * c; k < 4 * c + 4; k++) if (filho[k]) pilha[topo++] = filho[k]; continue; }
+      }
+      const f = REPULSAO * alfa * m / Math.max(dx * dx + dy * dy, 4);
+      vx[i] += dx * f; vy[i] += dy * f;
+    }
+  }
+  for (let p = 1; n && p <= MAXIMO; p++) {
+    alfa *= 1 - 0.0228; // de 1 a 0,001 em 300 passos
+    for (const [a, b] of arestas) {
+      const dx = x[b] + vx[b] - x[a] - vx[a] || 1e-3, dy = y[b] + vy[b] - y[a] - vy[a] || 1e-3, d = Math.sqrt(dx * dx + dy * dy);
+      const f = (d - MOLA) / d * alfa / Math.min(grau[a], grau[b]), parte = grau[a] / (grau[a] + grau[b]);
+      vx[b] -= dx * f * parte; vy[b] -= dy * f * parte;
+      vx[a] += dx * f * (1 - parte); vy[a] += dy * f * (1 - parte);
+    }
+    plantar();
+    for (let i = 0; i < n; i++) { repelir(i); vx[i] -= x[i] * CENTRO * alfa; vy[i] -= y[i] * CENTRO * alfa; }
+    let maior = 0;
+    for (let i = 0; i < n; i++) { vx[i] *= ATRITO; vy[i] *= ATRITO; x[i] += vx[i]; y[i] += vy[i]; maior = Math.max(maior, Math.abs(vx[i]), Math.abs(vy[i])); }
+    if (p >= PASSOS && maior < PARADO) break;
+    yield Math.min(p / PASSOS, 0.99);
+  }
+  return { x, y };
+}
+
+// Roda uma geradora em fatias de 8 ms, devolvendo a vez ao navegador entre elas.
+async function emFatias(passos, aoAvancar, sinal) {
+  for (;;) {
+    const inicio = performance.now();
+    let r;
+    do r = passos.next(); while (!r.done && performance.now() - inicio < 8);
+    if (r.done) return r.value;
+    aoAvancar(r.value);
+    await new Promise(ok => setTimeout(ok));
+    sinal.throwIfAborted();
+  }
+}
+// O layout roda em outra linha de execução. Se o navegador não deixar criar o Worker, roda aqui mesmo, em fatias.
+function calcularLayout(n, arestas, aoAvancar, sinal) {
+  const aqui = () => emFatias(layoutGrafo(n, arestas), aoAvancar, sinal);
+  return new Promise((ok, erro) => {
+    const codigo = `${layoutGrafo}
+      onmessage = ({ data: [n, arestas] }) => {
+        const passos = layoutGrafo(n, arestas);
+        let r, visto = 0;
+        while (!(r = passos.next()).done) if (r.value - visto >= .01) postMessage(visto = r.value);
+        postMessage(r.value);
+      };`;
+    const url = URL.createObjectURL(new Blob([codigo], { type: 'text/javascript' }));
+    let w;
+    const fim = () => { w?.terminate(); URL.revokeObjectURL(url); };
+    try { w = new Worker(url); } catch { fim(); ok(aqui()); return; }
+    sinal.addEventListener('abort', () => { fim(); erro(sinal.reason); });
+    w.onerror = ev => { ev.preventDefault(); fim(); if (!sinal.aborted) ok(aqui()); };
+    w.onmessage = ({ data }) => { if (typeof data === 'number') aoAvancar(data); else { fim(); ok(data); } };
+    w.postMessage([n, arestas]);
+  });
+}
+
+// Notas que viram ponto, da maior para a menor prioridade em `NOTAS`. O corpo é o original: o das notícias perde a linha "Edição:" na limpeza.
+// As tags "edicao" e "dossie" só repetem o tipo da nota, então não viram assunto.
+function notasDoGrafo() {
+  const brutas = new Map(DADOS.noticias.map(n => [n.id, n.corpo]));
+  return [[noticias, 'n'], [dossies, 'd'], [guias, 'g'], [edicoes, 'e'], [ferramentas, 'f']].flatMap(([lista, tipo]) => lista.map(x => ({
+    tipo, id: x.id, corpo: tipo === 'n' ? brutas.get(x.id) : x.corpo,
+    titulo: tipo === 'e' ? tituloEdicao(x) : String(x.meta.titulo || x.id),
+    tags: [...new Set([].concat(x.meta.tags || []).map(String))].filter(t => t && t !== 'edicao' && t !== 'dossie'),
+  })));
+}
+
+let grafo = null;            // montado e estabilizado: fica na memória, com as posições, o zoom e os filtros
+let fecharGrafo = () => {};  // cancela o carregamento ou desliga a tela aberta
+async function abrirGrafo() {
+  const controle = new AbortController(), sinal = controle.signal;
+  fecharGrafo = () => { controle.abort(); fecharGrafo = () => {}; };
+  if (grafo) { telaGrafo(sinal); return; }
+  const espera = document.getElementById('gf-espera'), leitor = espera.querySelector('.boneco');
+  animarBoneco(leitor);
+  sinal.addEventListener('abort', () => pararBoneco(leitor));
+  const etapa = texto => { document.getElementById('gf-etapa').textContent = texto; };
+  const progresso = p => {
+    const pc = Math.round(p * 100) + '%', barra = espera.querySelector('.gf-barra');
+    barra.firstElementChild.style.width = document.getElementById('gf-pct').textContent = pc;
+    barra.setAttribute('aria-valuenow', Math.round(p * 100));
+  };
+  try {
+    // Página e fontes. O limite é para uma fonte que nunca responde não prender o leitor aqui.
+    const pagina = document.readyState === 'complete' ? null : new Promise(ok => addEventListener('load', ok, { once: true, signal: sinal }));
+    await Promise.race([Promise.all([pagina, document.fonts.ready]), new Promise(ok => setTimeout(ok, 8000))]);
+    sinal.throwIfAborted();
+    progresso(.05);
+    etapa('Lendo os links das notas…');
+    const { nos, arestas } = await emFatias(montarGrafo(notasDoGrafo()), p => progresso(.05 + p * .1), sinal);
+    etapa(`Arrumando ${plural(nos.length, 'ponto', 'pontos')} e ${plural(arestas.length, 'ligação', 'ligações')}…`);
+    const { x, y } = await calcularLayout(nos.length, arestas, p => progresso(.15 + p * .85), sinal);
+    grafo = prepararGrafo(nos, arestas, x, y);
+    progresso(1);
+    await new Promise(ok => setTimeout(ok));
+    sinal.throwIfAborted();
+    telaGrafo(sinal);
+  } catch (e) { if (!sinal.aborted) throw e; }
+}
+function prepararGrafo(nos, arestas, x, y) {
+  const n = nos.length, viz = nos.map(() => []);
+  for (const [a, b] of arestas) { viz[a].push(b); viz[b].push(a); }
+  nos.forEach(no => { no.busca = slug(no.titulo); no.link = lnk[no.tipo](no.id); });
+  const raio = Float64Array.from(viz, v => Math.min(16, 3.6 + Math.sqrt(v.length) * .8));
+  // Do mais ligado para o menos: é a ordem dos nomes no desenho e da lista ao lado.
+  const ordem = nos.map((_, i) => i).sort((a, b) => viz[b].length - viz[a].length || a - b);
+  return { nos, arestas, x, y, viz, raio, ordem, n, vista: null, ocultos: new Set() };
+}
+
+function telaGrafo(sinal) {
+  const g = grafo, { nos, x, y, viz, raio, ordem, n } = g, ouvir = { signal: sinal };
+  const el = id => document.getElementById(id);
+  const tela = el('gf-canvas'), quadro = tela.parentElement, info = el('gf-info'), lista = el('gf-lista'), campo = el('gf-q'), ctx = tela.getContext('2d');
+  const parado = matchMedia('(prefers-reduced-motion: reduce)');
+  let L = 0, A = 0, dpr = 1, nitidez = 0, cores = {}, carimbos = new Map(), larguras = new Map();
+  let foco = -1, achados = null, limiteLista = 40, pedido = 0, ultimo = 0, destino = null, puxao = null;
+  const visivel = i => !g.ocultos.has(nos[i].tipo);
+  const px = new Float32Array(n), py = new Float32Array(n), aceso = new Uint8Array(n);
+  const raioTela = i => Math.max(1.6, raio[i] * Math.sqrt(g.vista.k));
+
+  // ----- Desenho: só acontece quando algo muda -----
+  let anterior = 0, lentos = 0, leve = false, repouso = 0;
+  const pedir = () => { if (!pedido) pedido = requestAnimationFrame(rodar); };
+  function escala(d) {
+    dpr = d;
+    carimbos.clear();
+    tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
+  }
+  // Em tela de alta densidade, um aparelho que não dá conta desenha com menos pixels enquanto algo se move. Parou, volta a nitidez.
+  // Só conta quadro de gesto ou animação, que é contínuo: tecla repetida tem intervalo próprio.
+  function aliviar(agora) {
+    const d = agora - anterior;
+    anterior = agora;
+    lentos = d > 24 && d < 400 && (dedos.size || destino) ? lentos + 1 : 0;
+    if (nitidez > 1 && lentos > 3) leve = true;
+    if (!leve) return;
+    if (dpr !== 1) escala(1);
+    clearTimeout(repouso);
+    repouso = setTimeout(() => { escala(nitidez); desenhar(); }, 160);
+  }
+  function rodar(agora) {
+    pedido = 0;
+    aliviar(agora);
+    const dt = Math.min(50, agora - ultimo || 16);
+    ultimo = agora;
+    const vivo = [moverVista(dt), moverPuxao(dt)].some(Boolean);
+    desenhar();
+    if (vivo) pedir(); else ultimo = 0;
+  }
+  function lerCores() {
+    const css = getComputedStyle(raiz);
+    for (const c of ['--tinta', '--tinta-2', '--destaque', '--sinal', '--borda-controle', '--cartao', '--meta']) cores[c] = css.getPropertyValue(c).trim();
+    carimbos.clear(); larguras.clear();
+    pedir();
+  }
+  // Cada desenho é pintado uma vez por tamanho e depois só copiado: com milhares de pontos, sai bem mais barato que traçar todos.
+  function carimbo(tipo, r) {
+    const passo = Math.max(3, Math.round(r * dpr * 2)) / 2, chave = tipo + passo;
+    let c = carimbos.get(chave);
+    if (!c) {
+      const t = TIPOS_GRAFO[tipo], lado = Math.ceil(passo * 2.6) + 2, forma = new Path2D(t.d);
+      c = document.createElement('canvas');
+      c.width = c.height = lado;
+      const p = c.getContext('2d');
+      p.translate(lado / 2, lado / 2); p.scale(passo, passo);
+      if (t.aro) { p.fillStyle = cores['--cartao']; p.fill(forma); p.strokeStyle = cores[t.cor]; p.lineWidth = Math.max(.4, 1.2 / passo); p.stroke(forma); } else { p.fillStyle = cores[t.cor]; p.fill(forma); }
+      carimbos.set(chave, c);
+    }
+    return c;
+  }
+  const larguraDe = s => { let w = larguras.get(s); if (w === undefined) larguras.set(s, w = ctx.measureText(s).width); return w; };
+  const curto = s => s.length > 34 ? s.slice(0, 32).trimEnd() + '…' : s;
+  function tracar(quais, cor, alfa, largura) {
+    ctx.strokeStyle = cor; ctx.globalAlpha = alfa; ctx.lineWidth = largura;
+    // Em lotes e com 1 pixel da tela: um caminho só, com milhares de linhas, ou linha mais grossa, é muito mais lento de pintar.
+    let q = 0;
+    ctx.beginPath();
+    for (const [a, b] of g.arestas) {
+      if (!quais(a, b)) continue;
+      const ax = px[a], ay = py[a], bx = px[b], by = py[b];
+      if ((ax < 0 && bx < 0) || (ay < 0 && by < 0) || (ax > L && bx > L) || (ay > A && by > A)) continue;
+      ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+      if (++q % 400 === 0) { ctx.stroke(); ctx.beginPath(); }
+    }
+    ctx.stroke();
+  }
+  function desenhar() {
+    const { x: vx, y: vy, k } = g.vista;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, L, A);
+    for (let i = 0; i < n; i++) { px[i] = (x[i] - vx) * k + L / 2; py[i] = (y[i] - vy) * k + A / 2; aceso[i] = 0; }
+    const centro = puxao && !puxao.solto ? puxao.no : foco, ha = centro >= 0 || achados;
+    if (centro >= 0) { aceso[centro] = 1; for (const j of viz[centro]) aceso[j] = 1; } else if (achados) for (const j of achados) aceso[j] = 1;
+    const cheio = Math.min(.5, .16 + 300 / g.arestas.length) * Math.min(1.6, Math.max(1, k));
+    tracar((a, b) => visivel(a) && visivel(b), cores['--borda-controle'], ha ? cheio * .35 : Math.min(.75, cheio), 1 / dpr);
+    if (centro >= 0) tracar((a, b) => (a === centro || b === centro) && visivel(a) && visivel(b), cores['--destaque'], .8, viz[centro].length > 80 ? 1 / dpr : 1.5);
+    for (const luz of ha ? [0, 1] : [0]) {
+      ctx.globalAlpha = ha && !luz ? .22 : 1;
+      for (let i = 0; i < n; i++) {
+        if (aceso[i] !== luz || !visivel(i) || px[i] < -20 || py[i] < -20 || px[i] > L + 20 || py[i] > A + 20) continue;
+        const c = carimbo(nos[i].tipo, raioTela(i)), t = c.width / dpr;
+        ctx.drawImage(c, px[i] - t / 2, py[i] - t / 2, t, t);
+      }
+    }
+    nomes(centro, ha, k);
+  }
+  // Nomes: dos mais ligados para os menos, pulando os que ficariam por cima de outro.
+  function nomes(centro, ha, k) {
+    ctx.font = '12px ' + cores['--meta']; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    ctx.strokeStyle = cores['--cartao']; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+    const postos = [];
+    // Com poucos pontos na tela, o nome também não cobre nenhum deles. Com muitos, não sobraria lugar para nome nenhum.
+    let perto = ordem.filter(i => visivel(i) && (!ha || aceso[i]) && px[i] > 0 && py[i] > 0 && px[i] < L && py[i] < A);
+    const folgado = perto.length <= 150;
+    if (!folgado) perto = [];
+    const por = i => {
+      if (!visivel(i) || px[i] < 0 || py[i] < 0 || px[i] > L || py[i] > A) return;
+      const s = curto(nos[i].titulo), w = larguraDe(s) / 2 + 4, cx = px[i], desvio = raioTela(i) + 11;
+      const cabe = cy => !postos.some(p => Math.abs(p[0] - cx) < p[2] + w && Math.abs(p[1] - cy) < 17) && !perto.some(j => j !== i && Math.abs(px[j] - cx) < w + 2 && Math.abs(py[j] - cy) < 11);
+      const cy = [py[i] + desvio, py[i] - desvio].find(cabe); // embaixo do ponto ou, se não couber, em cima
+      if (cy === undefined) return;
+      postos.push([cx, cy, w]);
+      ctx.strokeText(s, cx, cy);
+      ctx.fillStyle = i === centro ? cores['--destaque'] : cores['--tinta']; ctx.fillText(s, cx, cy);
+    };
+    if (centro >= 0) por(centro);
+    for (let q = 0; q < n && postos.length < 60; q++) {
+      const i = ordem[q];
+      if (i !== centro && (ha ? aceso[i] : folgado || k > 1.4 || q < 15 || raioTela(i) > 5.5)) por(i);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ----- Zoom e posição -----
+  const limites = k => Math.min(6, Math.max(.03, k));
+  function enquadrar(quais, folga = 48) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const i of quais) if (visivel(i)) { x0 = Math.min(x0, x[i]); x1 = Math.max(x1, x[i]); y0 = Math.min(y0, y[i]); y1 = Math.max(y1, y[i]); }
+    if (x0 > x1) return g.vista || { x: 0, y: 0, k: 1 };
+    return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: limites(Math.min(1.8, (L - folga * 2) / (x1 - x0 || 1), (A - folga * 2) / (y1 - y0 || 1))) };
+  }
+  const irPara = v => { destino = v; pedir(); };
+  function moverVista(dt) {
+    if (!destino) return false;
+    const v = g.vista, f = parado.matches ? 1 : 1 - Math.exp(-dt / 70);
+    // Com zoom, x e y andam no ritmo de 1/k: assim o ponto sob o mouse não sai do lugar no meio do caminho.
+    const k = v.k * (destino.k / v.k) ** f, fx = Math.abs(destino.k / v.k - 1) > .003 ? (1 / v.k - 1 / k) / (1 / v.k - 1 / destino.k) : f;
+    v.x += (destino.x - v.x) * fx; v.y += (destino.y - v.y) * fx; v.k = k;
+    if (Math.abs(destino.k / v.k - 1) < .003 && Math.hypot(destino.x - v.x, destino.y - v.y) * v.k < .4) { g.vista = destino; destino = null; }
+    return !!destino;
+  }
+  // Mantém no lugar o ponto que está sob (cx, cy).
+  function aproximar(fator, cx = L / 2, cy = A / 2, suave = false) {
+    const v = suave && destino || g.vista, k = limites(v.k * fator);
+    const novo = { k, x: v.x + (cx - L / 2) * (1 / v.k - 1 / k), y: v.y + (cy - A / 2) * (1 / v.k - 1 / k) };
+    if (suave) irPara(novo); else { destino = null; g.vista = novo; pedir(); }
+  }
+  function mover(dx, dy) { destino = null; g.vista.x -= dx / g.vista.k; g.vista.y -= dy / g.vista.k; pedir(); }
+
+  // ----- Arrastar um ponto: os vizinhos vêm junto, como presos por elástico -----
+  // O peso de cada ponto é a média do peso dos vizinhos, com uma âncora: quem só está ligado ao arrastado vem quase todo; o resto da teia, cada vez menos.
+  function puxar(no) {
+    if (puxao) assentar();
+    const peso = new Float64Array(n);
+    peso[no] = 1;
+    for (let v = 0, perto = [no]; v < 4 && perto.length; v++) {
+      const prox = new Set(perto);
+      for (const i of perto) for (const j of viz[i]) prox.add(j);
+      perto = [...prox];
+      for (const i of perto) if (i !== no) { let s = 0; for (const j of viz[i]) s += peso[j]; peso[i] = s / (viz[i].length + .5); }
+    }
+    puxao = { no, peso, bx: x.slice(), by: y.slice(), dx: 0, dy: 0, solto: false };
+  }
+  function assentar() { for (let i = 0; i < n; i++) { x[i] = puxao.bx[i] + puxao.peso[i] * puxao.dx; y[i] = puxao.by[i] + puxao.peso[i] * puxao.dy; } puxao = null; }
+  function moverPuxao(dt) {
+    if (!puxao) return false;
+    const { no, peso, bx, by, dx, dy } = puxao, f = parado.matches ? 1 : 1 - Math.exp(-dt / 55);
+    let falta = 0;
+    for (let i = 0; i < n; i++) {
+      if (peso[i] < .004) continue;
+      const ex = bx[i] + peso[i] * dx - x[i], ey = by[i] + peso[i] * dy - y[i], q = i === no ? 1 : f;
+      x[i] += ex * q; y[i] += ey * q;
+      if (i !== no) falta = Math.max(falta, Math.abs(ex), Math.abs(ey));
+    }
+    if (falta * g.vista.k > .2 && f < 1) return true;
+    if (puxao.solto) assentar();
+    return false;
+  }
+
+  // ----- Mouse, toque e teclado -----
+  function noEm(cx, cy, folga) {
+    let melhor = -1, menor = Infinity;
+    for (let i = 0; i < n; i++) {
+      if (!visivel(i)) continue;
+      const d = Math.hypot((x[i] - g.vista.x) * g.vista.k + L / 2 - cx, (y[i] - g.vista.y) * g.vista.k + A / 2 - cy) - raioTela(i);
+      if (d < folga && d < menor) { menor = d; melhor = i; }
+    }
+    return melhor;
+  }
+  function focar(i) {
+    if (i === foco) return;
+    foco = i;
+    tela.classList.toggle('no', i >= 0);
+    info.innerHTML = i < 0 ? '' : `<strong>${esc(TIPOS_GRAFO[nos[i].tipo].um)}</strong> · ${esc(nos[i].titulo)} · ${plural(viz[i].length, 'ligação', 'ligações')}`;
+    pedir();
+  }
+  const dedos = new Map();
+  let toque = null;
+  const lugar = ev => { const c = tela.getBoundingClientRect(); return [ev.clientX - c.left, ev.clientY - c.top]; };
+  const soltar = () => { if (puxao) { puxao.solto = true; pedir(); } tela.classList.remove('puxando'); };
+  tela.addEventListener('pointerdown', ev => {
+    if (ev.button) return;
+    tela.setPointerCapture(ev.pointerId);
+    const p = lugar(ev);
+    dedos.set(ev.pointerId, p);
+    if (dedos.size > 1) { soltar(); toque = null; focar(-1); return; }
+    destino = null;
+    toque = { no: noEm(...p, ev.pointerType === 'mouse' ? 4 : 14), p, moveu: false, folga: ev.pointerType === 'mouse' ? 4 : 9 };
+  }, ouvir);
+  tela.addEventListener('pointermove', ev => {
+    const p = lugar(ev), antes = dedos.get(ev.pointerId);
+    if (!antes) { focar(noEm(...p, 4)); return; }
+    if (dedos.size > 1) {
+      const medir = () => { const [a, b] = [...dedos.values()]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.hypot(a[0] - b[0], a[1] - b[1]) || 1]; };
+      const [ax, ay, ad] = medir();
+      dedos.set(ev.pointerId, p);
+      const [bx, by, bd] = medir();
+      mover(bx - ax, by - ay);
+      aproximar(bd / ad, bx, by);
+      return;
+    }
+    dedos.set(ev.pointerId, p);
+    if (!toque) return;
+    if (!toque.moveu) {
+      if (Math.hypot(p[0] - toque.p[0], p[1] - toque.p[1]) < toque.folga) return;
+      toque.moveu = true;
+      tela.classList.add('puxando');
+      if (toque.no >= 0) { puxar(toque.no); focar(toque.no); }
+    }
+    if (toque.no < 0) mover(p[0] - antes[0], p[1] - antes[1]);
+    else { puxao.dx = (p[0] - toque.p[0]) / g.vista.k; puxao.dy = (p[1] - toque.p[1]) / g.vista.k; pedir(); }
+  }, ouvir);
+  const largar = ev => {
+    if (!dedos.delete(ev.pointerId)) return;
+    soltar();
+    const t = toque;
+    toque = null;
+    if (ev.type === 'pointerup' && t && !t.moveu && t.no >= 0) {
+      if (ev.ctrlKey || ev.metaKey) open(nos[t.no].link, '_blank'); else location.hash = nos[t.no].link;
+    } else if (ev.pointerType !== 'mouse') focar(-1);
+  };
+  tela.addEventListener('pointerup', largar, ouvir);
+  tela.addEventListener('pointercancel', largar, ouvir);
+  tela.addEventListener('pointerleave', () => { if (!dedos.size) focar(-1); }, ouvir);
+  tela.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    aproximar(Math.exp(-ev.deltaY * (ev.deltaMode ? 24 : 1) * (ev.ctrlKey ? .01 : .0016)), ...lugar(ev), true);
+  }, { ...ouvir, passive: false });
+  const tudo = () => irPara(enquadrar(ordem));
+  tela.addEventListener('keydown', ev => {
+    if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    const acao = { ArrowLeft: () => mover(60, 0), ArrowRight: () => mover(-60, 0), ArrowUp: () => mover(0, 60), ArrowDown: () => mover(0, -60), '+': () => aproximar(1.4, L / 2, A / 2, true), '=': () => aproximar(1.4, L / 2, A / 2, true), '-': () => aproximar(1 / 1.4, L / 2, A / 2, true), 0: tudo }[ev.key];
+    if (acao) { ev.preventDefault(); acao(); }
+  }, ouvir);
+  document.querySelector('.gf-zoom').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (b) b.dataset.zoom === 'tudo' ? tudo() : aproximar(b.dataset.zoom === 'mais' ? 1.6 : 1 / 1.6, L / 2, A / 2, true);
+  }, ouvir);
+
+  // ----- Filtro por tipo, busca e lista. A lista traz as mesmas notas e ligações para quem usa teclado ou leitor de tela -----
+  const linha = (i, botao) => `<div class="gf-linha" data-no="${i}">${formaGrafo(nos[i].tipo)}<a href="${esc(nos[i].link)}"><span class="so-leitor">${TIPOS_GRAFO[nos[i].tipo].um}: </span>${esc(nos[i].titulo)}</a>${botao && viz[i].length ? `<button type="button" aria-expanded="false" data-viz="${i}" aria-label="${plural(viz[i].length, 'ligação', 'ligações')} de ${esc(nos[i].titulo)}">${viz[i].length}</button>` : ''}</div>`;
+  function listar() {
+    const termos = slug(campo.value).split(/-|\s+/).filter(Boolean);
+    const quais = ordem.filter(i => visivel(i) && termos.every(t => nos[i].busca.includes(t)));
+    achados = termos.length ? quais : null;
+    el('gf-achou').textContent = termos.length ? (quais.length ? plural(quais.length, 'ponto encontrado', 'pontos encontrados') : 'Nenhum ponto com esse nome.') : '';
+    const resta = quais.length - limiteLista;
+    lista.innerHTML = `<p class="meta-txt">Dos mais ligados para os menos. O número abre as ligações.</p><ul>${quais.slice(0, limiteLista).map(i => `<li>${linha(i, true)}</li>`).join('')}</ul>${resta > 0 ? `<button class="mais" type="button" data-gf-mais>Mostrar mais ${Math.min(resta, 40)} de ${resta}</button>` : ''}`;
+    pedir();
+  }
+  campo.addEventListener('input', () => { limiteLista = 40; listar(); }, ouvir);
+  campo.addEventListener('keydown', ev => { if (ev.key === 'Enter' && achados?.length) irPara(enquadrar(achados, 90)); }, ouvir);
+  lista.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.viz === undefined) { const de = limiteLista; limiteLista += 40; listar(); lista.querySelectorAll('ul > li > .gf-linha > a')[de]?.focus(); return; }
+    const abrir = b.getAttribute('aria-expanded') === 'false', item = b.closest('li'), i = +b.dataset.viz;
+    b.setAttribute('aria-expanded', abrir);
+    if (!abrir) { item.querySelector('ul').remove(); return; }
+    const vizinhos = [...viz[i]].sort((p, q) => viz[q].length - viz[p].length);
+    item.insertAdjacentHTML('beforeend', `<ul>${vizinhos.slice(0, 60).map(j => `<li>${linha(j)}</li>`).join('')}${vizinhos.length > 60 ? `<li class="meta-txt">e mais ${vizinhos.length - 60}</li>` : ''}</ul>`);
+  }, ouvir);
+  // Passar pela lista acende o ponto no desenho e, se ele estiver fora da vista, leva até lá.
+  const mostrar = ev => {
+    const i = +(ev.target.closest('[data-no]')?.dataset.no ?? -1);
+    focar(i);
+    if (i < 0) return;
+    const cx = (x[i] - g.vista.x) * g.vista.k + L / 2, cy = (y[i] - g.vista.y) * g.vista.k + A / 2;
+    if (cx < 20 || cy < 20 || cx > L - 20 || cy > A - 20) irPara({ ...g.vista, x: x[i], y: y[i] });
+  };
+  lista.addEventListener('focusin', mostrar, ouvir);
+  lista.addEventListener('pointerover', ev => { if (ev.pointerType === 'mouse') mostrar(ev); }, ouvir);
+  lista.addEventListener('focusout', () => focar(-1), ouvir);
+  lista.addEventListener('pointerleave', () => focar(-1), ouvir);
+  el('gf-tipos').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-tipo]');
+    if (!b) return;
+    const t = b.dataset.tipo;
+    if (!g.ocultos.delete(t)) g.ocultos.add(t);
+    b.setAttribute('aria-pressed', !g.ocultos.has(t));
+    listar();
+  }, ouvir);
+
+  // ----- Abrir: a tela só troca com o primeiro desenho já pronto -----
+  el('gf-tipos').innerHTML = Object.entries(TIPOS_GRAFO).map(([t, { varios }]) => [t, varios, nos.filter(no => no.tipo === t).length]).filter(([, , q]) => q)
+    .map(([t, varios, q]) => `<button type="button" data-tipo="${t}" aria-pressed="${!g.ocultos.has(t)}">${formaGrafo(t)}${varios} <small>${q}</small></button>`).join('');
+  el('gf-conta').textContent = `${plural(n, 'ponto', 'pontos')} e ${plural(g.arestas.length, 'ligação', 'ligações')}.`;
+  function medir() {
+    const l = quadro.clientWidth, a = quadro.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+    if (!l || !a || (l === L && a === A && d === nitidez)) return;
+    [L, A, nitidez] = [l, a, d];
+    escala(d);
+    g.vista ||= enquadrar(ordem);
+    desenhar();
+  }
+  el('gf-espera').hidden = true;
+  el('gf').hidden = false;
+  lerCores();
+  medir();
+  listar();
+  const tamanho = new ResizeObserver(medir), tema = new MutationObserver(lerCores);
+  tamanho.observe(quadro);
+  tema.observe(raiz, { attributes: true, attributeFilter: ['data-theme', 'data-lab'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', lerCores, ouvir);
+  sinal.addEventListener('abort', () => { cancelAnimationFrame(pedido); clearTimeout(repouso); tamanho.disconnect(); tema.disconnect(); if (puxao) assentar(); if (destino) g.vista = destino; });
+}
+
 // ---------- Telas ----------
 let limite = POR_PAGINA;
 
@@ -1087,7 +1690,14 @@ const telas = {
       <details style="margin:8px 0"><summary class="meta-txt" style="cursor:pointer">Assuntos de ${esc(nomeArea(a))}</summary><div style="margin-top:8px">${nuvem(lista, 40)}</div></details>`;
     return telas.lista(nomeArea(a), lista, { intro, base: '#/area/' + a });
   },
-  tag: t => telas.lista('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), { base: lnk.tag(t), chapeuArea: true, ...introExtras(guias.filter(g => g.meta.tags.includes(t)), ferramentas.filter(f => (f.meta.tags || []).includes(t))) }),
+  tag(t) {
+    const tem = x => (x.meta.tags || []).includes(t);
+    const extras = introExtras(guias.filter(tem), ferramentas.filter(tem));
+    // Dossiês e edições também têm tag. Sem esta linha, um assunto só deles abriria uma página vazia.
+    const links = [...dossies.filter(tem).map(d => [lnk.d(d.id), d.meta.titulo || d.id]), ...edicoes.filter(tem).slice(0, 12).map(e => [lnk.e(e.id), tituloEdicao(e)])];
+    if (links.length) extras.intro = `<p class="meta-txt">Também neste assunto: ${links.map(([l, r]) => `<a href="${l}">${esc(r)}</a>`).join(' · ')}</p>` + (extras.intro || '');
+    return telas.lista('#' + t, noticias.filter(tem), { base: lnk.tag(t), chapeuArea: true, ...extras });
+  },
   data: d => telas.lista(dataLonga(d), noticias.filter(n => n.meta.data === d), { base: lnk.data(d), agrupar: false, chapeuArea: true,
     intro: `<p class="meta-txt">Edições do dia: ${edicoes.filter(e => e.meta.data === d).map(e => `<a href="${lnk.e(e.id)}">${esc(nomeArea(e.meta.area))}</a>`).join(' · ') || 'nenhuma'}</p>` }),
   veredito(v) {
@@ -1248,7 +1858,7 @@ const telas = {
     if (!e) return null;
     const lista = noticiasDaEdicao(e);
     const corpo = e.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, '');
-    return { titulo: `Edição ${nomeArea(e.meta.area)} de ${dataBR(e.meta.data)}`, html: `<article class="materia">
+    return { titulo: tituloEdicao(e), html: `<article class="materia">
       <div class="trilha"><a href="#/area/${esc(e.meta.area)}">${esc(nomeArea(e.meta.area))}</a> › <a href="${lnk.data(e.meta.data)}">${esc(dataBR(e.meta.data))}</a></div>
       <div class="chapeu">${e.meta.area === 'darkweb' ? 'Radar · sem checagem' : 'Edição'}</div>
       <h1>${esc(nomeArea(e.meta.area))}: ${esc(dataLonga(e.meta.data))}</h1>
@@ -1256,6 +1866,23 @@ const telas = {
       ${lista.length ? `<div style="margin-bottom:18px">${barraVereditos(lista)}</div>` : ''}
       <div class="corpo">${markdown(corpo)}</div>
     </article>` };
+  },
+  grafos() {
+    if (!NOTAS.size) return { titulo: 'Grafos', html: `<h1 class="pagina">Grafos</h1>${vazio('O cofre ainda não tem notas para ligar. Rode <code>/elementar</code>.')}` };
+    return { titulo: 'Grafos', html: `<div class="gf-topo"><div><h1 class="pagina">Grafos</h1>
+        <p class="meta-txt">Tudo o que o jornal publica e como se liga. <span id="gf-conta" role="status"></span></p></div>
+        <div class="gf-tipos" id="gf-tipos" role="group" aria-label="Mostrar ou esconder por tipo"></div></div>
+      <div class="gf-espera" id="gf-espera">${boneco('lendo', 96)}<div><p id="gf-etapa" role="status">Carregando a página e as fontes…</p>
+        <div class="gf-barra" role="progressbar" aria-label="Carregamento do grafo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><p class="meta-txt" id="gf-pct">0%</p></div></div>
+      <div class="gf" id="gf" hidden>
+        <div class="gf-corpo">
+          <div class="gf-busca"><input type="search" id="gf-q" placeholder="Achar no grafo…" aria-label="Achar no grafo" autocomplete="off"><p class="meta-txt" id="gf-achou" role="status"></p></div>
+          <div class="gf-tela"><canvas id="gf-canvas" tabindex="0" role="application" aria-label="Desenho do grafo. As setas movem, mais e menos mudam o zoom e zero mostra tudo. A lista desta página tem as mesmas notas e ligações."></canvas>
+            <div class="gf-info" id="gf-info" aria-hidden="true"></div>
+            <div class="gf-zoom"><button type="button" data-zoom="menos" aria-label="Afastar">−</button><button type="button" data-zoom="mais" aria-label="Aproximar">+</button><button type="button" data-zoom="tudo">Ver tudo</button></div></div>
+          <div class="gf-lista" id="gf-lista" role="region" aria-label="Lista das notas"></div>
+        </div>
+      </div>` };
   },
   metodo: () => ({ titulo: 'Como checamos', html: `<article class="materia metodo">
     <h1>Como checamos</h1>
@@ -1295,10 +1922,11 @@ function rotear() {
     '': () => telas.inicio(), area: () => telas.area(arg), tag: () => telas.tag(arg), data: () => telas.data(arg),
     busca: () => telas.busca(arg), tags: () => telas.tags(), arquivo: () => telas.arquivo(), veredito: () => telas.veredito(arg),
     n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), ferramentas: () => telas.ferramentas(), f: () => telas.ferramenta(arg), metodo: () => telas.metodo(),
-    'baker-street': () => telas.bakerStreet(), g: () => telas.guia(arg),
+    'baker-street': () => telas.bakerStreet(), g: () => telas.guia(arg), grafos: () => telas.grafos(),
   }[rota];
   const r = (tela && tela()) || { titulo: 'Página não encontrada', html: `<h1 class="pagina">Página não encontrada</h1>${vazio('Esta página não existe. <a href="#/">Volte para a capa</a>.', 'corpo')}` };
   const app = document.getElementById('app');
+  fecharGrafo();
   app.innerHTML = r.html;
   document.title = r.titulo ? `${r.titulo} · Dr. Watsonews` : 'Dr. Watsonews · checagem diária';
   document.body.classList.toggle('interna', rota !== '');
@@ -1311,12 +1939,58 @@ function rotear() {
   animarBoneco(app.querySelector('[data-boneco="corpo"]'));
   const fim = document.getElementById('fim');
   if (fim) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); animarBoneco(fim.firstElementChild); } }, { threshold: 1 }).observe(fim);
-  const atual = noLab ? 'ferramentas' : rota === 'area' ? 'area/' + arg : rota === 'g' ? 'baker-street' : rota;
+  // Toda rota pertence a uma área; o que não é do Laboratório, da Baker Street ou dos Grafos é do Jornal.
+  marcarArea(noLab ? 1 : rota === 'baker-street' || rota === 'g' ? 2 : rota === 'grafos' ? 3 : 0, caminho);
+  const atual = rota === 'area' ? 'area/' + arg : rota;
   document.querySelectorAll('#menu a').forEach(a => a.dataset.rota === atual ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const menu = document.getElementById('menu'), aqui = menu.querySelector('[aria-current]');
+  if (aqui) menu.scrollLeft = aqui.offsetLeft - menu.offsetLeft - 60;
+  if (document.getElementById('gf')) abrirGrafo();
   const mesmaPagina = rotaAnterior && caminho === rotaAnterior.split('?')[0];
   if (!mesmaPagina) { window.scrollTo(0, 0); if (rotaAnterior !== '') app.focus({ preventScroll: true }); }
   rotaAnterior = hash || ' ';
 }
+
+// ---------- Áreas do site ----------
+const nomesAreas = [...document.querySelectorAll('#areas a')];
+const marcaArea = document.querySelector('.areas-marca');
+let areaAtual = 0, areaMarcada = null;
+function moverMarca(a, suave = true) {
+  if (!suave || !areaMarcada) { marcaArea.style.transition = 'none'; }
+  areaMarcada = a;
+  Object.assign(marcaArea.style, { transform: `translate(${a.offsetLeft}px, ${a.offsetTop}px)`, width: a.offsetWidth + 'px', height: a.offsetHeight + 'px' });
+  marcaArea.offsetWidth; // aplica a posição antes de religar a transição
+  marcaArea.style.transition = '';
+}
+function marcarArea(i, caminho) {
+  areaAtual = i;
+  const n = nomesAreas.length;
+  nomesAreas.forEach((a, j) => {
+    if (j === i) a.setAttribute('aria-current', a.getAttribute('href') === '#/' + caminho ? 'page' : 'true'); else a.removeAttribute('aria-current');
+    const atalho = { [(i + 1) % n]: 'Control+Alt+ArrowDown', [(i + n - 1) % n]: 'Control+Alt+ArrowUp' }[j];
+    if (atalho) a.setAttribute('aria-keyshortcuts', atalho); else a.removeAttribute('aria-keyshortcuts');
+  });
+  document.getElementById('menu').hidden = i !== 0;
+  moverMarca(nomesAreas[i]);
+}
+// O indicador vai até a área sob o mouse ou o foco e volta para a atual.
+nomesAreas.forEach(a => {
+  a.addEventListener('pointerenter', () => moverMarca(a));
+  a.addEventListener('focus', () => { if (a.matches(':focus-visible')) moverMarca(a); });
+  a.addEventListener('blur', () => moverMarca(nomesAreas[areaAtual]));
+});
+document.getElementById('areas').addEventListener('pointerleave', () => moverMarca(nomesAreas[areaAtual]));
+// Fonte que chega depois e janela que muda de tamanho mudam a largura dos nomes: ele acompanha na hora.
+const medidaAreas = new ResizeObserver(() => moverMarca(areaMarcada, false));
+nomesAreas.forEach(a => medidaAreas.observe(a));
+// Ctrl+Alt+↓ vai para a próxima área e Ctrl+Alt+↑ para a anterior, em volta, também com o foco num campo.
+document.addEventListener('keydown', ev => {
+  if (!ev.ctrlKey || !ev.altKey || ev.shiftKey || ev.metaKey || !['ArrowDown', 'ArrowUp'].includes(ev.key)) return;
+  ev.preventDefault();
+  if (ev.repeat) return;
+  const n = nomesAreas.length;
+  location.hash = nomesAreas[(areaAtual + (ev.key === 'ArrowDown' ? 1 : n - 1)) % n].getAttribute('href');
+});
 
 document.addEventListener('click', ev => {
   const mais = ev.target.closest('[data-mais]');

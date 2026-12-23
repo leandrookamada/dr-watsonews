@@ -105,6 +105,9 @@ td i b { display: block; width: 100%; height: 100%; }
 .pilula[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .campo { font: 16px var(--meta); height: 44px; width: 220px; padding: 0 12px; border: 1px solid var(--borda-controle); border-radius: 3px; background: var(--cartao); color: var(--tinta); }
 .menu { display: flex; flex-wrap: wrap; gap: 0 18px; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); }
+.menu.areas { width: fit-content; margin: 0 auto 14px; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; border: 0; font: 700 17px/1.1 var(--titulo); text-transform: none; letter-spacing: 0; }
+.menu.areas > div { display: flex; flex-wrap: wrap; border: 1px solid var(--regra-2); background: var(--cartao); } .menu.areas div span { padding: 12px 14px 10px; border-bottom-width: 3px; } .menu.areas .on { background: var(--realce); }
+.menu.areas i { flex: none; width: 32px; height: 32px; background: url({{img:personagem/lupa.svg}}) 0 calc(var(--noite) * -32px) / 32px 64px no-repeat; image-rendering: pixelated; } .menu.areas i:first-child { transform: scaleX(-1); }
 .menu span { padding: 14px 0 12px; border-bottom: 2px solid transparent; } .menu .on { color: var(--destaque); border-color: var(--destaque); }
 .chapeu { font: 700 12px var(--meta); text-transform: uppercase; letter-spacing: .12em; color: var(--destaque); }
 .cartao h4 { font: 700 20px/1.22 var(--titulo); margin: 4px 0 6px; } .cartao p { font-size: 16px; color: var(--tinta-2); margin: 0 0 10px; }
@@ -330,7 +333,8 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
           <tr><th scope="row"><code>--regra</code>, <code>--regra-2</code></th><td>Fio forte de seção e fio leve entre itens</td></tr>
           <tr><th scope="row"><code>--borda-controle</code></th><td>Borda de botão, campo e filtro. Contraste mínimo de 3</td></tr>
           <tr><th scope="row"><code>--destaque</code></th><td>Link ativo, chapéu da notícia, foco</td></tr>
-          <tr><th scope="row"><code>--sinal</code>, <code>--t-*</code></th><td>Só no Laboratório 221B</td></tr>
+          <tr><th scope="row"><code>--sinal</code></th><td>Laboratório 221B e o ponto das ferramentas nos Grafos</td></tr>
+          <tr><th scope="row"><code>--t-*</code></th><td>Só no Laboratório 221B</td></tr>
         </tbody>
       </table>
     </div>
@@ -403,10 +407,10 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
   <table class="stack">
     <thead><tr><th>Tela</th><th>Capa</th><th>Notícia</th><th>Menu</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Até 760 px</th><td>1 coluna, margem de 16 px</td><td>1 coluna, caixa do veredito antes do texto</td><td>Rola para o lado, busca embaixo</td></tr>
-      <tr><th scope="row">761 a 1199 px</th><td>2 colunas, 2 para 1, com 32 px entre elas</td><td>1 coluna de 740 px</td><td>Uma linha, busca de 150 px</td></tr>
-      <tr><th scope="row">1200 a 1799 px</th><td>2 colunas, 2 para 1</td><td>Texto de até 760 px e lateral de 300 a 360 px</td><td>Uma linha; busca de 220 px a partir de 1360 px</td></tr>
-      <tr><th scope="row">1800 px ou mais</th><td>3 áreas lado a lado e lateral de 380 px</td><td>Lateral de 400 px (desde 1700 px)</td><td>Uma linha</td></tr>
+      <tr><th scope="row">Até 760 px</th><td>1 coluna, margem de 16 px</td><td>1 coluna, caixa do veredito antes do texto</td><td>Áreas em 2 × 2 entre as lupas, busca embaixo, seções rolam para o lado</td></tr>
+      <tr><th scope="row">761 a 1199 px</th><td>2 colunas, 2 para 1, com 32 px entre elas</td><td>1 coluna de 740 px</td><td>Áreas no centro. Até 899 px a busca desce; a partir de 900 px fica à direita</td></tr>
+      <tr><th scope="row">1200 a 1799 px</th><td>2 colunas, 2 para 1</td><td>Texto de até 760 px e lateral de 300 a 360 px</td><td>Áreas no centro, dica do atalho à esquerda e busca de até 220 px à direita. Seções na linha de baixo</td></tr>
+      <tr><th scope="row">1800 px ou mais</th><td>3 áreas lado a lado e lateral de 380 px</td><td>Lateral de 400 px (desde 1700 px)</td><td>Igual</td></tr>
     </tbody>
   </table>
   <p>A folha vai até 2400 px, com margem lateral de 16 a 56 px. Lista simples tem até 780 px. O Laboratório tem até 1320 px.</p>
@@ -433,8 +437,11 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
   <h2>Componentes</h2>
   <p>São as medidas do jornal, e valem para componente novo. O conteúdo dos exemplos é fictício.</p>
 
-  <div class="comp"><div><h3>Menu</h3><div class="menu"><span class="on">Hoje</span><span>Tech</span><span>Política</span><span>IA</span><span>Arquivo</span></div></div>
-    <ul><li>44 px de altura por item, 18 px entre itens (13 px até 1359 px de tela)</li><li>Letra 600, 13 px, maiúsculas, espaço 0,08 em</li><li>Página atual: vinho, fio de 2 px embaixo e <code>aria-current="page"</code></li><li>No celular rola para o lado, com o fim esmaecido para mostrar que continua</li></ul></div>
+  <div class="comp"><div><h3>Áreas</h3><div class="menu areas"><i></i><div><span class="on">O Jornal</span><span>Laboratório 221B</span><span>Baker Street</span><span>Grafos</span></div><i></i></div></div>
+    <ul><li>Quatro nomes em Playfair 700 de 18 px, 44 px de altura, sempre no centro</li><li>Duas lupas de 32 px, uma em cada ponta do bloco. Nunca uma por nome</li><li>Um indicador só: fundo <code>--realce</code> e fio de 3 px. Vai até a área sob o mouse ou o foco e volta para a atual</li><li><code>Ctrl + Alt + ↑/↓</code> muda de área, em volta</li></ul></div>
+
+  <div class="comp"><div><h3>Seções do Jornal</h3><div class="menu"><span class="on">Hoje</span><span>Tech</span><span>Política</span><span>IA</span><span>Arquivo</span></div></div>
+    <ul><li>Segundo nível: só aparece na área O Jornal</li><li>44 px de altura por item, 18 px entre itens (13 px até 1199 px de tela, 10 px até 899 px)</li><li>Letra 600, 13 px, maiúsculas, espaço 0,08 em</li><li>Página atual: vinho, fio de 2 px embaixo e <code>aria-current="page"</code></li><li>No celular rola para o lado, com o fim esmaecido para mostrar que continua</li></ul></div>
 
   <div class="comp"><div><h3>Botão e busca</h3><div class="linha"><button class="botao" type="button">Mostrar mais 30</button><input class="campo" id="ex-busca" type="search" placeholder="Buscar…" aria-label="Exemplo de busca"></div></div>
     <ul><li>44 px de altura, 16 px de margem interna, canto de 3 px, borda de 1 px</li><li>Botão com letra 600 de 14 px. Campo com 16 px: menor que isso, o iPhone dá zoom sozinho</li><li>Mouse em cima: fundo <code>--realce</code>. Foco: contorno vinho de 2 px, afastado 2 px</li><li>Desativado: 50% de opacidade e o motivo escrito ao lado</li><li>Não há botão cheio de cor. O jornal não tem ação que precise gritar</li></ul></div>
@@ -479,8 +486,8 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
   <p>Todo caminho começa na capa e termina na fonte. São três perguntas, nesta ordem: o que aconteceu hoje, dá para confiar, onde está a prova.</p>
   <h3>Capa</h3>
   <div class="telas">
-    <div class="fio"><div>Faixa: data, contagem, modo (44 px)</div><div style="padding:22px 10px;text-align:center">Símbolo de 96 px e nome de até 84 px, lema</div><div>Menu e busca (51 px)</div><div>Resumo do dia e barra de vereditos</div><div class="sub" style="grid-template-columns:2fr 1fr"><div style="min-height:150px">Áreas: manchete, 4 cartões, lista de títulos</div><div>Radar, como ler os selos, dossiês, guias, ferramentas, assuntos, edições anteriores</div></div><div>Todas as notícias em abas por área</div><div>Cumprimento de 64 px e rodapé</div></div>
-    <div class="fio"><div>Faixa</div><div style="text-align:center">Símbolo 64, nome 40</div><div>Menu, rola</div><div>Busca</div><div>Resumo do dia</div><div style="min-height:90px">Áreas, uma embaixo da outra</div><div>Lateral vira o fim da página</div><div>Abas</div></div>
+    <div class="fio"><div>Faixa: data, contagem, modo (44 px)</div><div style="padding:22px 10px;text-align:center">Símbolo de 96 px e nome de até 84 px, lema</div><div style="text-align:center">Lupa, quatro áreas, lupa. Busca à direita</div><div style="text-align:center">Seções do Jornal (44 px)</div><div>Resumo do dia e barra de vereditos</div><div class="sub" style="grid-template-columns:2fr 1fr"><div style="min-height:150px">Áreas: manchete, 4 cartões, lista de títulos</div><div>Radar, como ler os selos, dossiês, guias, ferramentas, assuntos, edições anteriores</div></div><div>Todas as notícias em abas por área</div><div>Cumprimento de 64 px e rodapé</div></div>
+    <div class="fio"><div>Faixa</div><div style="text-align:center">Símbolo 64, nome 40</div><div style="text-align:center">Quatro áreas, 2 × 2</div><div>Busca</div><div>Seções, rolam</div><div>Resumo do dia</div><div style="min-height:90px">Áreas, uma embaixo da outra</div><div>Lateral vira o fim da página</div><div>Abas</div></div>
   </div>
   <h3>Notícia</h3>
   <div class="telas">
@@ -497,6 +504,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
       <tr><th scope="row">Laboratório e ficha</th><td><code>#/ferramentas</code>, <code>#/f/…</code></td><td>Vale usar esta ferramenta?</td></tr>
       <tr><th scope="row">Dossiê</th><td><code>#/d/…</code></td><td>Como isso funciona a fundo?</td></tr>
       <tr><th scope="row">Baker Street e guia</th><td><code>#/baker-street</code>, <code>#/g/…</code></td><td>Como eu faço?</td></tr>
+      <tr><th scope="row">Grafos</th><td><code>#/grafos</code></td><td>O que se liga com o quê?</td></tr>
       <tr><th scope="row">Arquivo, assuntos e busca</th><td><code>#/arquivo</code>, <code>#/tags</code>, <code>#/busca/…</code></td><td>Onde estava aquela notícia?</td></tr>
       <tr><th scope="row">Método</th><td><code>#/metodo</code></td><td>Como o jornal decide?</td></tr>
     </tbody>
@@ -504,6 +512,22 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
 
   <h3>Movimento da interface</h3>
   <p>Fora do personagem, quase nada se move. Mudança de cor ao passar o mouse é imediata. Rolagem até a evidência é suave e fica instantânea com movimento reduzido. Não há elemento que entra deslizando, carrossel nem paralaxe.</p>
+  <p>Há duas exceções, e as duas respondem a quem usa. O indicador das áreas desliza em 0,22 s. Nos Grafos, os vizinhos acompanham o ponto arrastado e os botões de zoom levam a vista até o lugar. Com movimento reduzido, tudo isso muda na hora.</p>
+
+  <h3>Grafos</h3>
+  <p>O desenho só aparece pronto. Antes, o Watson lê o jornal ao lado da barra de progresso. Cada tipo tem forma e nome, para não depender da cor.</p>
+  <table class="stack">
+    <thead><tr><th>Tipo</th><th>Forma</th><th>Cor</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Notícia</th><td>Círculo</td><td><code>--tinta-2</code></td></tr>
+      <tr><th scope="row">Edição</th><td>Quadrado</td><td><code>--tinta</code></td></tr>
+      <tr><th scope="row">Dossiê</th><td>Triângulo</td><td><code>--tinta</code></td></tr>
+      <tr><th scope="row">Ferramenta</th><td>Hexágono</td><td><code>--sinal</code></td></tr>
+      <tr><th scope="row">Guia</th><td>Porta</td><td><code>--destaque</code></td></tr>
+      <tr><th scope="row">Assunto</th><td>Aro</td><td><code>--tinta-2</code></td></tr>
+    </tbody>
+  </table>
+  <p>Nenhuma cor de veredito entra ali: o grafo mostra ligação, não checagem.</p>
 </section>
 
 <section id="baker-street">

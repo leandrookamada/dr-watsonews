@@ -17,7 +17,7 @@
 |---|---|
 | `compartilhar.png` | Imagem de compartilhamento, 1200 × 630 px. É a captura de `logo/compartilhar.svg` no navegador: refaça se o SVG mudar |
 | `logo/` | Símbolo, horizontal, empilhado e só o nome, em SVG. Versões clara, `-escuro` e `-mono`; o nome tem também `-negativo`. Símbolo em PNG de 1024 px |
-| `personagem/` | Seis animações (`investigando`, `lendo`, `cumprimento`, `corpo`, `lestrade`, `mycroft`) em SVG e GIF, e as poses paradas em SVG |
+| `personagem/` | Seis animações (`investigando`, `lendo`, `cumprimento`, `corpo`, `lestrade`, `mycroft`) em SVG e GIF, e as poses paradas em SVG. `lupa.svg` é a lupa das pontas do menu, com o dia em cima e a noite embaixo |
 | `rua/` | Baker Street: `rua` (quatro casas que se repetem), `221b` e quatro portas. Cada SVG traz o dia em cima e a noite embaixo; nas portas, a fechada fica à esquerda e a aberta à direita. `fachada` e `fachada-escuro` são imagens prontas, para README e apresentação |
 | `icones/` | Favicon, ícones de 180, 192 e 512 px e avatar de 1024 px |
 
