@@ -1,4 +1,4 @@
-// Gera jornal/index.html a partir das notas do cofre Obsidian (<cofre>/noticias, edicoes, dossies e ferramentas).
+// Gera jornal/index.html a partir das notas do cofre Obsidian (<cofre>/noticias, edicoes, dossies, ferramentas e baker-street).
 // Uso: node scripts/jornal.mjs   |   node scripts/jornal.mjs --check (só valida o parser)
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
@@ -11,14 +11,22 @@ const caminho = (...p) => join(RAIZ, ...p);
 const CONFIG = join(RAIZ, 'config.local.json');
 const COFRE = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')).cofre : join(RAIZ, 'cofre');
 
-// Frontmatter só no subconjunto que o pipeline escreve: `chave: valor` e listas `[a, b]`.
+// Frontmatter só no subconjunto usado aqui: `chave: valor`, listas `[a, b]` e listas em linhas `- a`
+// (é assim que o Obsidian grava as propriedades editadas pela interface dele).
 export function parseNota(texto) {
   // Notas gravadas pelo pipeline externo (PowerShell) podem vir com BOM UTF-8, que quebraria o `^---`.
   const raw = texto.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
   const meta = {};
   if (m) {
+    let ultima = '';
     for (const linha of m[1].split('\n')) {
+      const item = linha.match(/^\s*-\s+(.+)$/);
+      if (item && ultima) {
+        if (!Array.isArray(meta[ultima])) meta[ultima] = [];
+        meta[ultima].push(item[1].trim().replace(/^(["'])(.*)\1$/, '$2'));
+        continue;
+      }
       const i = linha.indexOf(':');
       if (i < 0) continue;
       const chave = linha.slice(0, i).trim();
@@ -28,10 +36,14 @@ export function parseNota(texto) {
       else if (v === 'true' || v === 'false') v = v === 'true';
       else v = v.replace(/^(["'])(.*)\1$/, '$2');
       meta[chave] = v;
+      ultima = v === '' ? chave : '';
     }
   }
   return { meta, corpo: m ? raw.slice(m[0].length) : raw };
 }
+
+// Rascunho não entra no HTML. Na dúvida (qualquer valor que não seja vazio ou "false"), é rascunho.
+export const ehRascunho = meta => !['', 'false'].includes(String(meta.rascunho ?? '').trim().toLowerCase());
 
 // Fichas de ferramenta: as mesmas categorias, recomendações e seções de areas/ferramentas.md e .claude/commands/ferramenta.md.
 const CATEGORIAS = ['Reconhecimento e varredura', 'Web e APIs', 'Redes e tráfego', 'Senhas e credenciais', 'Exploração e pós-exploração',
@@ -78,6 +90,11 @@ if (process.argv.includes('--check')) {
   assert.ok(meta.tags.join() === 'tech,ia');
   assert.ok(corpo === 'texto');
   assert.ok(parseNota('\uFEFF---\ntitulo: x\n---\ny').meta.titulo === 'x');
+  const lista = parseNota('---\ntags:\n  - nuvem\n  - "claude-code"\nrascunho: true\n---\nx').meta;
+  assert.ok(lista.tags.join() === 'nuvem,claude-code');
+  assert.ok(lista.rascunho === true && ehRascunho(lista));
+  assert.ok(ehRascunho({ rascunho: 'Sim' }));
+  assert.ok(!ehRascunho({}) && !ehRascunho({ rascunho: false }) && !ehRascunho({ rascunho: '' }));
   const boa = '---\ntitulo: "A"\ndata: 2026-01-02\ncategoria: Web e APIs\nresumo: "r"\nversao: "7.90"\nlicenca: "MIT"\nrecomendacao: ADOTAR\nnota: 4.4\nlab: real\n---\n'
     + SECOES.map(s => `## ${s}\n\ntexto\n`).join('\n');
   assert.equal(parseNota(boa).meta.versao, '7.90');
@@ -96,6 +113,7 @@ if (process.argv.includes('--check')) {
   process.exit(0);
 }
 
+const notasGuias = lerPasta('baker-street');
 const ferramentas = lerPasta('ferramentas').filter(f => {
   avisosDaFicha(f.corpo).forEach(a => console.warn(`AVISO ferramentas/${f.id}.md: ${a}`));
   const erros = errosDaFicha(f);
@@ -108,6 +126,7 @@ const dados = {
   noticias: lerPasta('noticias'),
   edicoes: lerPasta('edicoes'),
   dossies: lerPasta('dossies'),
+  guias: notasGuias.filter(g => !ehRascunho(g.meta)),
   ferramentas,
   categorias: CATEGORIAS,
 };
@@ -115,4 +134,4 @@ const dados = {
 const json = JSON.stringify(dados).replace(/</g, '\\u003c');
 const html = readFileSync(caminho('jornal', 'template.html'), 'utf8').replace('__DADOS__', () => json);
 writeFileSync(caminho('jornal', 'index.html'), html);
-console.log(`jornal/index.html: ${dados.noticias.length} notícias, ${dados.edicoes.length} edições, ${dados.dossies.length} dossiês, ${dados.ferramentas.length} ferramentas`);
+console.log(`jornal/index.html: ${dados.noticias.length} notícias, ${dados.edicoes.length} edições, ${dados.dossies.length} dossiês, ${dados.ferramentas.length} ferramentas, ${dados.guias.length} guias (${notasGuias.length - dados.guias.length} em rascunho)`);

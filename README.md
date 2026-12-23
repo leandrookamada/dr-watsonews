@@ -153,6 +153,40 @@ Além do briefing diário, dá para pedir ao Claude Code uma pesquisa direcionad
 
 `/estudo <tema> [foco: <aplicação>]` gera material de estudo aprofundado, não notícia: Parte I explica como o assunto funciona (byte a byte quando dá, com laboratórios reais), Parte II aplica ao foco (padrão: cybersecurity ofensiva e defensiva) e Parte III traz labs, questões com resposta recolhível, flashcards e um mapa de estudo. Frentes de subagentes Claude escrevem em paralelo; o Watson checa as afirmações incertas; o Gemini (via CLI `agy`, do Antigravity) escreve um ementário independente e depois revisa os capítulos atrás de erros e lacunas, e cada apontamento é conferido em fonte primária antes de entrar. Sai em `<cofre>/dossies/AAAA-MM-DD-estudo-<slug>.md`, com os arquivos de laboratório (sem chaves privadas) em `<cofre>/dossies/anexos/`. Sem o `agy`, a revisão externa é pulada e registrada.
 
+### Baker Street (`/baker-street`)
+
+Baker Street é a área de guias do jornal: "como organizar os agentes", "como criar um ambiente para fazer X". Não é notícia: não passa pela checagem e não tem selo de veredito.
+
+Cada guia é uma nota em `<cofre>/baker-street/`. Escreva direto no Obsidian ou peça um rascunho com `/baker-street <tema>`. Depois rode `node scripts/jornal.mjs`.
+
+```markdown
+---
+titulo: Como criar um ambiente em nuvem
+data: 2026-12-23
+categoria: Ambientes
+resumo: O que a pessoa consegue ao fim do guia.
+tags: [nuvem, claude-code]
+rascunho: false
+---
+## Antes de começar
+- Acesso ao Claude Code na web
+
+## 1. Crie o ambiente
+...
+```
+
+| No arquivo | No jornal |
+|---|---|
+| `categoria` | Vira filtro. Categoria nova aparece sozinha. |
+| `resumo` | Vai para o cartão e para a abertura do guia. |
+| `rascunho: true` | O guia fica fora do jornal. |
+| `destaque: true` | O guia fica no topo da página. Sem isso, o topo é do mais recente. |
+| `## No fim, você tem` e `## Antes de começar` | Viram uma caixa no início. |
+| `## 1. Título` | Vira passo numerado. |
+| Bloco de código | Ganha botão de copiar. |
+
+`rascunho: true` tira o guia do jornal, não do cofre: se o seu cofre é um repositório público, o rascunho fica visível lá depois do push.
+
 ### Ferramentas (`/ferramenta`)
 
 ```text
@@ -176,6 +210,7 @@ CLAUDE.md                      regras do projeto
 areas/                         uma área por arquivo: escopo, checagens extras, feeds e nível
 .claude/commands/elementar.md  o pipeline (comando /elementar)
 .claude/commands/estudo.md     dossiê de estudo aprofundado (comando /estudo)
+.claude/commands/baker-street.md  rascunho de guia (comando /baker-street)
 .claude/commands/ferramenta.md ficha de ferramenta de hacking, uso white hat (comando /ferramenta)
 .claude/agents/                Lestrade, Watson, Mycroft
 .claude/settings.json          permissões do projeto
