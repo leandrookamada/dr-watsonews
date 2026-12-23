@@ -7,7 +7,7 @@
 <meta name="description" content="Briefing diário com checagem de fatos: tecnologia, cybersecurity, política e IA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <style>
@@ -198,7 +198,7 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .ressalvas ul { margin: 6px 0 10px; padding-left: 18px; font-size: 16px; }
 .relacionadas { max-width: 740px; margin: 34px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
 .materia-wrap .relacionadas { margin: 34px 0 0; }
-.indice ol { columns: 2; margin: 0; padding-left: 20px; }
+.indice ol { columns: 2; margin: 0; padding-left: 28px; }
 .indice button { all: unset; cursor: pointer; text-decoration: underline; vertical-align: top; text-align: left; }
 .indice button:focus-visible { outline: 2px solid var(--destaque); }
 .relacionadas section { min-width: 0; }
@@ -314,6 +314,10 @@ footer a { color: var(--tinta-2); }
   .principal .manchete h3 { font-size: 30px; }
   .ab-painel.ab-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 761px) and (max-width: 1359px) {
+  nav .links { gap: 0 13px; }
+  nav input { width: 150px; }
+}
 @media (max-width: 900px) {
   .minuto { grid-template-columns: 1fr; }
   .minuto details { padding-top: 0; }
@@ -333,6 +337,94 @@ footer a { color: var(--tinta-2); }
   .faixa .contagem { display: none; }
   nav .links { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
 }
+/* ---------- Laboratório 221B (Ferramentas): a edição noturna do jornal ----------
+   Tinta de jornal sobre preto, com verde de terminal. Com o tema claro escolhido, volta ao papel e só os terminais ficam escuros. */
+:root { --sinal: #1c6b34; --t-fundo: #11150f; --t-borda: #33382e; --t-tinta: #c9f5d0; --t-2: #83a58a; --t-sinal: #74f08a; }
+:root[data-lab] { --meta: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+:root[data-lab]:not([data-theme="light"]) {
+  color-scheme: dark;
+  --papel: #0d0f0c; --tinta: #ece6d9; --tinta-2: #a5a393; --regra: #ece6d9; --regra-2: #33382e;
+  --destaque: #74f08a; --cartao: #141812; --realce: #1a2118; --sinal: #74f08a; --t-fundo: #060806;
+  --v-confirmado: #74f08a; --v-provavel: #6cc7f5; --v-exagerado: #f5b54a; --v-nao-verificavel: #a5a393; --v-bullshit: #ff7a6e;
+}
+:root[data-lab] nav { font-size: 12.5px; letter-spacing: 0; }
+:root[data-lab] #tema, :root[data-lab] .faixa { letter-spacing: 0; }
+.lab { max-width: 1320px; margin: 0 auto; }
+.lab .chapeu { color: var(--v-bullshit); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.lab-cab { text-align: center; padding: 30px 0 4px; }
+.lab-cab h1 { font: 900 clamp(38px, 7.4vw, 88px)/1 var(--titulo); letter-spacing: -.015em; margin: 0; }
+.lab-cab p { font-style: italic; color: var(--tinta-2); margin: 10px 0 0; }
+/* O lema de novo, como um hexdump veria. */
+.lab-hex { display: flex; justify-content: center; gap: 28px; font: 13px/1.5 var(--meta); color: var(--sinal); opacity: .75; margin-top: 6px; white-space: pre; overflow: hidden; }
+.terminal { background: var(--t-fundo); border: 1px solid var(--t-borda); color: var(--t-tinta); border-radius: 4px; font: 15px/1.6 var(--meta); }
+.lab-cmd { margin: 24px 0 30px; padding: 12px 16px; }
+.lab-cmd:focus-within { border-color: var(--t-sinal); }
+.lab-linha { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; color: var(--t-2); }
+.lab-linha .prompt, .lab-vazio .prompt { color: var(--t-sinal); font-weight: 600; }
+.lab-linha input { flex: 1 1 200px; min-width: 0; font: inherit; background: none; border: 0; outline: 0; padding: 8px 0; color: var(--t-tinta); caret-color: var(--t-sinal); }
+.lab-linha input::placeholder { color: var(--t-2); opacity: 1; }
+.lab-linha input::-webkit-search-cancel-button { filter: invert(1) grayscale(1); }
+.lab-linha button, .lab-linha select { font: inherit; background: none; border: 0; padding: 7px 8px; min-height: 38px; max-width: 100%; cursor: pointer; border-radius: 2px; color: var(--t-tinta); }
+.lab-linha option { background: #060806; color: #c9f5d0; }
+.lab-linha button:hover, .lab-linha select:hover { background: #1d271e; }
+.lab-linha button[aria-pressed="true"] { background: var(--t-sinal); color: #060806; font-weight: 600; }
+.lab-linha button:focus-visible, .lab-linha select:focus-visible { outline-color: var(--t-sinal); }
+.carimbo { display: inline-block; border: 1.5px solid currentColor; font: 600 13px/1 var(--meta); padding: 5px 8px; white-space: nowrap; }
+.lab-capa { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 0 36px; }
+.lab-principal { border-right: 1px solid var(--regra-2); padding-right: 36px; min-width: 0; }
+.lab-manchete { padding-bottom: 30px; }
+.lab-manchete h2 { font: 900 clamp(34px, 5vw, 62px)/1.02 var(--titulo); letter-spacing: -.01em; margin: 6px 0 14px; overflow-wrap: anywhere; }
+.lab-manchete .fina { font-size: 21px; line-height: 1.45; color: var(--tinta-2); margin: 0 0 16px; }
+.lab-manchete ul { margin: 0 0 18px; padding-left: 20px; }
+.lab-manchete li::marker, .lab .corpo li::marker { color: var(--sinal); }
+.lab-manchete h2 a, .lab-nota h3 a, .lab-lateral a { text-decoration: none; }
+.lab-manchete h2 a:hover, .lab-nota h3 a:hover, .lab-lateral a:hover { text-decoration: underline; text-decoration-color: var(--sinal); text-decoration-thickness: 2px; }
+.lab-pe { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font: 13px/1.5 var(--meta); color: var(--tinta-2); }
+.lab-lateral h2, .lab-editoria h2 { font: 900 23px/1.1 var(--titulo); margin: 0; }
+.lab-lateral ul { list-style: none; margin: 10px 0 28px; padding: 0; font-size: 16px; line-height: 1.4; }
+.lab-lateral li { padding: 9px 0; border-top: 1px solid var(--regra-2); }
+.lab-lateral li .carimbo { margin-bottom: 5px; }
+.lab-lateral li .meta-txt { display: block; }
+.lab-editoria { border-top: 3px solid var(--regra); padding: 9px 0 26px; }
+.lab-principal .lab-editorias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; }
+.lab-notas { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 36px; }
+.lab-principal .lab-notas { grid-template-columns: minmax(0, 1fr); }
+.lab-nota { padding: 14px 0 18px; border-bottom: 1px solid var(--regra-2); }
+.lab-principal .lab-nota:last-child { border-bottom: 0; }
+.lab-nota h3 { font: 700 24px/1.18 var(--titulo); margin: 0 0 5px; overflow-wrap: anywhere; }
+.lab-nota p { margin: 0 0 11px; font-size: 16.5px; line-height: 1.45; color: var(--tinta-2); }
+.lab-vazio { padding: 18px 20px; margin: 26px 0; }
+.lab-vazio p { margin: 0 0 6px; }
+.lab-vazio a { color: var(--t-sinal); }
+.lab-ficha-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 40px; align-items: center; padding: 26px 0 20px; }
+.lab-ficha-cab h1 { font: 900 clamp(38px, 6.4vw, 74px)/1 var(--titulo); letter-spacing: -.015em; margin: 6px 0 12px; overflow-wrap: anywhere; }
+.lab-ficha-cab .fina { font-size: 21px; line-height: 1.42; color: var(--tinta-2); margin: 0; max-width: 40em; }
+.carimbao { border: 4px double currentColor; padding: 14px 20px; transform: rotate(-4deg); text-align: center; font: 13px/1.5 var(--meta); margin-right: 8px; }
+.carimbao strong { display: block; font: 600 27px/1.15 var(--meta); }
+.carimbao span { display: block; width: 150px; height: 12px; margin: 9px auto 5px; background: linear-gradient(to right, currentColor var(--p), var(--regra-2) var(--p));
+  -webkit-mask: repeating-linear-gradient(to right, #000 0 12.6px, transparent 12.6px 15.26px); mask: repeating-linear-gradient(to right, #000 0 12.6px, transparent 12.6px 15.26px); }
+.lab-aviso { border-left: 3px solid var(--v-bullshit); background: var(--cartao); padding: 12px 18px; margin: 0 0 28px; font-size: 16.5px; }
+.lab article.materia { margin-left: 0; }
+.lab .indice ol { list-style: none; padding-left: 0; }
+.lab .indice button { text-decoration: none; color: var(--tinta-2); padding: 3px 0; }
+.lab .indice button:hover { color: var(--sinal); }
+.lab .corpo a { color: var(--sinal); }
+.lab .corpo h2 { font: 900 30px/1.15 var(--titulo); border-top: 3px solid var(--regra); padding-top: 10px; margin: 44px 0 12px; }
+.lab .corpo > h2:first-child { margin-top: 0; }
+.lab .corpo h3 { font: 700 22px/1.25 var(--titulo); margin: 30px 0 8px; }
+.lab .corpo code { font-family: var(--meta); background: var(--realce); }
+.lab-bloco { margin: 18px 0; overflow: hidden; }
+.lab-bloco div { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #25301f; padding: 2px 6px 2px 16px; font-size: 13px; color: var(--t-2); }
+.lab-bloco button { font: inherit; background: none; border: 0; color: var(--t-sinal); cursor: pointer; padding: 7px 10px; }
+.lab-bloco button:hover { text-decoration: underline; }
+.lab .corpo .lab-bloco pre { margin: 0; padding: 14px 16px; background: none; font: 14.5px/1.6 var(--meta); }
+.lab .corpo .lab-bloco code { background: none; padding: 0; font: inherit; }
+@media (max-width: 860px) {
+  .lab-hex { display: none; }
+  .lab-capa, .lab-ficha-cab { grid-template-columns: minmax(0, 1fr); }
+  .lab-principal { border-right: 0; padding-right: 0; }
+  .carimbao { justify-self: start; margin: 8px 0 0 6px; }
+}
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -350,13 +442,14 @@ footer a { color: var(--tinta-2); }
       <a href="#/area/politica" data-rota="area/politica">Política</a>
       <a href="#/area/ia" data-rota="area/ia">IA</a>
       <a href="#/area/darkweb" data-rota="area/darkweb">Radar dark web</a>
+      <a href="#/ferramentas" data-rota="ferramentas">Ferramentas</a>
       <a href="#/dossies" data-rota="dossies">Dossiês</a>
       <a href="#/baker-street" data-rota="baker-street">Baker Street</a>
       <a href="#/arquivo" data-rota="arquivo">Arquivo</a>
       <a href="#/tags" data-rota="tags">Assuntos</a>
       <a href="#/metodo" data-rota="metodo">Como checamos</a>
     </div>
-    <form id="busca" role="search"><input type="search" name="q" placeholder="Buscar notícias e guias…" aria-label="Buscar notícias e guias"></form>
+    <form id="busca" role="search"><input type="search" name="q" placeholder="Buscar…" aria-label="Buscar notícias e guias"></form>
   </nav>
   <main id="app" tabindex="-1"></main>
   <footer id="rodape"></footer>
@@ -365,7 +458,7 @@ footer a { color: var(--tinta-2); }
 <script id="dados" type="application/json">__DADOS__</script>
 <script>
 const DADOS = JSON.parse(document.getElementById('dados').textContent);
-const AREAS = { tech: 'Tech', politica: 'Política', ia: 'IA', darkweb: 'Radar dark web' };
+const AREAS = { tech: 'Tech', politica: 'Política', ia: 'IA', darkweb: 'Radar dark web', ferramentas: 'Ferramentas' };
 const AREAS_CHECADAS = ['tech', 'politica', 'ia'];
 const ORDEM = ['CONFIRMADO', 'PROVÁVEL', 'EXAGERADO', 'NÃO VERIFICÁVEL', 'BULLSHIT'];
 const DESCRICAO = {
@@ -374,6 +467,18 @@ const DESCRICAO = {
   'EXAGERADO': 'Há base factual, mas a história afirma mais do que as evidências mostram.',
   'NÃO VERIFICÁVEL': 'Sem evidência suficiente para afirmar. Não vira notícia: fica na tabela “Descartado” da edição.',
   'BULLSHIT': 'Contrariado pelas evidências, ou hype e marketing disfarçados de notícia. Também fica só em “Descartado”.',
+};
+// Recomendação das fichas de ferramenta: descrição e classe de cor (reaproveita as dos vereditos).
+const RECOMENDACAO = {
+  'ADOTAR': ['Escolha padrão para a função.', 'v-confirmado'],
+  'EXPERIMENTAR': ['Muito boa ou promissora, com ressalva que pede teste no seu ambiente.', 'v-provavel'],
+  'SITUACIONAL': ['Vale em casos específicos, ou há alternativa melhor para o uso geral.', 'v-exagerado'],
+  'EVITAR': ['Abandonada, insegura ou superada.', 'v-bullshit'],
+};
+const LAB = {
+  real: 'O tutorial foi executado em laboratório, e as saídas são as obtidas.',
+  parcial: 'Parte do tutorial foi executada; o resto vem da documentação.',
+  documental: 'Nada foi executado: comandos e saídas vêm da documentação oficial.',
 };
 const POR_PAGINA = 30;
 
@@ -385,8 +490,8 @@ const dataLonga = d => { try { const s = new Date(d + 'T12:00:00').toLocaleDateS
 const tagsDe = n => (n.meta.tags || []).filter(t => t !== n.meta.area && t !== 'dossie');
 const plural = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
 const lnk = {
-  n: id => '#/n/' + encodeURIComponent(id), e: id => '#/e/' + encodeURIComponent(id), d: id => '#/d/' + encodeURIComponent(id), g: id => '#/g/' + encodeURIComponent(id),
-  tag: t => '#/tag/' + encodeURIComponent(t), data: d => '#/data/' + encodeURIComponent(d), veredito: v => '#/veredito/' + slug(v),
+  n: id => '#/n/' + encodeURIComponent(id), e: id => '#/e/' + encodeURIComponent(id), d: id => '#/d/' + encodeURIComponent(id),
+  g: id => '#/g/' + encodeURIComponent(id), f: id => '#/f/' + encodeURIComponent(id), tag: t => '#/tag/' + encodeURIComponent(t), data: d => '#/data/' + encodeURIComponent(d), veredito: v => '#/veredito/' + slug(v),
 };
 
 // ---------- Dados ----------
@@ -416,6 +521,10 @@ const edicoes = DADOS.edicoes.filter(e => e.meta && e.meta.data).sort((a, b) => 
 const edPorId = Object.fromEntries(edicoes.map(e => [e.id, e]));
 const dossies = (DADOS.dossies || []).sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
 const dosPorId = Object.fromEntries(dossies.map(d => [d.id, d]));
+const ferramentas = (DADOS.ferramentas || []).filter(f => f.meta && f.meta.titulo)
+  .map(f => ({ ...f, busca: slug([f.meta.titulo, f.meta.resumo, f.meta.categoria, (f.meta.tags || []).join(' '), f.corpo].join(' ')) }))
+  .sort((a, b) => String(a.meta.titulo).localeCompare(String(b.meta.titulo), 'pt-BR'));
+const ferPorId = Object.fromEntries(ferramentas.map(f => [f.id, f]));
 
 // Guias de Baker Street: texto de quem faz o jornal, sem checagem nem veredito. Rascunhos já ficam fora no jornal.mjs.
 const semCodigo = md => md.replace(/```[\s\S]*?(?:```|$)/g, '');
@@ -559,6 +668,24 @@ function corpoGuia(g) {
   return { html: saida.innerHTML, indice };
 }
 
+const notaBR = n => n.toFixed(1).replace('.', ',');
+function seloFerramenta(f) {
+  const r = f.meta.recomendacao, [desc, classe] = RECOMENDACAO[r] || ['', ''];
+  return r ? `<span class="selo ${classe}" title="${esc(desc)}">${esc(r)}${f.meta.nota != null ? ' · ' + notaBR(f.meta.nota) + '/5' : ''}</span>` : '';
+}
+const cartaoFerramenta = f => `<div class="cartao">
+    <div class="chapeu">${esc(f.meta.categoria)}</div>
+    <h3><a href="${lnk.f(f.id)}">${esc(f.meta.titulo)}</a></h3>
+    ${f.meta.resumo ? `<p>${esc(f.meta.resumo)}</p>` : ''}
+    <div class="rodape-cartao">${seloFerramenta(f)}${f.meta.versao ? `<span>v${esc(f.meta.versao)}</span>` : ''}<span>${esc(dataBR(f.meta.data))}</span>${chipsTags(f, 3)}</div></div>`;
+// Fichas que casam com a busca ou a tag, acima da lista de notícias.
+const introFerramentas = lista => lista.length ? { vazio: 'Nenhuma notícia.', intro: `<h2 class="dia-titulo">Ferramentas</h2><div class="lista">${lista.map(cartaoFerramenta).join('')}</div>` } : {};
+// Guias e fichas que casam com a busca ou a tag, acima da lista de notícias.
+function introExtras(gs, fs) {
+  const f = introFerramentas(fs);
+  return gs.length ? { vazio: 'Nenhuma notícia.', intro: blocoGuias(gs) + (f.intro || '') } : f;
+}
+
 function contaVereditos(lista) {
   const c = {};
   lista.forEach(n => { if (n.meta.veredito) c[n.meta.veredito] = (c[n.meta.veredito] || 0) + 1; });
@@ -652,6 +779,63 @@ function trocarAba(k) {
   document.getElementById('aba-' + k)?.focus();
 }
 
+// Corpo longo (dossiê ou ferramenta) com índice. O índice sai dos h2 renderizados: "## " dentro de bloco de código não conta.
+function corpoComIndice(corpo, rotulo, ajustar = () => {}) {
+  const el = markdownEl(corpo);
+  ajustar(el);
+  const indice = [...el.querySelectorAll('h2')].map((h, i) => { h.id = 'sec-' + i; h.tabIndex = -1; return h.textContent; });
+  const nav = indice.length > 3 ? `<div class="indice" role="navigation" aria-label="${rotulo}" style="margin-bottom:20px"><h2 class="secao-titulo">${rotulo}</h2><ol class="meta-txt">${indice.map((t, i) => `<li><button type="button" data-ir="sec-${i}">${esc(t)}</button></li>`).join('')}</ol></div>` : '';
+  return { indice, html: `${nav}<div class="corpo">${el.innerHTML}</div>` };
+}
+
+// ---------- Laboratório 221B: os filtros vivem no endereço, então dá para guardar e voltar ----------
+const filtroLab = () => { const p = new URLSearchParams(location.hash.split('?')[1] || ''); return { q: p.get('q') || '', r: p.get('r') || '', c: p.get('c') || '' }; };
+const filtrandoLab = f => f.q.trim() || f.r || f.c;
+const categoriasDe = lista => (DADOS.categorias || []).filter(c => lista.some(f => f.meta.categoria === c));
+function ferramentasFiltradas() {
+  const { q, r, c } = filtroLab();
+  // Mesma normalização do campo `busca`, que troca espaço por hífen.
+  const termos = q.split(/\s+/).map(slug).filter(Boolean);
+  return ferramentas.filter(f => (!r || f.meta.recomendacao === r) && (!c || f.meta.categoria === c) && termos.every(t => f.busca.includes(t)));
+}
+const contagemLab = () => filtrandoLab(filtroLab()) ? plural(ferramentasFiltradas().length, 'ficha encontrada', 'fichas encontradas') : '';
+const carimbo = f => `<span class="carimbo ${RECOMENDACAO[f.meta.recomendacao][1]}" title="${RECOMENDACAO[f.meta.recomendacao][0]}">${f.meta.recomendacao}${f.meta.nota != null ? ` ${notaBR(f.meta.nota)}/5` : ''}</span>`;
+const editorias = lista => categoriasDe(lista).map(c => `<section class="lab-editoria"><h2>${esc(c)}</h2><ul class="lab-notas">${lista.filter(f => f.meta.categoria === c)
+  .map(f => `<li class="lab-nota"><h3><a href="${lnk.f(f.id)}">${esc(f.meta.titulo)}</a></h3><p>${esc(f.meta.resumo)}</p>
+    <div class="lab-pe">${carimbo(f)}<span>v${esc(f.meta.versao)}</span><span>${esc(dataBR(f.meta.data))}</span></div></li>`).join('')}</ul></section>`).join('');
+// Sem filtro, a ficha revisada mais recentemente vira manchete.
+function listaLab() {
+  if (filtrandoLab(filtroLab())) return editorias(ferramentasFiltradas()) || '<div class="lab-vazio terminal"><p>Nenhuma ferramenta com esses filtros.</p><p><a href="#/ferramentas">Limpar filtros</a></p></div>';
+  const [m, ...resto] = [...ferramentas].sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
+  const pontos = markdownEl(secaoMd(m.corpo.replace(/\r\n/g, '\n'), 'Em 30 segundos')).querySelector('ul');
+  return `<div class="lab-capa"><div class="lab-principal"><article class="lab-manchete"><div class="chapeu">${esc(m.meta.categoria)}</div>
+      <h2><a href="${lnk.f(m.id)}">${esc(m.meta.titulo)}</a></h2><p class="fina">${esc(m.meta.resumo)}</p>${pontos ? pontos.outerHTML : ''}
+      <div class="lab-pe">${carimbo(m)}<span>v${esc(m.meta.versao)}</span><span>Revisada em ${esc(dataBR(m.meta.data))}</span></div></article>
+      ${resto.length ? `<div class="lab-editorias">${editorias(resto)}</div>` : ''}</div>
+    <aside class="lab-lateral">${resto.length ? `<h2>Últimas revisões</h2><ul>${resto.slice(0, 4).map(f => `<li><a href="${lnk.f(f.id)}">${esc(f.meta.titulo)}</a><span class="meta-txt">${esc(dataBR(f.meta.data))}, ${f.meta.recomendacao.toLowerCase()}</span></li>`).join('')}</ul>` : ''}
+      <h2>Como ler os carimbos</h2><ul>${Object.entries(RECOMENDACAO).map(([r, [d, c]]) => `<li><span class="carimbo ${c}">${r}</span><br>${d}</li>`).join('')}</ul></aside></div>`;
+}
+function mudarFiltroLab(novo) {
+  const p = new URLSearchParams(Object.entries({ ...filtroLab(), ...novo }).filter(([, v]) => v));
+  history.replaceState(null, '', '#/ferramentas' + (p.size ? '?' + p : ''));
+  const { r } = filtroLab();
+  document.querySelectorAll('[data-rec]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rec === r));
+  document.getElementById('lab-contagem').textContent = contagemLab();
+  document.getElementById('lab-lista').innerHTML = listaLab();
+}
+// Blocos de código viram janelas de terminal com botão de copiar.
+function terminais(el) {
+  el.querySelectorAll('pre').forEach(pre => {
+    const bloco = document.createElement('div');
+    bloco.className = 'lab-bloco terminal';
+    bloco.innerHTML = '<div><span></span><button type="button" data-copiar>Copiar</button></div>';
+    bloco.querySelector('span').textContent = (pre.firstElementChild?.className.match(/language-(\S+)/) || [, 'saída'])[1];
+    pre.replaceWith(bloco);
+    pre.tabIndex = 0;
+    bloco.append(pre);
+  });
+}
+
 // ---------- Telas ----------
 let limite = POR_PAGINA;
 
@@ -711,6 +895,7 @@ const telas = {
         <li class="meta-txt">O número ao lado é a confiança, de 0 a 100. <a href="#/metodo">Método completo</a></li></ul></section>
       ${dossies.length ? `<section><h3 class="secao-titulo">Dossiês</h3><ul class="lista-simples">${dossies.slice(0, 4).map(d => `<li><a href="${lnk.d(d.id)}">${esc(d.meta.titulo)}</a> <span class="meta-txt">${esc(dataBR(d.meta.data))}</span></li>`).join('')}</ul></section>` : ''}
       ${guias.length ? `<section><h3 class="secao-titulo">Baker Street</h3><ul class="lista-simples">${guias.slice(0, 3).map(g => `<li><a href="${lnk.g(g.id)}">${esc(g.meta.titulo)}</a> <span class="meta-txt">${esc(g.meta.categoria)}</span></li>`).join('')}</ul><p><a class="tag" href="#/baker-street">Todos os guias →</a></p></section>` : ''}
+      ${ferramentas.length ? `<section><h3 class="secao-titulo">Ferramentas</h3><ul class="lista-simples">${[...ferramentas].sort((x, y) => String(y.meta.data).localeCompare(String(x.meta.data))).slice(0, 4).map(f => `<li><a href="${lnk.f(f.id)}">${esc(f.meta.titulo)}</a> <span class="meta-txt">${esc(f.meta.categoria || '')}</span></li>`).join('')}</ul></section>` : ''}
       <section><h3 class="secao-titulo">Assuntos de hoje</h3>${nuvem(capa, 18)}</section>
       ${datasAnt.length ? `<section><h3 class="secao-titulo">Edições anteriores</h3><ul class="lista-simples">${datasAnt.map(d => `<li><a href="${lnk.data(d)}">${esc(dataLonga(d))}</a> <span class="meta-txt">${noticias.filter(n => n.meta.data === d).length}</span></li>`).join('')}</ul><p><a class="tag" href="#/arquivo">Arquivo completo →</a></p></section>` : ''}
     </aside>`;
@@ -718,7 +903,7 @@ const telas = {
     return { titulo: '', html: resumo + minuto + `<div class="capa"><div class="principal">${secoes}</div>${lateral}</div>` + abasArea() };
   },
 
-  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false } = {}) {
+  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false, vazio = 'Nada por aqui.' } = {}) {
     const v = new URLSearchParams(location.hash.split('?')[1] || '').get('v');
     const cont = contaVereditos(lista);
     const filtrada = v ? lista.filter(n => slug(n.meta.veredito) === v) : lista;
@@ -733,12 +918,13 @@ const telas = {
     }
     const resta = filtrada.length - visiveis.length;
     return { titulo, html: `<h1 class="pagina">${esc(titulo)}</h1>${intro}${filtros}
-      <div class="lista">${visiveis.length ? corpo : '<p class="vazio">Nada por aqui.</p>'}
+      <div class="lista">${visiveis.length ? corpo : `<p class="vazio">${esc(vazio)}</p>`}
       ${resta > 0 ? `<button class="mais" type="button" data-mais>Mostrar mais ${Math.min(resta, POR_PAGINA)} de ${resta}</button>` : ''}</div>` };
   },
 
   area(a) {
     if (!AREAS[a]) return null;
+    if (a === 'ferramentas') return telas.ferramentas();
     const eds = edicoes.filter(e => e.meta.area === a);
     const lista = noticias.filter(n => n.meta.area === a);
     if (a === 'darkweb' || !lista.length) {
@@ -752,12 +938,7 @@ const telas = {
       <details style="margin:8px 0"><summary class="meta-txt" style="cursor:pointer">Assuntos de ${esc(nomeArea(a))}</summary><div style="margin-top:8px">${nuvem(lista, 40)}</div></details>`;
     return telas.lista(nomeArea(a), lista, { intro, base: '#/area/' + a });
   },
-  tag: t => telas.comGuias('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), guias.filter(g => g.meta.tags.includes(t)), { base: lnk.tag(t), chapeuArea: true }),
-  // Lista de notícias com os guias correspondentes acima. Só guias: não mostra "Nada por aqui".
-  comGuias(titulo, lista, gs, opcoes) {
-    if (gs.length && !lista.length) return { titulo, html: `<h1 class="pagina">${esc(titulo)}</h1>${blocoGuias(gs)}` };
-    return telas.lista(titulo, lista, { ...opcoes, intro: blocoGuias(gs) });
-  },
+  tag: t => telas.lista('#' + t, noticias.filter(n => (n.meta.tags || []).includes(t)), { base: lnk.tag(t), chapeuArea: true, ...introExtras(guias.filter(g => g.meta.tags.includes(t)), ferramentas.filter(f => (f.meta.tags || []).includes(t))) }),
   data: d => telas.lista(dataLonga(d), noticias.filter(n => n.meta.data === d), { base: lnk.data(d), agrupar: false, chapeuArea: true,
     intro: `<p class="meta-txt">Edições do dia: ${edicoes.filter(e => e.meta.data === d).map(e => `<a href="${lnk.e(e.id)}">${esc(nomeArea(e.meta.area))}</a>`).join(' · ') || 'nenhuma'}</p>` }),
   veredito(v) {
@@ -768,8 +949,9 @@ const telas = {
   },
   busca(q) {
     const termos = slug(q).split(/-|\s+/).filter(Boolean);
-    const bate = x => termos.every(t => x.busca.includes(t));
-    return telas.comGuias(`Busca: “${q}”`, noticias.filter(bate), guias.filter(bate), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true });
+    const bate = x => termos.length && termos.every(t => x.busca.includes(t));
+    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true,
+      ...introExtras(guias.filter(bate), ferramentas.filter(bate)) });
   },
   tags: () => ({ titulo: 'Assuntos', html: `<h1 class="pagina">Assuntos</h1><p class="meta-txt">Todas as tags, da mais usada para a menos usada.</p>${nuvem([...noticias, ...guias])}` }),
   arquivo() {
@@ -836,16 +1018,13 @@ const telas = {
     const d = dosPorId[id];
     if (!d) return null;
     const corpo = d.corpo.replace(/\r\n/g, '\n').replace(/^# .*\n/, '');
-    const indice = [...corpo.matchAll(/^## (.+)$/gm)].map(m => m[1]);
-    const el = markdownEl(corpo);
-    el.querySelectorAll('h2').forEach((h, i) => { h.id = 'sec-' + i; h.tabIndex = -1; });
+    const { indice, html } = corpoComIndice(corpo, 'Neste dossiê');
     return { titulo: d.meta.titulo, html: `<article class="materia${indice.length > 3 ? ' dossie-wrap' : ''}">
       <header class="m-cab"><div class="trilha"><a href="#/dossies">Dossiês</a></div>
       <div class="chapeu">Dossiê · ${esc(nomeArea(d.meta.area))}</div>
       <h1>${esc(d.meta.titulo)}</h1>
       <div class="meta-materia"><span>${esc(dataLonga(d.meta.data))}</span><span>${Math.max(1, Math.round(corpo.split(/\s+/).length / 200))} min de leitura</span>${chipsTags(d, 6)}</div></header>
-      ${indice.length > 3 ? `<div class="indice" role="navigation" aria-label="Neste dossiê" style="margin-bottom:20px"><h2 class="secao-titulo">Neste dossiê</h2><ol class="meta-txt">${indice.map((t, i) => `<li><button type="button" data-ir="sec-${i}">${esc(textoPlano(t))}</button></li>`).join('')}</ol></div>` : ''}
-      <div class="corpo">${el.innerHTML}</div>
+      ${html}
     </article>` };
   },
   bakerStreet() {
@@ -887,6 +1066,34 @@ const telas = {
       </div>
     </article>` };
   },
+  ferramentas() {
+    const f = filtroLab();
+    const cats = categoriasDe(ferramentas);
+    const lema = 'Elementar, meu caro hacker: primeiro a autorização, depois o comando.';
+    const bytes = [...new TextEncoder().encode(lema)].slice(0, 16);
+    return { titulo: 'Laboratório 221B', html: `<div class="lab"><header class="lab-cab"><h1>Laboratório 221B</h1><p>${lema}</p>
+        <div class="lab-hex" aria-hidden="true"><span>00000000</span><span>${bytes.map(x => x.toString(16).padStart(2, '0')).join(' ')}</span><span>|${bytes.map(x => String.fromCharCode(x)).join('')}|</span></div></header>
+      ${ferramentas.length ? `<div class="lab-cmd terminal">
+        <div class="lab-linha"><label class="prompt" for="lab-q">221b:~$ buscar</label><input type="search" id="lab-q" placeholder="nome, técnica ou comando" autocomplete="off" spellcheck="false" value="${esc(f.q)}"></div>
+        <div class="lab-linha"><span id="rot-r">--carimbo</span><div role="group" aria-labelledby="rot-r">${Object.entries(RECOMENDACAO).map(([r, [d]]) => `<button type="button" data-rec="${r}" aria-pressed="${r === f.r}" title="${d}">${r.toLowerCase()}</button>`).join('')}</div></div>
+        <div class="lab-linha"><label for="lab-c">--categoria</label><select id="lab-c"><option value="">todas</option>${cats.map(c => `<option${c === f.c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select><span id="lab-contagem" role="status">${contagemLab()}</span></div>
+      </div><div id="lab-lista">${listaLab()}</div>`
+      : `<div class="lab-vazio terminal"><p><span class="prompt">221b:~$</span> ls ferramentas/</p><p>Nenhuma ficha ainda.</p><p>&nbsp;</p><p>Para criar a primeira, abra o Claude Code na pasta do projeto e rode:</p><p class="prompt">/ferramenta nmap</p></div>`}</div>` };
+  },
+  ferramenta(id) {
+    const f = ferPorId[id];
+    if (!f) return null;
+    const m = f.meta;
+    const corpo = f.corpo.replace(/\r\n/g, '\n').replace(/^\s*# .*\n/, '');
+    const { indice, html } = corpoComIndice(corpo, 'Nesta ficha', terminais);
+    return { titulo: m.titulo, html: `<div class="lab"><header><div class="lab-ficha-cab"><div>
+        <div class="trilha"><a href="#/ferramentas">Laboratório 221B</a></div>
+        <div class="chapeu">${esc(m.categoria)}</div><h1>${esc(m.titulo)}</h1><p class="fina">${esc(m.resumo)}</p></div>
+        <div class="carimbao ${RECOMENDACAO[m.recomendacao][1]}" title="${RECOMENDACAO[m.recomendacao][0]}"><strong>${m.recomendacao}</strong>${m.nota != null ? `<span style="--p:${m.nota * 20}%" aria-hidden="true"></span>nota ${notaBR(m.nota)} de 5` : 'sem nota'}</div></div>
+      <div class="meta-materia"><span>Versão ${esc(m.versao)}</span><span>${esc(m.licenca)}</span><span>Revisada em ${esc(dataBR(m.data))}</span><span>${Math.max(1, Math.round(corpo.split(/\s+/).length / 200))} min de leitura</span>${chipsTags(f, 6)}</div>
+      <p class="lab-aviso"><strong>Só com autorização por escrito ou em laboratório próprio.</strong> Invadir dispositivo alheio é crime (art. 154-A do Código Penal). ${LAB[m.lab]}</p></header>
+      <article class="materia${indice.length > 3 ? ' dossie-wrap' : ''}" style="margin-top:0">${html}</article></div>` };
+  },
   edicao(id) {
     const e = edPorId[id];
     if (!e) return null;
@@ -921,6 +1128,9 @@ const telas = {
     <p>O radar não é checado. Reúne o que rastreadores de ransomware e empresas de inteligência de ameaças publicam na web comum, sem acesso a Tor, sem nomes de vítimas e sem links para vazamentos.</p>
     <h2 class="secao-titulo" style="margin-top:26px">Baker Street</h2>
     <p>Os guias de Baker Street também não são checados. São textos de quem faz o jornal sobre como as coisas são montadas, e não notícias.</p>
+    <h2 class="secao-titulo" style="margin-top:26px">Ferramentas</h2>
+    <p>As fichas de ferramentas não recebem veredito, e sim uma recomendação e uma nota de 0 a 5: a média de eficácia, aprendizado, manutenção, segurança de uso e valor para a defesa. Cada ficha diz se o tutorial foi executado em laboratório local ou só documentado.</p>
+    <dl>${Object.entries(RECOMENDACAO).map(([r, [d, c]]) => `<dt><span class="selo ${c}">${r}</span></dt><dd>${d}</dd>`).join('')}</dl>
   </article>` }),
 };
 
@@ -935,7 +1145,7 @@ function rotear() {
   const tela = {
     '': () => telas.inicio(), area: () => telas.area(arg), tag: () => telas.tag(arg), data: () => telas.data(arg),
     busca: () => telas.busca(arg), tags: () => telas.tags(), arquivo: () => telas.arquivo(), veredito: () => telas.veredito(arg),
-    n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), metodo: () => telas.metodo(),
+    n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), ferramentas: () => telas.ferramentas(), f: () => telas.ferramenta(arg), metodo: () => telas.metodo(),
     'baker-street': () => telas.bakerStreet(), g: () => telas.guia(arg),
   }[rota];
   const r = (tela && tela()) || { titulo: 'Página não encontrada', html: '<p class="vazio">Página não encontrada. <a href="#/">Voltar para a capa</a>.</p>' };
@@ -943,34 +1153,42 @@ function rotear() {
   app.innerHTML = r.html;
   document.title = r.titulo ? `${r.titulo} · Dr. Watsonews` : 'Dr. Watsonews · checagem diária';
   document.body.classList.toggle('interna', rota !== '');
-  const atual = rota === 'area' ? 'area/' + arg : rota === 'g' ? 'baker-street' : rota;
+  const noLab = rota === 'ferramentas' || rota === 'f' || (rota === 'area' && arg === 'ferramentas');
+  document.documentElement.toggleAttribute('data-lab', noLab);
+  rotuloTema();
+  const atual = noLab ? 'ferramentas' : rota === 'area' ? 'area/' + arg : rota === 'g' ? 'baker-street' : rota;
   document.querySelectorAll('#menu a').forEach(a => a.dataset.rota === atual ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const mesmaPagina = rotaAnterior && caminho === rotaAnterior.split('?')[0];
   if (!mesmaPagina) { window.scrollTo(0, 0); if (rotaAnterior !== '') app.focus({ preventScroll: true }); }
   rotaAnterior = hash || ' ';
 }
 
-// Em file:// a API de clipboard pode não existir; aí o texto fica selecionado e o execCommand tenta copiar.
-async function copiarCodigo(botao) {
-  const pre = botao.parentElement.querySelector('pre');
-  let ok = false;
-  try { await navigator.clipboard.writeText(pre.textContent.replace(/\n$/, '')); ok = true; } catch {
-    getSelection().selectAllChildren(pre);
-    try { ok = document.execCommand('copy'); } catch {}
-  }
-  botao.textContent = ok ? 'Copiado' : 'Selecionado';
-  setTimeout(() => { botao.textContent = 'Copiar'; }, 2000);
-}
-
 document.addEventListener('click', ev => {
-  const cop = ev.target.closest('[data-copiar]');
-  if (cop) { copiarCodigo(cop); return; }
   const mais = ev.target.closest('[data-mais]');
   if (mais) { const y = scrollY; limite += POR_PAGINA; rotear(); scrollTo(0, y); return; }
   const aba = ev.target.closest('[data-aba]');
   if (aba) { trocarAba(aba.dataset.aba); return; }
   const ir = ev.target.closest('[data-ir]');
   if (ir) { const alvo = document.getElementById(ir.dataset.ir); if (alvo) { alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); alvo.focus({ preventScroll: true }); } }
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'lab-q') mudarFiltroLab({ q: ev.target.value });
+  if (ev.target.id === 'lab-c') mudarFiltroLab({ c: ev.target.value });
+});
+document.addEventListener('click', async ev => {
+  const rec = ev.target.closest('[data-rec]');
+  if (rec) { mudarFiltroLab({ r: filtroLab().r === rec.dataset.rec ? '' : rec.dataset.rec }); return; }
+  const cp = ev.target.closest('[data-copiar]');
+  if (!cp) return;
+  const pre = cp.closest('.lab-bloco, .g-codigo').querySelector('pre');
+  try { await navigator.clipboard.writeText(pre.textContent.replace(/\n$/, '')); cp.textContent = 'Copiado'; }
+  catch { getSelection().selectAllChildren(pre); cp.textContent = 'Selecionado: use Ctrl+C'; }
+  setTimeout(() => { cp.textContent = 'Copiar'; }, 2000);
+});
+// No laboratório, "/" leva à busca, como no less e no vim.
+document.addEventListener('keydown', ev => {
+  const q = document.getElementById('lab-q');
+  if (q && ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(INPUT|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); q.focus(); }
 });
 document.addEventListener('keydown', ev => {
   const aba = ev.target.closest?.('[data-aba]');
@@ -988,7 +1206,8 @@ document.getElementById('busca').addEventListener('submit', ev => {
 });
 
 const raiz = document.documentElement;
-const escuroAgora = () => raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+// No laboratório, o padrão é a edição noturna.
+const escuroAgora = () => raiz.dataset.theme ? raiz.dataset.theme === 'dark' : raiz.hasAttribute('data-lab') || matchMedia('(prefers-color-scheme: dark)').matches;
 const rotuloTema = () => { const e = escuroAgora(); document.getElementById('tema-rotulo').textContent = e ? 'Claro' : 'Escuro'; document.getElementById('tema').setAttribute('aria-label', e ? 'Usar tema claro' : 'Usar tema escuro'); };
 try { const t = localStorage.getItem('tema'); if (t) raiz.dataset.theme = t; } catch {}
 rotuloTema();
@@ -1000,7 +1219,7 @@ document.getElementById('tema').addEventListener('click', () => {
 
 const maisRecente = noticias[0]?.meta.data;
 document.getElementById('data-edicao').textContent = maisRecente ? 'Edição de ' + dataBR(maisRecente) : '';
-document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês${guias.length ? ' · ' + plural(guias.length, 'guia', 'guias') : ''}`;
+document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês${ferramentas.length ? ' · ' + plural(ferramentas.length, 'ferramenta', 'ferramentas') : ''}${guias.length ? ' · ' + plural(guias.length, 'guia', 'guias') : ''}`;
 document.getElementById('rodape').innerHTML = `Gerado em ${esc(new Date(DADOS.gerado).toLocaleString('pt-BR'))} a partir do cofre Obsidian · <a href="#/metodo">Como checamos</a>`;
 addEventListener('hashchange', rotear);
 rotear();

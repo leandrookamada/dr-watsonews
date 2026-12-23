@@ -1,4 +1,4 @@
-// Gera jornal/index.html a partir das notas do cofre Obsidian (<cofre>/noticias, <cofre>/edicoes, <cofre>/dossies e <cofre>/baker-street).
+// Gera jornal/index.html a partir das notas do cofre Obsidian (<cofre>/noticias, edicoes, dossies, ferramentas e baker-street).
 // Uso: node scripts/jornal.mjs   |   node scripts/jornal.mjs --check (só valida o parser)
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
@@ -45,6 +45,35 @@ export function parseNota(texto) {
 // Rascunho não entra no HTML. Na dúvida (qualquer valor que não seja vazio ou "false"), é rascunho.
 export const ehRascunho = meta => !['', 'false'].includes(String(meta.rascunho ?? '').trim().toLowerCase());
 
+// Fichas de ferramenta: as mesmas categorias, recomendações e seções de areas/ferramentas.md e .claude/commands/ferramenta.md.
+const CATEGORIAS = ['Reconhecimento e varredura', 'Web e APIs', 'Redes e tráfego', 'Senhas e credenciais', 'Exploração e pós-exploração',
+  'Active Directory e identidade', 'Cloud e contêineres', 'Wireless e hardware', 'Engenharia reversa', 'Forense e resposta', 'Detecção e defesa'];
+const RECOMENDACOES = ['ADOTAR', 'EXPERIMENTAR', 'SITUACIONAL', 'EVITAR'];
+const SECOES = ['Em 30 segundos', 'Ficha técnica', 'Uso autorizado', 'Como funciona por dentro', 'Instalação segura', 'Laboratório',
+  'Tutorial passo a passo', 'Limites e falsos resultados', 'Como detectar e se defender', 'Avaliação', 'Fontes'];
+
+// Ficha com erro fica fora do jornal; o resto é gerado normalmente.
+export function errosDaFicha({ meta, corpo }) {
+  const erros = ['titulo', 'data', 'resumo', 'versao', 'licenca'].filter(k => !meta[k]).map(k => `falta o campo "${k}"`);
+  if (!CATEGORIAS.includes(meta.categoria)) erros.push(`categoria inválida: ${meta.categoria}`);
+  if (!RECOMENDACOES.includes(meta.recomendacao)) erros.push(`recomendação inválida: ${meta.recomendacao}`);
+  if (!['real', 'parcial', 'documental'].includes(meta.lab)) erros.push(`lab inválido: ${meta.lab}`);
+  if (meta.nota !== undefined && !(typeof meta.nota === 'number' && meta.nota >= 0 && meta.nota <= 5)) erros.push('nota fora de 0 a 5');
+  const semCodigo = corpo.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, '');
+  const titulos = [...semCodigo.matchAll(/^## (.+)$/gm)].map(m => m[1].trim());
+  return [...erros, ...SECOES.filter(s => !titulos.includes(s)).map(s => `falta a seção "${s}"`)];
+}
+
+// Avisos pedem conferência humana: número de versão com quatro partes também parece IP.
+const IP_LIVRE = /^(0|10|127|22[4-9]|23\d|24\d|25[0-5])\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|^169\.254\.|^192\.0\.2\.|^198\.51\.100\.|^203\.0\.113\./;
+export function avisosDaFicha(texto) {
+  const ips = [...new Set(texto.match(/(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?!\.?\d)/g) || [])].filter(ip => !IP_LIVRE.test(ip));
+  const avisos = ips.map(ip => `possível IP público: ${ip}`);
+  if (/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(texto)) avisos.push('chave privada no texto');
+  if (/\b(ghp_[A-Za-z0-9]{36}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[abpr]-[\w-]{10,})/.test(texto)) avisos.push('possível token no texto');
+  return avisos;
+}
+
 function lerPasta(pasta) {
   const dir = join(COFRE, pasta);
   if (!existsSync(dir)) return [];
@@ -66,20 +95,43 @@ if (process.argv.includes('--check')) {
   assert.ok(lista.rascunho === true && ehRascunho(lista));
   assert.ok(ehRascunho({ rascunho: 'Sim' }));
   assert.ok(!ehRascunho({}) && !ehRascunho({ rascunho: false }) && !ehRascunho({ rascunho: '' }));
+  const boa = '---\ntitulo: "A"\ndata: 2026-01-02\ncategoria: Web e APIs\nresumo: "r"\nversao: "7.90"\nlicenca: "MIT"\nrecomendacao: ADOTAR\nnota: 4.4\nlab: real\n---\n'
+    + SECOES.map(s => `## ${s}\n\ntexto\n`).join('\n');
+  assert.equal(parseNota(boa).meta.versao, '7.90');
+  assert.deepEqual(errosDaFicha(parseNota(boa)), []);
+  assert.deepEqual(errosDaFicha(parseNota(boa.replace('nota: 4.4\n', ''))), []);
+  assert.equal(errosDaFicha(parseNota(boa.replace('nota: 4.4', 'nota: 9'))).length, 1);
+  const semDefesa = boa.replace('## Como detectar e se defender', '```\n## Como detectar e se defender\n```');
+  assert.deepEqual(errosDaFicha(parseNota(semDefesa)), ['falta a seção "Como detectar e se defender"']);
+  assert.deepEqual(avisosDaFicha('127.0.0.1 10.0.0.5 192.0.2.7 172.20.0.2 255.255.255.0'), []);
+  assert.deepEqual(avisosDaFicha('alvo 8.8.8.8.'), ['possível IP público: 8.8.8.8']);
+  assert.deepEqual(avisosDaFicha('-----BEGIN RSA PRIVATE KEY-----'), ['chave privada no texto']);
+  const area = readFileSync(caminho('areas', 'ferramentas.md'), 'utf8'), comando = readFileSync(caminho('.claude', 'commands', 'ferramenta.md'), 'utf8');
+  for (const c of [...CATEGORIAS, ...RECOMENDACOES]) assert.ok(area.includes('`' + c + '`'), `areas/ferramentas.md sem ${c}`);
+  for (const s of SECOES) assert.ok(comando.replace(/\r\n/g, '\n').includes(`\n## ${s}\n`), `ferramenta.md sem a seção ${s}`);
   console.log('parser ok');
   process.exit(0);
 }
 
 const notasGuias = lerPasta('baker-street');
+const ferramentas = lerPasta('ferramentas').filter(f => {
+  avisosDaFicha(f.corpo).forEach(a => console.warn(`AVISO ferramentas/${f.id}.md: ${a}`));
+  const erros = errosDaFicha(f);
+  erros.forEach(e => console.error(`RECUSADA ferramentas/${f.id}.md: ${e}`));
+  return !erros.length;
+});
+
 const dados = {
   gerado: new Date().toISOString(),
   noticias: lerPasta('noticias'),
   edicoes: lerPasta('edicoes'),
   dossies: lerPasta('dossies'),
   guias: notasGuias.filter(g => !ehRascunho(g.meta)),
+  ferramentas,
+  categorias: CATEGORIAS,
 };
 // `<` escapado para o JSON não fechar a tag <script> se alguma nota tiver "</script>".
 const json = JSON.stringify(dados).replace(/</g, '\\u003c');
 const html = readFileSync(caminho('jornal', 'template.html'), 'utf8').replace('__DADOS__', () => json);
 writeFileSync(caminho('jornal', 'index.html'), html);
-console.log(`jornal/index.html: ${dados.noticias.length} notícias, ${dados.edicoes.length} edições, ${dados.dossies.length} dossiês, ${dados.guias.length} guias (${notasGuias.length - dados.guias.length} em rascunho)`);
+console.log(`jornal/index.html: ${dados.noticias.length} notícias, ${dados.edicoes.length} edições, ${dados.dossies.length} dossiês, ${dados.ferramentas.length} ferramentas, ${dados.guias.length} guias (${notasGuias.length - dados.guias.length} em rascunho)`);
