@@ -229,6 +229,13 @@ for (const t of ['claro', 'escuro']) {
 const diaENoite = (w, h, titulo, quadro) => svg(w, h * 2, titulo, pixels(quadro(false, 0) + quadro(true, h)));
 gravar('rua/rua.svg', diaENoite(LARGURA_CASA * 4, ALTURA_RUA, 'Casas da Baker Street', (n, y) => caminhos(rua(), 0, y, 1, corRua(n))));
 gravar('rua/221b.svg', diaENoite(LARGURA_CASA, ALTURA_RUA, 'Casa 221B', (n, y) => caminhos(casa221b(), 0, y, 1, corRua(n))));
+// Fachada pronta, com o Dr. Watson na porta do 221B: para README e apresentação.
+for (const t of ['claro', 'escuro']) {
+  const n = t === 'escuro', w = LARGURA_CASA * 4, casas = rua(), direita = casas.map(l => l.slice(0, LARGURA_CASA));
+  gravar(`rua/fachada${suf(t)}.svg`, svg(w + LARGURA_CASA * 2, ALTURA_RUA, 'Baker Street, com o Dr. Watson na porta do 221B', pixels(
+    caminhos(casas, 0, 0, 1, corRua(n)) + caminhos(casa221b(), w, 0, 1, corRua(n)) + caminhos(direita, w + LARGURA_CASA, 0, 1, corRua(n))
+    + caminhos(TEMA[t](compor(POSES.corpo, 48)), w - 13, ALTURA_RUA - 51))));
+}
 for (const c of Object.keys(PORTAS)) gravar(`rua/porta-${c}.svg`, diaENoite(LARGURA_PORTA * 2, ALTURA_PORTA, 'Porta fechada e aberta', (n, y) => caminhos(porta(), 0, y, 1, corRua(n, c)) + caminhos(porta({ aberta: true }), LARGURA_PORTA, y, 1, corRua(n, c))));
 const mini = compor(['mini'], 16, 16), simb = compor(POSES.simbolo);
 // O ícone da aba troca de contorno sozinho quando o sistema está escuro.
