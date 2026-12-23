@@ -1,6 +1,6 @@
 ---
 name: explicar-simples
-description: Explica tecnologia em um texto só, que serve a quem não programa e a quem já é da área, com fluxogramas e desenhos, exemplos do dia a dia, e o termo, o processo e a metodologia por trás de cada ideia. Use sempre que o pedido for ensinar, explicar ou escrever um guia, inclusive para iniciantes, clientes, gestores ou times mistos, quando pedirem algo "mais simples", "didático", "com desenhos" ou "com fluxograma", e em todo guia da Baker Street.
+description: Explica tecnologia em um texto só, que serve a quem não programa e a quem já é da área, com fluxogramas e desenhos, exemplos das histórias de Sherlock Holmes, e o termo, o processo e a metodologia por trás de cada ideia. Use sempre que o pedido for ensinar, explicar ou escrever um guia, inclusive para iniciantes, clientes, gestores ou times mistos, quando pedirem algo "mais simples", "didático", "com desenhos" ou "com fluxograma", e em todo guia da Baker Street.
 ---
 
 # Explicar simples
@@ -33,7 +33,7 @@ Responda para você mesmo:
 1. **O que a pessoa vai conseguir fazer ou decidir no fim?** Uma frase. O que não ajuda nisso fica de fora, mesmo que seja correto e interessante.
 2. **Quais termos ela precisa aprender?** Liste e corte. No texto curto, até 7. No guia completo, até 3 novos por seção, todos na tabela do fim. Os outros viram palavra comum ou somem.
 3. **O que quem já é da área vai aprender?** Se a resposta for "nada", falta o processo, a metodologia ou o limite.
-4. **Qual exemplo acompanha o texto inteiro?** Escolha um só, concreto, do cotidiano (o site de uma padaria, o cardápio de um restaurante). Os exemplos técnicos usam o mesmo: a branch se chama `feat/42-sonho-no-cardapio`, não `feat/foo`. Trocar de exemplo no meio obriga a pessoa a recomeçar.
+4. **Qual exemplo acompanha o texto inteiro?** Escolha um só, concreto, das histórias de Sherlock Holmes. O padrão é o site em que o Dr. Watson publica os casos. Leia `referencias/sherlock.md`: traz o cenário, cenas já conferidas e as regras de uso. Os exemplos técnicos usam o mesmo: a branch se chama `feat/42-liga-dos-ruivos`, não `feat/foo`. Fora do jornal, se a pessoa pedir outro contexto, use o dela. Trocar de exemplo no meio obriga a pessoa a recomeçar.
 
 Se o pedido não deixar claro para quem é ou para que serve, faça **uma** pergunta. Se der para deduzir, siga em frente.
 
@@ -140,7 +140,7 @@ Como quem não programa:
 - [ ] Todo termo técnico foi explicado **antes** do primeiro uso, inclusive nos desenhos e no título?
 - [ ] Nenhuma seção traz mais de 3 termos novos?
 - [ ] Dá para pular todo comando e todo bloco recolhido sem perder o fio?
-- [ ] O exemplo é o mesmo do início ao fim?
+- [ ] O exemplo é o mesmo do início ao fim, e quem nunca leu Sherlock Holmes entende?
 - [ ] Só com as figuras e legendas dá para entender a ideia principal?
 - [ ] A pessoa sabe qual é o papel dela e o que pode dar errado?
 
