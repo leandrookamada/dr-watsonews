@@ -20,7 +20,7 @@ O "consenso multi-modelo" do Frank vira consenso entre subagentes Claude com pap
 - Headless/agendado: `claude -p "/elementar politica"`.
 - Radar darkweb: `/elementar darkweb`. Área com `Execução: só nuvem` no arquivo só roda em nuvem com `WATSON_NUVEM=1` (ver README, "Rodar em nuvem"); se a coleta recusar, não contorne buscando as fontes por outro meio.
 - Estudo aprofundado de um tema: `/estudo certificados SSL/TLS` ou `/estudo kerberos foco: ataque e defesa em AD` (pipeline em `.claude/commands/estudo.md`; revisão externa pelo Gemini via `agy`).
-- Guia para a área Baker Street: `/baker-street como organizar os agentes` grava um rascunho para revisão (`.claude/commands/baker-street.md`). Com `para: iniciantes`, texto e desenhos seguem a skill `explicar-simples`.
+- Guia para a área Baker Street: `/baker-street como organizar os agentes` grava um rascunho para revisão (`.claude/commands/baker-street.md`). Texto e desenhos seguem a skill `explicar-simples`: um guia só, para quem programa e para quem não programa.
 - Ficha de ferramenta: `/ferramenta nmap`, `/ferramenta nmap foco: scripts NSE` ou `/ferramenta nmap base: <URL de um tutorial>` (pipeline em `.claude/commands/ferramenta.md`; escopo, regras e critérios em `areas/ferramentas.md`).
 
 O pipeline completo está em `.claude/commands/elementar.md`. Cada área é um arquivo em `areas/` com escopo, seções do briefing, checagens extras e fontes. Nova área = novo arquivo ali, no mesmo formato.
