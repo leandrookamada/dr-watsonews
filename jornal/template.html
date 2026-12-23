@@ -197,7 +197,13 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .corpo table { border-collapse: collapse; width: 100%; font: 14px var(--meta); display: block; overflow-x: auto; }
 .corpo th, .corpo td { border-bottom: 1px solid var(--regra-2); padding: 6px 8px; text-align: left; vertical-align: top; }
 .corpo blockquote { margin: 0 0 16px; padding: 4px 14px; border-left: 3px solid var(--destaque); color: var(--tinta-2); }
-.corpo img { max-width: 100%; }
+.corpo img { max-width: 100%; height: auto; border: 1px solid var(--regra); }
+.corpo figure { margin: 24px 0 28px; text-align: center; }
+.corpo figure svg { height: auto; font-family: var(--meta); }
+.corpo figcaption { max-width: 460px; margin: 10px auto 0; font-size: 17px; line-height: 1.45; font-style: italic; color: var(--tinta-2); }
+.corpo details { margin: 0 0 10px; padding: 0 16px; background: var(--cartao); border: 1px solid var(--regra-2); }
+.corpo details summary { padding: 13px 0; cursor: pointer; font-weight: 600; }
+.corpo details[open] { padding-bottom: 13px; }
 .corpo .abertura > p:first-child::first-letter { font: 900 3.4em/0.85 var(--titulo); float: left; padding: 6px 8px 0 0; }
 .corpo .pqi { background: var(--realce); padding: 12px 16px; border-left: 4px solid var(--destaque); }
 .corpo .contestado-txt { padding: 10px 14px; border-left: 4px solid var(--v-exagerado); background: var(--cartao); }
@@ -266,8 +272,22 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .guia .corpo { min-width: 0; }
 .guia .corpo h2 { font-size: 27px; line-height: 1.2; margin: 38px 0 10px; }
 .guia .corpo > :first-child, .guia .corpo > :first-child > h2 { margin-top: 0; }
-.guia .indice ul { list-style: none; margin: 0; padding: 0; }
-.guia .indice li { padding: 5px 0; }
+article.guia { max-width: 820px; }
+/* Sumário do guia: fechado, é uma barra que acompanha a leitura; aberto, a lista cobre o texto sem empurrá-lo. */
+.g-sumario { position: sticky; top: 0; z-index: 5; margin: 0 0 28px; background: var(--papel); }
+.g-sumario summary { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 20px; background: var(--cartao); border: 1px solid var(--regra-2); border-top: 3px solid var(--regra); cursor: pointer; list-style: none; font: 700 21px/1.2 var(--titulo); }
+.g-sumario summary::-webkit-details-marker { display: none; }
+.g-sumario summary span { margin-left: auto; font: 400 14px var(--meta); color: var(--tinta-2); }
+.g-sumario summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-top: -5px; border: solid var(--destaque); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.g-sumario[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.g-sumario summary:hover { background: var(--realce); }
+.g-sumario ul { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow: auto; list-style: none; margin: 0; padding: 6px 0; background: var(--cartao); border: 1px solid var(--regra-2); border-top: 0; box-shadow: 0 14px 30px rgb(0 0 0 / .18); }
+.g-sumario button { all: unset; box-sizing: border-box; display: flex; align-items: baseline; gap: 14px; width: 100%; min-height: 48px; padding: 11px 20px; cursor: pointer; font: 400 19px/1.35 var(--texto); color: var(--tinta); }
+.g-sumario li + li button { border-top: 1px solid var(--regra-2); }
+.g-sumario button b { flex: none; min-width: 20px; font: 900 21px/1 var(--titulo); font-variant-numeric: lining-nums; color: var(--destaque); }
+.g-sumario button:hover { background: var(--realce); }
+.g-sumario button:focus-visible { outline: 2px solid var(--destaque); outline-offset: -3px; }
+.guia .corpo h2 { scroll-margin-top: 78px; }
 .g-caixa { background: var(--cartao); border: 1px solid var(--regra-2); padding: 18px 24px 8px; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 4px 44px; }
 .g-caixa > section { flex: 1 1 260px; min-width: 0; }
 .guia .corpo .g-caixa h2 { font-size: 20px; margin: 0 0 6px; }
@@ -606,12 +626,13 @@ const ferPorId = Object.fromEntries(ferramentas.map(f => [f.id, f]));
 const semCodigo = md => md.replace(/```[\s\S]*?(?:```|$)/g, '');
 const guias = (DADOS.guias || []).map(g => {
   const corpo = g.corpo.replace(/\r\n/g, '\n').trim().replace(/^# .*(?:\n|$)/, '').trim();
+  const semDesenho = corpo.replace(/<svg[\s\S]*?<\/svg>|\(data:image[^)]*\)/g, '');
   const titulos = [...semCodigo(corpo).matchAll(/^## +(.+)$/gm)].map(m => m[1].trim());
   const tags = [].concat(g.meta.tags || []).map(t => String(t).replace(/^#/, ''));
   const meta = { ...g.meta, tags, titulo: g.meta.titulo || g.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' '), categoria: String(g.meta.categoria || 'Geral') };
   return { id: g.id, meta, corpo, titulos, passos: titulos.filter(t => /^\d+\.\s/.test(t)).length,
-    leitura: Math.max(1, Math.round(corpo.split(/\s+/).length / 200)),
-    busca: slug([meta.titulo, meta.resumo, meta.categoria, corpo, tags.join(' ')].join(' ')) };
+    leitura: Math.max(1, Math.round(semDesenho.split(/\s+/).length / 200)),
+    busca: slug([meta.titulo, meta.resumo, meta.categoria, semDesenho, tags.join(' ')].join(' ')) };
 }).sort((a, b) => String(b.meta.data || '').localeCompare(String(a.meta.data || '')) || String(a.meta.titulo).localeCompare(String(b.meta.titulo)));
 const guiaPorId = Object.fromEntries(guias.map(g => [g.id, g]));
 
@@ -742,6 +763,14 @@ function corpoGuia(g) {
     alvo.append(no);
   }
   return { html: saida.innerHTML, indice };
+}
+
+function sumarioGuia(indice) {
+  const itens = indice.map((t, i) => {
+    const [, n, resto] = t.match(/^(\d+)\.\s+(.+)$/) || [];
+    return `<li><button type="button" data-ir="sec-${i}">${n ? `<b>${n}</b>` : ''}${esc(resto || t)}</button></li>`;
+  });
+  return `<details class="g-sumario"><summary>Neste guia<span>${indice.length} partes</span></summary><div role="navigation" aria-label="Neste guia"><ul>${itens.join('')}</ul></div></details>`;
 }
 
 const notaBR = n => n.toFixed(1).replace('.', ',');
@@ -1132,12 +1161,12 @@ const telas = {
     const { html, indice } = corpoGuia(g);
     const mesmos = guias.filter(x => x !== g && x.meta.categoria === g.meta.categoria);
     const continuar = [...mesmos, ...guias.filter(x => x !== g && !mesmos.includes(x))].slice(0, 3);
-    return { titulo: g.meta.titulo, html: `<article class="materia guia${indice.length > 2 ? ' dossie-wrap' : ''}">
+    return { titulo: g.meta.titulo, html: `<article class="materia guia">
       <header class="m-cab"><div class="trilha"><a href="#/baker-street">Baker Street</a> › <a href="#/baker-street?c=${encodeURIComponent(slug(g.meta.categoria))}">${esc(g.meta.categoria)}</a></div>
       <h1>${esc(g.meta.titulo)}</h1>
       ${g.meta.resumo ? `<p class="g-resumo">${esc(g.meta.resumo)}</p>` : ''}
       <div class="meta-materia">${metaGuia(g)}${chipsTags(g, 6)}<span>guia, sem checagem</span></div></header>
-      ${indice.length > 2 ? `<div class="indice" role="navigation" aria-label="Neste guia" style="margin-bottom:20px"><h2 class="secao-titulo">Neste guia</h2><ul class="meta-txt">${indice.map((t, i) => `<li><button type="button" data-ir="sec-${i}">${esc(t)}</button></li>`).join('')}</ul></div>` : ''}
+      ${indice.length > 2 ? sumarioGuia(indice) : ''}
       <div class="corpo">${html}
         ${continuar.length ? `<section class="g-continue"><h2 class="secao-titulo">Continue por aqui</h2><ul>${continuar.map(x => `<li><a href="${lnk.g(x.id)}">${esc(x.meta.titulo)}</a></li>`).join('')}</ul></section>` : ''}
       </div>
@@ -1254,6 +1283,15 @@ document.addEventListener('click', ev => {
   const ir = ev.target.closest('[data-ir]');
   if (ir) { const alvo = document.getElementById(ir.dataset.ir); if (alvo) { alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); alvo.focus({ preventScroll: true }); } }
 });
+// O sumário do guia fecha ao escolher um item, ao clicar fora e com Esc.
+// Ao abrir sem espaço para a lista, a barra sobe para o topo da tela.
+document.addEventListener('toggle', ev => {
+  const d = ev.target;
+  if (d.matches?.('.g-sumario[open]') && d.querySelector('ul').getBoundingClientRect().bottom > innerHeight) d.scrollIntoView();
+}, true);
+const fecharSumario = () => { const d = document.querySelector('.g-sumario[open]'); if (d) d.open = false; return d; };
+document.addEventListener('click', ev => { if (ev.target.closest('[data-ir]') || !ev.target.closest('.g-sumario')) fecharSumario(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fecharSumario()?.querySelector('summary').focus(); });
 document.addEventListener('input', ev => {
   if (ev.target.id === 'lab-q') mudarFiltroLab({ q: ev.target.value });
   if (ev.target.id === 'lab-c') mudarFiltroLab({ c: ev.target.value });

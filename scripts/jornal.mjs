@@ -74,6 +74,15 @@ export function avisosDaFicha(texto) {
   return avisos;
 }
 
+// Imagens de um guia ficam em baker-street/imagens/ e vão dentro do HTML, que continua sendo um arquivo só.
+const TIPOS = { png: 'png', jpg: 'jpeg', jpeg: 'jpeg', webp: 'webp' };
+export function embutirImagens(corpo, ler) {
+  return corpo.replace(/\]\((imagens\/[\w-]+\.(png|jpe?g|webp))\)/g, (tudo, arq, ext) => {
+    const dados = ler(arq);
+    return dados ? `](data:image/${TIPOS[ext]};base64,${dados.toString('base64')})` : tudo;
+  });
+}
+
 function lerPasta(pasta) {
   const dir = join(COFRE, pasta);
   if (!existsSync(dir)) return [];
@@ -106,6 +115,9 @@ if (process.argv.includes('--check')) {
   assert.deepEqual(avisosDaFicha('127.0.0.1 10.0.0.5 192.0.2.7 172.20.0.2 255.255.255.0'), []);
   assert.deepEqual(avisosDaFicha('alvo 8.8.8.8.'), ['possível IP público: 8.8.8.8']);
   assert.deepEqual(avisosDaFicha('-----BEGIN RSA PRIVATE KEY-----'), ['chave privada no texto']);
+  const ler = arq => arq === 'imagens/a-1.png' ? Buffer.from('oi') : null;
+  assert.equal(embutirImagens('![x](imagens/a-1.png)', ler), '![x](data:image/png;base64,b2k=)');
+  assert.equal(embutirImagens('![x](imagens/nada.png) ![y](imagens/../../s.png)', ler), '![x](imagens/nada.png) ![y](imagens/../../s.png)');
   const area = readFileSync(caminho('areas', 'ferramentas.md'), 'utf8'), comando = readFileSync(caminho('.claude', 'commands', 'ferramenta.md'), 'utf8');
   for (const c of [...CATEGORIAS, ...RECOMENDACOES]) assert.ok(area.includes('`' + c + '`'), `areas/ferramentas.md sem ${c}`);
   for (const s of SECOES) assert.ok(comando.replace(/\r\n/g, '\n').includes(`\n## ${s}\n`), `ferramenta.md sem a seção ${s}`);
@@ -127,7 +139,11 @@ const dados = {
   noticias: lerPasta('noticias'),
   edicoes: lerPasta('edicoes'),
   dossies: lerPasta('dossies'),
-  guias: notasGuias.filter(g => !ehRascunho(g.meta)),
+  guias: notasGuias.filter(g => !ehRascunho(g.meta)).map(g => ({ ...g, corpo: embutirImagens(g.corpo, arq => {
+    const f = join(COFRE, 'baker-street', arq);
+    if (existsSync(f)) return readFileSync(f);
+    console.warn(`AVISO baker-street/${g.id}.md: não achei ${arq}`);
+  }) })),
   ferramentas,
   categorias: CATEGORIAS,
 };

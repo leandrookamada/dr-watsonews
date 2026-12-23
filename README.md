@@ -163,6 +163,10 @@ Baker Street é a área de guias do jornal: "como organizar os agentes", "como c
 
 Cada guia é uma nota em `<cofre>/baker-street/`. Escreva direto no Obsidian ou peça um rascunho com `/baker-street <tema>`. Depois rode `node scripts/jornal.mjs`.
 
+Para quem não programa, use `/baker-street <tema> para: iniciantes`. A skill `explicar-simples` cuida da linguagem e dos desenhos: fluxogramas e comparações saem de um roteiro em texto, transformado em SVG por um script. Ela também funciona sozinha, fora do jornal: `/explicar-simples o que é uma API`.
+
+Imagens de um guia ficam em `<cofre>/baker-street/imagens/` e entram na nota como `![descrição](imagens/nome.png)`. O jornal embute a imagem no HTML.
+
 ```markdown
 ---
 titulo: Como criar um ambiente em nuvem
@@ -216,6 +220,7 @@ areas/                         uma área por arquivo: escopo, checagens extras, 
 .claude/commands/estudo.md     dossiê de estudo aprofundado (comando /estudo)
 .claude/commands/baker-street.md  rascunho de guia (comando /baker-street)
 .claude/commands/ferramenta.md ficha de ferramenta de hacking, uso white hat (comando /ferramenta)
+.claude/skills/explicar-simples/  ensino para quem não programa, com fluxogramas (Node, sem dependências)
 .claude/agents/                Lestrade, Watson, Mycroft
 .claude/settings.json          permissões do projeto
 scripts/coletar.mjs            coleta dos feeds (Node, sem dependências)
