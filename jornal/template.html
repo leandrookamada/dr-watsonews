@@ -186,6 +186,12 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .corpo th, .corpo td { border-bottom: 1px solid var(--regra-2); padding: 6px 8px; text-align: left; vertical-align: top; }
 .corpo blockquote { margin: 0 0 16px; padding: 4px 14px; border-left: 3px solid var(--destaque); color: var(--tinta-2); }
 .corpo img { max-width: 100%; }
+.corpo figure { margin: 24px 0 28px; text-align: center; }
+.corpo figure svg { height: auto; font-family: var(--meta); }
+.corpo figcaption { max-width: 460px; margin: 10px auto 0; font-size: 17px; line-height: 1.45; font-style: italic; color: var(--tinta-2); }
+.corpo details { margin: 0 0 10px; padding: 0 16px; background: var(--cartao); border: 1px solid var(--regra-2); }
+.corpo details summary { padding: 13px 0; cursor: pointer; font-weight: 600; }
+.corpo details[open] { padding-bottom: 13px; }
 .corpo .abertura > p:first-child::first-letter { font: 900 3.4em/0.85 var(--titulo); float: left; padding: 6px 8px 0 0; }
 .corpo .pqi { background: var(--realce); padding: 12px 16px; border-left: 4px solid var(--destaque); }
 .corpo .contestado-txt { padding: 10px 14px; border-left: 4px solid var(--v-exagerado); background: var(--cartao); }
@@ -544,12 +550,13 @@ const ferPorId = Object.fromEntries(ferramentas.map(f => [f.id, f]));
 const semCodigo = md => md.replace(/```[\s\S]*?(?:```|$)/g, '');
 const guias = (DADOS.guias || []).map(g => {
   const corpo = g.corpo.replace(/\r\n/g, '\n').trim().replace(/^# .*(?:\n|$)/, '').trim();
+  const semDesenho = corpo.replace(/<svg[\s\S]*?<\/svg>/g, '');
   const titulos = [...semCodigo(corpo).matchAll(/^## +(.+)$/gm)].map(m => m[1].trim());
   const tags = [].concat(g.meta.tags || []).map(t => String(t).replace(/^#/, ''));
   const meta = { ...g.meta, tags, titulo: g.meta.titulo || g.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' '), categoria: String(g.meta.categoria || 'Geral') };
   return { id: g.id, meta, corpo, titulos, passos: titulos.filter(t => /^\d+\.\s/.test(t)).length,
-    leitura: Math.max(1, Math.round(corpo.split(/\s+/).length / 200)),
-    busca: slug([meta.titulo, meta.resumo, meta.categoria, corpo, tags.join(' ')].join(' ')) };
+    leitura: Math.max(1, Math.round(semDesenho.split(/\s+/).length / 200)),
+    busca: slug([meta.titulo, meta.resumo, meta.categoria, semDesenho, tags.join(' ')].join(' ')) };
 }).sort((a, b) => String(b.meta.data || '').localeCompare(String(a.meta.data || '')) || String(a.meta.titulo).localeCompare(String(b.meta.titulo)));
 const guiaPorId = Object.fromEntries(guias.map(g => [g.id, g]));
 

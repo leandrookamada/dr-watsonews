@@ -20,7 +20,7 @@ O "consenso multi-modelo" do Frank vira consenso entre subagentes Claude com pap
 - Headless/agendado: `claude -p "/elementar politica"`.
 - Radar darkweb: `/elementar darkweb`. Área com `Execução: só nuvem` no arquivo só roda em nuvem com `WATSON_NUVEM=1` (ver README, "Rodar em nuvem"); se a coleta recusar, não contorne buscando as fontes por outro meio.
 - Estudo aprofundado de um tema: `/estudo certificados SSL/TLS` ou `/estudo kerberos foco: ataque e defesa em AD` (pipeline em `.claude/commands/estudo.md`; revisão externa pelo Gemini via `agy`).
-- Guia para a área Baker Street: `/baker-street como organizar os agentes` grava um rascunho para revisão (`.claude/commands/baker-street.md`).
+- Guia para a área Baker Street: `/baker-street como organizar os agentes` grava um rascunho para revisão (`.claude/commands/baker-street.md`). Com `para: iniciantes`, texto e desenhos seguem a skill `explicar-simples`.
 - Ficha de ferramenta: `/ferramenta nmap`, `/ferramenta nmap foco: scripts NSE` ou `/ferramenta nmap base: <URL de um tutorial>` (pipeline em `.claude/commands/ferramenta.md`; escopo, regras e critérios em `areas/ferramentas.md`).
 
 O pipeline completo está em `.claude/commands/elementar.md`. Cada área é um arquivo em `areas/` com escopo, seções do briefing, checagens extras e fontes. Nova área = novo arquivo ali, no mesmo formato.
@@ -34,4 +34,4 @@ O pipeline completo está em `.claude/commands/elementar.md`. Cada área é um a
 - Na `ferramentas`: só alvo próprio ou autorizado, laboratório sempre local, instalação só da distribuição oficial e toda ficha com a parte de detecção e defesa. Regras completas em `areas/ferramentas.md`.
 - Baker Street são guias de quem faz o jornal, sem checagem nem veredito. Agente só grava ali com `rascunho: true`; quem publica é a pessoa. Nota em rascunho não entra no jornal.
 - Nunca inventar link, CVE, número ou citação. Sem evidência, o veredito é `NÃO VERIFICÁVEL`, não um palpite.
-- Durante uma execução, só escrever dentro de `<cofre>` e rodar `node scripts/coletar.mjs`, `node scripts/segunda-opiniao.mjs` e `node scripts/jornal.mjs`. No `/estudo`, também valem `agy` (só leitura) e ferramentas de laboratório dentro do scratchpad; no `/ferramenta`, a ferramenta estudada e o alvo local, também no scratchpad. Não alterar o resto do repositório.
+- Durante uma execução, só escrever dentro de `<cofre>` e rodar `node scripts/coletar.mjs`, `node scripts/segunda-opiniao.mjs` e `node scripts/jornal.mjs`. No `/estudo`, também valem `agy` (só leitura) e ferramentas de laboratório dentro do scratchpad; no `/baker-street`, `node .claude/skills/explicar-simples/scripts/desenhar.mjs`, com os roteiros no scratchpad; no `/ferramenta`, a ferramenta estudada e o alvo local, também no scratchpad. Não alterar o resto do repositório.
