@@ -1,0 +1,54 @@
+/* Tokens da marca. As cores são as mesmas de jornal/template.html; `node scripts/marca.mjs --check` acusa se um dos dois mudar sozinho. */
+:root {
+  /* Superfície e texto */
+  --papel: #f6f1e7; --cartao: #fbf8f1; --realce: #efe6d2;
+  --tinta: #1b1a17; --tinta-2: #55514a;
+  --regra: #1b1a17; --regra-2: #cfc6b4; --borda-controle: #857b69;
+  --destaque: #8c1d18;
+  --codigo: #1e1d1a; --codigo-tinta: #ece6d9;
+  /* Vereditos */
+  --v-confirmado: #1f6b3a; --v-provavel: #1d4f8a; --v-exagerado: #9a5200; --v-nao-verificavel: #646464; --v-bullshit: #a3161b;
+  /* Laboratório 221B */
+  --sinal: #1c6b34; --t-fundo: #11150f; --t-borda: #33382e; --t-tinta: #c9f5d0; --t-2: #83a58a; --t-sinal: #74f08a;
+
+  /* Fontes */
+  --titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+  --texto: "Source Serif 4", Georgia, serif;
+  --meta: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Espaço: base 4 */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 64px;
+
+  /* Traço, canto e alvo */
+  --traco-fino: 1px; --traco-selo: 1.5px; --traco-secao: 3px; --canto: 3px; --alvo: 44px;
+
+  /* Personagem: sempre múltiplo de 32 (ou de 16, na versão mini) */
+  --mascote-p: 32px; --mascote-m: 64px; --mascote-g: 96px; --mascote-gg: 160px;
+}
+:root[data-theme="dark"] {
+  --papel: #171614; --cartao: #1e1d1a; --realce: #26241f;
+  --tinta: #ece6d9; --tinta-2: #a9a396;
+  --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
+  --destaque: #e0645c;
+  --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
+  --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
+}
+/* Automático: o mesmo bloco escuro, quando o sistema pede e a pessoa não escolheu. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #171614; --cartao: #1e1d1a; --realce: #26241f;
+    --tinta: #ece6d9; --tinta-2: #a9a396;
+    --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
+    --destaque: #e0645c;
+    --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
+    --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
+  }
+}
+:root[data-lab]:not([data-theme="light"]) {
+  --papel: #0d0f0c; --cartao: #141812; --realce: #1a2118;
+  --tinta: #ece6d9; --tinta-2: #a5a393;
+  --regra: #ece6d9; --regra-2: #33382e; --borda-controle: #746e64;
+  --destaque: #74f08a; --sinal: #74f08a; --t-fundo: #060806;
+  --v-confirmado: #74f08a; --v-provavel: #6cc7f5; --v-exagerado: #f5b54a; --v-nao-verificavel: #a5a393; --v-bullshit: #ff7a6e;
+}
