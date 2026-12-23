@@ -1,0 +1,25 @@
+# Roda em todo pull request para a main. O teste está em scripts/validar-main.mjs.
+name: Validar main
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    name: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26 # a mesma do projeto na Vercel
+      - run: node scripts/validar-main.mjs

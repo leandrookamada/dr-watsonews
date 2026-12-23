@@ -5,7 +5,7 @@ O projeto tem três partes. A notícia (A) e o código (B) se encontram no site 
 | Parte | Situação |
 |---|---|
 | A. Notícia | Já existe |
-| B. Código | Proposta, ainda não criada |
+| B. Código | Criada: `.github/workflows/validar-main.yml` |
 | C. Site | Proposta, ainda não criada |
 
 ## A. Notícia
@@ -35,13 +35,16 @@ flowchart TD
   B1["Você ou a IA abre um PR"] --> B2["GitHub testa os scripts"]
   B2 --> B3["Monta o jornal com notas de exemplo"]
   B3 --> B4["Abre a página em um navegador"]
-  B4 --> B5{"Passou em tudo?"}
+  B4 --> B8["Confere se o merge derrubaria o site"]
+  B8 --> B5{"Passou em tudo?"}
   B5 -- "Não: corrige" --> B1
   B5 -- Sim --> B6["Você faz o merge na main"]
   B6 --> B7(["Vai para C"])
 ```
 
-Com erro, o merge fica bloqueado.
+Roda em todo pull request para a `main`. Com erro, a validação fica vermelha. Para o GitHub impedir o merge, a verificação `validar` precisa ser obrigatória nas regras da `main`.
+
+Para rodar na sua máquina: `node scripts/validar-main.mjs`.
 
 ## C. Site
 
@@ -56,9 +59,9 @@ flowchart TD
 
 O domínio só muda depois da conferência. Por isso um erro não derruba o site.
 
-## Por que o site quebra hoje
+## Por que o site quebrou
 
-A página pronta (`jornal/index.html`) e o cofre ficam fora do Git. A Vercel copia a `main`, não encontra a página e publica assim mesmo. O resultado é o erro 404.
+A página pronta (`jornal/index.html`) e o cofre ficam fora do Git. A Vercel copiava a `main`, não encontrava a página e publicava assim mesmo. O resultado é o erro 404. O deploy automático está desligado no `vercel.json`, e a validação não deixa religar enquanto a `main` não gerar um jornal com notícias.
 
 ## Falta decidir
 
