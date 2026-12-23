@@ -295,11 +295,13 @@ marca/              logo, personagens, cores e guia de UX/UI
 CLAUDE.md           as regras que os agentes seguem
 ```
 
-Antes de enviar uma mudança, rode as verificações:
+Antes de enviar uma mudança, rode a validação:
 
 ```bash
-for s in coletar segunda-opiniao jornal marca; do node scripts/$s.mjs --check || break; done
+node scripts/validar-main.mjs
 ```
+
+Ela testa os scripts, abre o jornal no Chrome com notas de exemplo e confere se o merge derrubaria o site. O GitHub roda a mesma validação em todo pull request para a `main`. O caminho completo está em [`docs/fluxograma.md`](docs/fluxograma.md).
 
 Para criar uma área do Jornal, copie um arquivo de `areas/`, troque escopo, seções e fontes, e rode `/elementar <nome>`.
 
