@@ -159,6 +159,28 @@ Baker Street é a área de guias do jornal: "como organizar os agentes", "como c
 
 Cada guia é uma nota em `<cofre>/baker-street/`. Escreva direto no Obsidian ou peça um rascunho com `/baker-street <tema>`. Depois rode `node scripts/jornal.mjs`.
 
+Todo guia serve a quem programa e a quem não programa. A skill `explicar-simples` cuida da linguagem e dos desenhos: fluxogramas e comparações saem de um roteiro em texto, transformado em SVG por um script. Ela também funciona sozinha, fora do jornal: `/explicar-simples o que é uma API`.
+
+#### Validação dos guias (`/validar-guia`)
+
+```text
+/validar-guia 2026-12-23-github-e-ia.md
+/validar-guia 2026-12-23-github-e-ia.md só relatório
+/validar-guia melhorar
+```
+
+Roda sozinha no fim do `/baker-street` e tem três partes:
+
+1. **Script** (`validar.mjs`, sem LLM): termo usado antes da explicação, desenho sem descrição, imagem que não existe, trecho longo demais, possível senha.
+2. **Dois leitores** que não conhecem as regras da skill. A Hudson não programa e responde a perguntas só com o que está no texto. O Moriarty é da área e procura fato errado e proteção que não protege.
+3. **Registro** em `<cofre>/validacoes/explicar-simples.md`: uma linha por problema, com tipo, gravidade e causa. Não entra no jornal.
+
+`/validar-guia melhorar` lê o registro. Problema que se repete em dois guias, ou que é grave, vira proposta de mudança na skill. A proposta é comparada com a versão atual em um texto novo, e a skill só muda com o seu ok.
+
+Os leitores são modelos fazendo um papel e não substituem gente. Se alguém ler um guia e se perder, anote no registro com `leitor` = `pessoa`.
+
+Imagens de um guia ficam em `<cofre>/baker-street/imagens/` e entram na nota como `![descrição](imagens/nome.png)`. O jornal embute a imagem no HTML.
+
 ```markdown
 ---
 titulo: Como criar um ambiente em nuvem
@@ -211,8 +233,10 @@ areas/                         uma área por arquivo: escopo, checagens extras, 
 .claude/commands/elementar.md  o pipeline (comando /elementar)
 .claude/commands/estudo.md     dossiê de estudo aprofundado (comando /estudo)
 .claude/commands/baker-street.md  rascunho de guia (comando /baker-street)
+.claude/commands/validar-guia.md  validação de guia e melhoria da skill (comando /validar-guia)
 .claude/commands/ferramenta.md ficha de ferramenta de hacking, uso white hat (comando /ferramenta)
-.claude/agents/                Lestrade, Watson, Mycroft
+.claude/skills/explicar-simples/  ensino para público misto, com fluxogramas (Node, sem dependências)
+.claude/agents/                Lestrade, Watson, Mycroft; Hudson e Moriarty nos guias
 .claude/settings.json          permissões do projeto
 scripts/coletar.mjs            coleta dos feeds (Node, sem dependências)
 scripts/segunda-opiniao.mjs    opinião externa via Gemini/Groq/Kimi (Node, sem dependências)

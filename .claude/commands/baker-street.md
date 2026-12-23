@@ -6,6 +6,7 @@ argument-hint: "<tema> [categoria: Agentes|Ambientes|Rotinas|outra]"
 Escreva o **rascunho** de um guia para a área Baker Street sobre: `$ARGUMENTS`
 
 - O texto antes de `categoria:` é o tema. Sem `categoria:`, escolha entre as que já existem em `<cofre>/baker-street/`; se nenhuma servir, use `Agentes`, `Ambientes` ou `Rotinas`.
+- Use a skill `explicar-simples` para o texto e os desenhos: um guia só, que serve a quem programa e a quem não programa. O resto deste arquivo continua valendo.
 - Se o tema vier vazio, pergunte qual é e pare.
 - Leia `CLAUDE.md` antes. `<cofre>` é o campo `cofre` de `config.local.json` (ou `cofre/` no projeto).
 
@@ -59,6 +60,10 @@ Escreva em português, direto, com frases curtas. Um passo, uma ação. Para cit
 
 **Nunca grave `rascunho: false`.** Publicar é decisão de quem revisa.
 
-## 3. Resposta final
+## 3. Validar
+
+Siga a parte 1 de `.claude/commands/validar-guia.md` com a nota que você gravou: script, dois leitores, correção e registro.
+
+## 4. Resposta final
 
 Responda com o caminho da nota, a lista dos `[CONFERIR]` que ficaram e como publicar: trocar `rascunho` para `false` e rodar `node scripts/jornal.mjs`. Nada mais.

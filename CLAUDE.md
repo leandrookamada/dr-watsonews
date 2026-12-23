@@ -11,6 +11,7 @@ O "consenso multi-modelo" do Frank vira consenso entre subagentes Claude com pap
 - **Lestrade** (`.claude/agents/lestrade.md`, Haiku): triagem rápida da coleta. Filtra, agrupa e marca o risco de cada história.
 - **Watson** (`.claude/agents/watson.md`, Sonnet): verificador. Vai atrás da fonte primária e de corroboração independente.
 - **Mycroft** (`.claude/agents/mycroft.md`, Sonnet): cético. Só entra em histórias de risco alto ou que o Watson não confirmou. Procura bullshit, hype e manipulação, sem ver o parecer do Watson.
+- **Hudson** e **Moriarty** (`.claude/agents/hudson.md` e `moriarty.md`, Sonnet): só nos guias da Baker Street. Uma lê sem saber programar; o outro procura erro técnico. Não conhecem as regras de escrita.
 - **Opinião externa** (`scripts/segunda-opiniao.mjs`, Gemini ou Groq, cota gratuita; Kimi pago como reserva): só em risco alto. Julga as evidências do Watson; nunca melhora o veredito.
 - **Você (sessão principal)**: orquestra, aplica o consenso e escreve o briefing.
 
@@ -20,7 +21,8 @@ O "consenso multi-modelo" do Frank vira consenso entre subagentes Claude com pap
 - Headless/agendado: `claude -p "/elementar politica"`.
 - Radar darkweb: `/elementar darkweb`. Área com `Execução: só nuvem` no arquivo só roda em nuvem com `WATSON_NUVEM=1` (ver README, "Rodar em nuvem"); se a coleta recusar, não contorne buscando as fontes por outro meio.
 - Estudo aprofundado de um tema: `/estudo certificados SSL/TLS` ou `/estudo kerberos foco: ataque e defesa em AD` (pipeline em `.claude/commands/estudo.md`; revisão externa pelo Gemini via `agy`).
-- Guia para a área Baker Street: `/baker-street como organizar os agentes` grava um rascunho para revisão (`.claude/commands/baker-street.md`).
+- Guia para a área Baker Street: `/baker-street como organizar os agentes` grava um rascunho para revisão (`.claude/commands/baker-street.md`). Texto e desenhos seguem a skill `explicar-simples`: um guia só, para quem programa e para quem não programa.
+- Validação de guia: `/validar-guia <nota>` (roda também no fim do `/baker-street`). `/validar-guia melhorar` propõe mudanças na skill `explicar-simples` a partir do registro em `<cofre>/validacoes/`; a skill só muda com o ok da pessoa.
 - Ficha de ferramenta: `/ferramenta nmap`, `/ferramenta nmap foco: scripts NSE` ou `/ferramenta nmap base: <URL de um tutorial>` (pipeline em `.claude/commands/ferramenta.md`; escopo, regras e critérios em `areas/ferramentas.md`).
 
 O pipeline completo está em `.claude/commands/elementar.md`. Cada área é um arquivo em `areas/` com escopo, seções do briefing, checagens extras e fontes. Nova área = novo arquivo ali, no mesmo formato.
@@ -34,4 +36,4 @@ O pipeline completo está em `.claude/commands/elementar.md`. Cada área é um a
 - Na `ferramentas`: só alvo próprio ou autorizado, laboratório sempre local, instalação só da distribuição oficial e toda ficha com a parte de detecção e defesa. Regras completas em `areas/ferramentas.md`.
 - Baker Street são guias de quem faz o jornal, sem checagem nem veredito. Agente só grava ali com `rascunho: true`; quem publica é a pessoa. Nota em rascunho não entra no jornal.
 - Nunca inventar link, CVE, número ou citação. Sem evidência, o veredito é `NÃO VERIFICÁVEL`, não um palpite.
-- Durante uma execução, só escrever dentro de `<cofre>` e rodar `node scripts/coletar.mjs`, `node scripts/segunda-opiniao.mjs` e `node scripts/jornal.mjs`. No `/estudo`, também valem `agy` (só leitura) e ferramentas de laboratório dentro do scratchpad; no `/ferramenta`, a ferramenta estudada e o alvo local, também no scratchpad. Não alterar o resto do repositório.
+- Durante uma execução, só escrever dentro de `<cofre>` e rodar `node scripts/coletar.mjs`, `node scripts/segunda-opiniao.mjs` e `node scripts/jornal.mjs`. No `/estudo`, também valem `agy` (só leitura) e ferramentas de laboratório dentro do scratchpad; no `/baker-street` e no `/validar-guia`, os scripts `desenhar.mjs` e `validar.mjs` de `.claude/skills/explicar-simples/scripts/`, com os roteiros no scratchpad; no `/ferramenta`, a ferramenta estudada e o alvo local, também no scratchpad. Não alterar o resto do repositório, salvo a skill `explicar-simples` no `/validar-guia melhorar`, depois do ok da pessoa.
