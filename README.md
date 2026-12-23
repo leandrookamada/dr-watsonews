@@ -61,6 +61,7 @@ Histórias de **risco baixo** (fonte primária, 2+ grupos independentes, sem fon
 | `politica` | Política do Brasil e internacional | Brasil, Internacional |
 | `ia` | IA acadêmica: modelos, arquiteturas, papers e infraestrutura | Modelos e lançamentos, Pesquisa e arquiteturas, Ferramentas e infraestrutura |
 | `darkweb` | Radar do submundo do cibercrime (sem checagem) | Ransomware e extorsão, Vazamentos e venda de acesso, Fóruns e mercados, Ferramentas e TTPs |
+| `ferramentas` | Estudo e avaliação de ferramentas de hacking, uso white hat (sob demanda, com `/ferramenta`) | Uma ficha por ferramenta, agrupada por categoria |
 
 A área `tech` também coleta do GitHub: advisories revisados do GitHub Advisory Database (critical e high), releases de segurança de projetos-chave (Node.js, OpenSSL, curl, Kubernetes), o GitHub Security Lab e repositórios novos de PoC de CVE (tratados só como sinal, nunca como prova de exploração).
 
@@ -152,6 +153,18 @@ Além do briefing diário, dá para pedir ao Claude Code uma pesquisa direcionad
 
 `/estudo <tema> [foco: <aplicação>]` gera material de estudo aprofundado, não notícia: Parte I explica como o assunto funciona (byte a byte quando dá, com laboratórios reais), Parte II aplica ao foco (padrão: cybersecurity ofensiva e defensiva) e Parte III traz labs, questões com resposta recolhível, flashcards e um mapa de estudo. Frentes de subagentes Claude escrevem em paralelo; o Watson checa as afirmações incertas; o Gemini (via CLI `agy`, do Antigravity) escreve um ementário independente e depois revisa os capítulos atrás de erros e lacunas, e cada apontamento é conferido em fonte primária antes de entrar. Sai em `<cofre>/dossies/AAAA-MM-DD-estudo-<slug>.md`, com os arquivos de laboratório (sem chaves privadas) em `<cofre>/dossies/anexos/`. Sem o `agy`, a revisão externa é pulada e registrada.
 
+### Ferramentas (`/ferramenta`)
+
+```text
+/ferramenta nmap
+/ferramenta nmap foco: scripts NSE
+/ferramenta burp suite base: https://exemplo.com/tutorial
+```
+
+Gera uma ficha por ferramenta, sempre para uso white hat: como funciona por dentro, instalação segura, tutorial em laboratório local, limites e falsos resultados, como detectar e se defender, avaliação em cinco critérios (eficácia, aprendizado, manutenção, segurança de uso, valor para a defesa) e uma recomendação: `ADOTAR`, `EXPERIMENTAR`, `SITUACIONAL` ou `EVITAR`. Com `base:`, parte de um tutorial seu e aponta o que nele está errado ou desatualizado.
+
+O Watson confere versão, licença, CVEs e comandos; o Mycroft procura hype nas alegações de eficácia. A ficha declara se o laboratório foi `real`, `parcial` ou `documental`, e saída não executada vai marcada como tal. Sai em `<cofre>/ferramentas/<slug>.md` e aparece na aba Ferramentas do jornal, o **Laboratório 221B**: uma edição noturna, com cara de terminal, em que a busca e os filtros são uma linha de comando (tecla `/` para buscar). Rodar de novo atualiza a mesma ficha. O gerador recusa ficha incompleta, inclusive sem a parte de defesa, e avisa se achar IP público, chave ou token no texto. Escopo, regras e critérios ficam em `areas/ferramentas.md`.
+
 ### Formato das notas
 
 Cada notícia em `<cofre>/noticias/AAAA-MM-DD-<slug>.md` tem frontmatter (`titulo`, `data`, `area`, `secao`, `veredito`, `confianca`, `contestado`, `checagem`, `tags`), um resumo só com o que foi verificado, "Por que importa", links de evidência e red flags. A nota de edição do dia, em `<cofre>/edicoes/`, traz os destaques, a lista por seção e a tabela de descartados.
@@ -163,6 +176,7 @@ CLAUDE.md                      regras do projeto
 areas/                         uma área por arquivo: escopo, checagens extras, feeds e nível
 .claude/commands/elementar.md  o pipeline (comando /elementar)
 .claude/commands/estudo.md     dossiê de estudo aprofundado (comando /estudo)
+.claude/commands/ferramenta.md ficha de ferramenta de hacking, uso white hat (comando /ferramenta)
 .claude/agents/                Lestrade, Watson, Mycroft
 .claude/settings.json          permissões do projeto
 scripts/coletar.mjs            coleta dos feeds (Node, sem dependências)
@@ -189,6 +203,8 @@ Todo conteúdo buscado na web (artigos, feeds, comentários) é tratado como **d
 As permissões em `.claude/settings.json` são restritas a leitura da web, leitura de arquivos, escrita no cofre e execução dos scripts do projeto. As chaves do Gemini, do Groq e do Kimi ficam só em variáveis de ambiente, nunca no repositório. Os agentes consultam o GitHub só pela API pública, via WebFetch e sem credenciais: nada do pipeline pode escrever na sua conta. Repositórios de PoC são lidos (README e descrição), nunca executados.
 
 Na área `darkweb`, ninguém acessa Tor, endereços `.onion`, Telegram de grupos criminosos, sites de paste nem links de download de vazamento ou de malware: só o que fontes públicas já publicaram. Nomes de vítimas ficam de fora, e indicadores são desarmados (`hxxp`, `[.]`).
+
+Na área `ferramentas`, a ferramenta estudada é executada, mas só vinda da distribuição oficial, dentro do scratchpad e contra alvo local. Malware, kits criminosos e PoC avulsa ficam fora do escopo, e as fichas não ensinam evasão nem uso contra terceiros. As permissões do projeto não liberam esses comandos de antemão: o Claude Code pede sua aprovação, e sem ela a ficha sai como `documental`.
 
 Durante uma execução, o pipeline só escreve dentro do cofre (e, pelos scripts, em `coleta/` e `jornal/`).
 
