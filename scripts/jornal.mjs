@@ -121,7 +121,26 @@ if (process.argv.includes('--check')) {
   const area = readFileSync(caminho('areas', 'ferramentas.md'), 'utf8'), comando = readFileSync(caminho('.claude', 'commands', 'ferramenta.md'), 'utf8');
   for (const c of [...CATEGORIAS, ...RECOMENDACOES]) assert.ok(area.includes('`' + c + '`'), `areas/ferramentas.md sem ${c}`);
   for (const s of SECOES) assert.ok(comando.replace(/\r\n/g, '\n').includes(`\n## ${s}\n`), `ferramenta.md sem a seção ${s}`);
-  for (const [, f] of readFileSync(caminho('jornal', 'template.html'), 'utf8').matchAll(/\{\{marca:([^}…]+)\}\}/g)) assert.ok(existsSync(caminho('marca', f)), `template cita marca/${f}, que não existe`);
+  const template = readFileSync(caminho('jornal', 'template.html'), 'utf8');
+  for (const [, f] of template.matchAll(/\{\{marca:([^}…]+)\}\}/g)) assert.ok(existsSync(caminho('marca', f)), `template cita marca/${f}, que não existe`);
+  // Menu: quatro áreas e só duas lupas, uma em cada ponta.
+  const areas = template.match(/<nav class="areas"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...areas.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['#/', '#/ferramentas', '#/baker-street', '#/grafos']);
+  assert.equal(template.match(/class="lupa"/g).length, 2);
+  // Grafo: as mesmas funções da página, tiradas do template.
+  const trecho = re => template.match(re)[0];
+  const { montarGrafo, layoutGrafo } = new Function(`${trecho(/^const nomeDoLink = .*$/m)}\n${trecho(/^function\* montarGrafo[\s\S]*?^}$/m)}\n${trecho(/^function\* layoutGrafo[\s\S]*?^}$/m)}\nreturn { montarGrafo, layoutGrafo };`)();
+  const ateOFim = g => { for (;;) { const r = g.next(); if (r.done) return r.value; } };
+  const g = ateOFim(montarGrafo([
+    { tipo: 'n', id: 'a', titulo: 'A', tags: ['x'], corpo: '[[b]] [[b|de novo]] [[a]] [[nada]] `[[c]]`\n```\n[[c]]\n```' },
+    { tipo: 'e', id: 'b', titulo: 'B', tags: ['x'], corpo: '[[noticias/a#Resumo]]' },
+    { tipo: 'g', id: 'c', titulo: 'C', tags: [], corpo: '' }]));
+  assert.deepEqual(g.nos.map(n => n.tipo + ':' + n.id), ['n:a', 'e:b', 'g:c', 'tag:x']);
+  assert.deepEqual(g.arestas, [[0, 1], [0, 3], [1, 3]]);
+  const { x, y } = ateOFim(layoutGrafo(4, g.arestas));
+  assert.ok([...x, ...y].every(Number.isFinite));
+  assert.ok(Math.hypot(x[0] - x[1], y[0] - y[1]) < Math.hypot(x[0] - x[2], y[0] - y[2]), 'ponto ligado tem de ficar mais perto que ponto solto');
+  assert.equal(ateOFim(layoutGrafo(0, [])).x.length, 0);
   console.log('parser ok');
   process.exit(0);
 }

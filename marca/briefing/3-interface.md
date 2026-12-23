@@ -19,6 +19,8 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 | Chegar à fonte primária | Dois toques a partir da capa |
 | Achar notícia antiga | Busca, assunto ou data, de qualquer tela |
 | Avaliar uma ferramenta | Recomendação visível no topo da ficha |
+| Trocar de área | Um clique ou `Ctrl + Alt + ↑/↓`, de qualquer tela |
+| Ver como as notas se ligam | Grafo que abre pronto e não trava |
 
 ## Restrições
 
@@ -43,6 +45,8 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 3. Contraste das bordas e do cinza de `NÃO VERIFICÁVEL`.
 4. Telas vazias e página não encontrada com o personagem.
 5. Impressão e contraste forçado.
+6. Quatro áreas no centro do cabeçalho, com uma lupa em cada ponta do bloco, e as seções do Jornal em um segundo nível.
+7. Grafos: tela de espera com progresso, desenho em canvas e uma lista equivalente para teclado e leitor de tela.
 
 ## Fora de escopo
 

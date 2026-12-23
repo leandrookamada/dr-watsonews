@@ -26,7 +26,7 @@ O Dr. Watsonews começou como um jornal com checagem de fatos. Hoje são três s
 | <picture><source media="(prefers-color-scheme: dark)" srcset="marca/logo/simbolo-escuro.svg"><img src="marca/logo/simbolo.svg" width="64" height="64" alt=""></picture><br>[**Laboratório 221B**](#laboratório-221b) | Vale usar esta ferramenta? | Nota por critério, e a ficha diz o que foi executado de verdade | `/ferramenta` |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="marca/personagem/pose-parado-escuro.svg"><img src="marca/personagem/pose-parado.svg" width="64" height="64" alt=""></picture><br>[**Baker Street**](#baker-street) | Como eu faço? | Uma pessoa revisa e publica. Não passa pela checagem | `/baker-street` |
 
-Os três saem juntos em **uma página HTML de um arquivo só**, com busca e modos claro e escuro. O conteúdo fica em um cofre do [Obsidian](https://obsidian.md), em notas de texto que são suas. Este repositório guarda o código e o método, não as notas.
+Os três saem juntos em **uma página HTML de um arquivo só**, com busca, modos claro e escuro e uma quarta área, **Grafos**, que desenha como as notas se ligam. O conteúdo fica em um cofre do [Obsidian](https://obsidian.md), em notas de texto que são suas. Este repositório guarda o código e o método, não as notas.
 
 **Manual completo de cada serviço:** [O Jornal](jornal/README.md) · [Laboratório 221B](laboratorio-221b/README.md) · [Baker Street](baker-street/README.md)
 
