@@ -35,9 +35,7 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 - Laboratório 221B como edição noturna.
 - Radar tracejado, para não parecer notícia checada.
 
-## O que mudar
-
-Está na tabela “O que falta no jornal atual”, no fim do guia. Ordem sugerida:
+## O que já foi aplicado
 
 1. Símbolo no cabeçalho e ícone na aba.
 2. Alvos de 44 px, campo de busca com letra de 16 px e texto mínimo de 12 px.

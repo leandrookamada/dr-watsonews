@@ -149,7 +149,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
 </header>
 
 <nav class="guia" aria-label="Partes do guia"><div>
-  <div class="links"><a href="#principios">Princípios</a><a href="#logo">Logo</a><a href="#personagem">Personagem</a><a href="#cores">Cores</a><a href="#fontes">Fontes</a><a href="#espaco">Espaço</a><a href="#modos">Modos</a><a href="#componentes">Componentes</a><a href="#telas">Telas</a><a href="#acesso">Acessibilidade</a><a href="#texto">Texto</a><a href="#pendencias">Pendências</a></div>
+  <div class="links"><a href="#principios">Princípios</a><a href="#logo">Logo</a><a href="#personagem">Personagem</a><a href="#cores">Cores</a><a href="#fontes">Fontes</a><a href="#espaco">Espaço</a><a href="#modos">Modos</a><a href="#componentes">Componentes</a><a href="#telas">Telas</a><a href="#acesso">Acessibilidade</a><a href="#texto">Texto</a><a href="#aplicacao">Aplicação</a></div>
   <div class="modos" role="group" aria-label="Ver o guia no modo"><button type="button" data-modo="light">Claro</button><button type="button" data-modo="dark">Escuro</button><button type="button" data-modo="lab">Noturno</button></div>
 </div></nav>
 
@@ -242,7 +242,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
     <div>{{par:personagem/investigando|160|Watson examina com a lupa}}<h4>Investigando</h4><p>{{duracao:investigando}}, uma volta na capa, contínua em vídeo.</p></div>
     <div>{{par:personagem/lendo|160|Watson lê o jornal e vira a página}}<h4>Lendo</h4><p>{{duracao:lendo}}, contínua. Espera de mais de 1 segundo.</p></div>
     <div>{{par:personagem/cumprimento|160|Watson tira o chapéu}}<h4>Cumprimento</h4><p>{{duracao:cumprimento}}, toca uma vez. Fim da edição.</p><button type="button" id="repetir">Repetir</button></div>
-    <div>{{par:personagem/corpo|160|Watson de corpo inteiro}}<h4>Corpo inteiro</h4><p>{{duracao:corpo}}, até duas voltas. Página não encontrada.</p></div>
+    <div>{{par:personagem/corpo|160|Watson de corpo inteiro}}<h4>Corpo inteiro</h4><p>{{duracao:corpo}}, para aos 4,5 s. Página não encontrada.</p></div>
   </div>
   <ul>
     <li>A animação troca de quadro sem transição. Nada de suavizar, girar ou deslizar entre pixels.</li>
@@ -272,7 +272,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
     <li>{{par:personagem/pose-nao-verificavel|128|Watson procurando com a lupa}}<br><span class="selo v4">NÃO VERIFICÁVEL</span><br>Ainda procurando.</li>
     <li>{{par:personagem/pose-bullshit|128|Watson bravo}}<br><span class="selo v5">BULLSHIT</span><br>Bravo, boca aberta.</li>
   </ul>
-  <p>As expressões servem para explicar a escala na página “Como checamos”. <strong>Não entram em notícia, manchete ou lista</strong>: uma careta ao lado de uma pessoa ou partido vira opinião, e o jornal só julga fatos.</p>
+  <p>As expressões servem para explicar a escala na página “Como checamos”, com 64 px. <strong>Não entram em notícia, manchete ou lista</strong>: uma careta ao lado de uma pessoa ou partido vira opinião, e o jornal só julga fatos.</p>
 
   <h3>Onde ele aparece e onde não</h3>
   <table class="stack">
@@ -312,7 +312,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
           <tr><th scope="row"><code>--tinta</code></th><td>Título e texto</td></tr>
           <tr><th scope="row"><code>--tinta-2</code></th><td>Linha fina, data e legenda</td></tr>
           <tr><th scope="row"><code>--regra</code>, <code>--regra-2</code></th><td>Fio forte de seção e fio leve entre itens</td></tr>
-          <tr><th scope="row"><code>--borda-controle</code></th><td>Borda de botão, campo e filtro. Token novo, contraste mínimo de 3</td></tr>
+          <tr><th scope="row"><code>--borda-controle</code></th><td>Borda de botão, campo e filtro. Contraste mínimo de 3</td></tr>
           <tr><th scope="row"><code>--destaque</code></th><td>Link ativo, chapéu da notícia, foco</td></tr>
           <tr><th scope="row"><code>--sinal</code>, <code>--t-*</code></th><td>Só no Laboratório 221B</td></tr>
         </tbody>
@@ -415,7 +415,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
 
 <section id="componentes">
   <h2>Componentes</h2>
-  <p>Medidas que valem para componente novo. Onde o jornal de hoje está diferente, a diferença está em <a href="#pendencias">Pendências</a>. O conteúdo dos exemplos é fictício.</p>
+  <p>São as medidas do jornal, e valem para componente novo. O conteúdo dos exemplos é fictício.</p>
 
   <div class="comp"><div><h3>Menu</h3><div class="menu"><span class="on">Hoje</span><span>Tech</span><span>Política</span><span>IA</span><span>Arquivo</span></div></div>
     <ul><li>44 px de altura por item, 18 px entre itens (13 px até 1359 px de tela)</li><li>Letra 600, 13 px, maiúsculas, espaço 0,08 em</li><li>Página atual: vinho, fio de 2 px embaixo e <code>aria-current="page"</code></li><li>No celular rola para o lado, com o fim esmaecido para mostrar que continua</li></ul></div>
@@ -494,11 +494,11 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
   <p>A meta é WCAG 2.2 nível AA. Antes de publicar uma tela nova, confira:</p>
   <ul>
     <li>Texto com contraste de 4,5 ou mais; borda de controle e gráfico com 3 ou mais, nos três modos.</li>
-    <li>Alvo de toque de 44 × 44 px. Link no meio do texto é exceção.</li>
+    <li>Alvo de toque de 44 px de altura em botão, campo, filtro, menu e aba. Etiqueta, legenda e link de lista podem ter 24 px. Link no meio do texto é exceção.</li>
     <li>Tudo funciona pelo teclado, com foco visível e o atalho “Pular para o conteúdo” em primeiro.</li>
     <li>A troca de tela leva o foco para o conteúdo e muda o título da aba do navegador.</li>
     <li>Personagem decorativo tem <code>alt=""</code>. Quando ele explica algo, o <code>alt</code> diz o quê.</li>
-    <li>Nada se move sozinho por mais de 5 segundos. Na capa, a animação dá uma volta ({{duracao:investigando}}) e a página troca a imagem por <code>logo/simbolo.svg</code>. Ela recomeça com o mouse em cima. A de espera é exceção, porque termina com a espera.</li>
+    <li>Nada se move sozinho por mais de 5 segundos. Na capa, a animação ({{duracao:investigando}}) para aos 4,3 s, com a lupa no olho, quando o quadro é igual a <code>logo/simbolo.svg</code>. Ela toca na primeira visita à capa e recomeça com o mouse em cima. A de espera é exceção, porque termina com a espera.</li>
     <li>Com zoom de 200% e tela de 320 px, a página não rola para o lado.</li>
   </ul>
 </section>
@@ -520,25 +520,18 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
   <p>Vereditos em maiúsculas no selo e em minúsculas na legenda. Datas como 05/01/2026 ou “Segunda-feira, 5 de janeiro de 2026”. Decimal com vírgula.</p>
 </section>
 
-<section id="pendencias">
-  <h2>O que falta no jornal atual</h2>
-  <p>Medido em <code>jornal/template.html</code>, em telas de 1440 e 390 px. Nada disto foi alterado ainda.</p>
+<section id="aplicacao">
+  <h2>Aplicação no jornal</h2>
+  <p>O jornal segue este guia. A arte entra embutida no HTML por <code>node scripts/jornal.mjs</code>, que troca cada <code>{&#123;marca:arquivo}}</code> do template pelo desenho, e o jornal continua sendo um arquivo só.</p>
   <table class="stack">
-    <thead><tr><th>Item</th><th>Hoje</th><th>Meta</th><th>Motivo</th></tr></thead>
+    <thead><tr><th>Para</th><th>No template, use</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Símbolo e ícone da aba</th><td>Não existem</td><td>Seção Logo</td><td>Identidade</td></tr>
-      <tr><th scope="row">Botão de modo</th><td>32 px de altura</td><td>44 px</td><td>Toque</td></tr>
-      <tr><th scope="row">Filtros</th><td>36 px (44 em Baker Street)</td><td>44 px</td><td>Toque</td></tr>
-      <tr><th scope="row">Itens do menu e abas</th><td>40 e 42 px</td><td>44 px</td><td>Toque</td></tr>
-      <tr><th scope="row">Campo de busca</th><td>35 px, letra de 15 px</td><td>44 px, letra de 16 px</td><td>Toque e zoom automático no iPhone</td></tr>
-      <tr><th scope="row">Chapéu, selo e veredito da lista</th><td>11, 11 e 10 px</td><td>12 px</td><td>Leitura</td></tr>
-      <tr><th scope="row">Borda de botão e campo</th><td><code>--regra-2</code>, contraste 1,5</td><td><code>--borda-controle</code>, 3 ou mais</td><td>Contraste</td></tr>
-      <tr><th scope="row">Cinza de não verificável, no claro</th><td><code>#6b6b6b</code>, 4,3 sobre realce</td><td><code>#646464</code>, 4,8</td><td>Contraste</td></tr>
-      <tr><th scope="row">Impressão</th><td>Sem estilo próprio</td><td>Seção Modos</td><td>Uso</td></tr>
-      <tr><th scope="row">Contraste forçado</th><td>Barra de vereditos perde as cores</td><td><code>forced-color-adjust: none</code></td><td>Acessibilidade</td></tr>
-      <tr><th scope="row">Página não encontrada e listas vazias</th><td>Só texto em itálico</td><td>Seção Componentes, estados</td><td>Orientação</td></tr>
+      <tr><th scope="row">Mostrar o personagem</th><td><code>boneco('pose-parado', 96)</code>. Já traz as versões clara e escura</td></tr>
+      <tr><th scope="row">Animar</th><td><code>animarBoneco(elemento)</code>. Para sozinho e respeita movimento reduzido</td></tr>
+      <tr><th scope="row">Tela vazia</th><td><code>vazio('Nenhum dossiê ainda.')</code></td></tr>
     </tbody>
   </table>
+  <p>Ainda não existem: imagem de compartilhamento de 1200 × 630 px e os personagens de Lestrade e Mycroft.</p>
 </section>
 </main>
 <footer>Gerado por <code>node scripts/marca.mjs</code> a partir de <code>marca/guia.template.html</code>, <code>marca/tokens.css</code> e <code>marca/sprites.mjs</code>.</footer>

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Watsonews</title>
 <meta name="description" content="Briefing diário com checagem de fatos: tecnologia, cybersecurity, política e IA.">
+<link rel="icon" href="{{marca:icones/favicon.ico}}" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{marca:icones/favicon.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{marca:icones/apple-touch-180.png}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -12,22 +15,22 @@
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <style>
 :root {
-  --papel: #f6f1e7; --tinta: #1b1a17; --tinta-2: #55514a; --regra: #1b1a17; --regra-2: #cfc6b4;
+  --papel: #f6f1e7; --tinta: #1b1a17; --tinta-2: #55514a; --regra: #1b1a17; --regra-2: #cfc6b4; --borda-controle: #857b69;
   --destaque: #8c1d18; --cartao: #fbf8f1; --realce: #efe6d2; --codigo: #1e1d1a; --codigo-tinta: #ece6d9;
-  --v-confirmado: #1f6b3a; --v-provavel: #1d4f8a; --v-exagerado: #9a5200; --v-nao-verificavel: #6b6b6b; --v-bullshit: #a3161b;
+  --v-confirmado: #1f6b3a; --v-provavel: #1d4f8a; --v-exagerado: #9a5200; --v-nao-verificavel: #646464; --v-bullshit: #a3161b;
   --titulo: "Playfair Display", Georgia, "Times New Roman", serif;
   --texto: "Source Serif 4", Georgia, serif;
   --meta: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833;
+    --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
     --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
     --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
   }
 }
 :root[data-theme="dark"] {
-  --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833;
+  --papel: #171614; --tinta: #ece6d9; --tinta-2: #a9a396; --regra: #ece6d9; --regra-2: #3b3833; --borda-controle: #746e64;
   --destaque: #e0645c; --cartao: #1e1d1a; --realce: #26241f; --codigo: #0d0c0b; --codigo-tinta: #ece6d9;
   --v-confirmado: #5cc382; --v-provavel: #6aa6ea; --v-exagerado: #f0a345; --v-nao-verificavel: #a0a0a0; --v-bullshit: #f06a6e;
 }
@@ -45,20 +48,29 @@ a { color: inherit; }
 /* Cabeçalho */
 .faixa { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; font: 12px var(--meta); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); padding: 8px 0 6px; border-bottom: 1px solid var(--regra-2); }
 .logo { text-align: center; padding: 18px 0 4px; }
-.logo a { text-decoration: none; font: 900 clamp(40px, 8vw, 84px)/1 var(--titulo); letter-spacing: -.01em; }
+.logo a { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; font: 900 clamp(40px, 8vw, 84px)/1 var(--titulo); letter-spacing: -.01em; }
+/* Personagem: tamanho sempre múltiplo de 32 (marca/guia-ux-ui.html) */
+.boneco { display: inline-block; flex: none; line-height: 0; }
+.boneco img, .so-impressao { image-rendering: pixelated; }
+.logo .boneco img { width: 96px; height: 96px; }
+.so-escuro, .so-impressao { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .so-escuro { display: inline; } :root:not([data-theme="light"]) .so-claro { display: none; } }
+:root[data-theme="dark"] .so-escuro, :root[data-lab]:not([data-theme="light"]) .so-escuro { display: inline; }
+:root[data-theme="dark"] .so-claro, :root[data-lab]:not([data-theme="light"]) .so-claro { display: none; }
 .lema { text-align: center; font-style: italic; color: var(--tinta-2); margin: 6px 0 14px; }
 body.interna .logo { padding: 12px 0 8px; }
-body.interna .logo a { font-size: clamp(30px, 5vw, 44px); }
+body.interna .logo a { flex-direction: row; font-size: clamp(30px, 5vw, 44px); }
+body.interna .logo .boneco img { width: 64px; height: 64px; }
 body.interna .lema { display: none; }
 nav { border-top: 3px double var(--regra); border-bottom: 1px solid var(--regra); display: flex; align-items: center; gap: 0 18px; padding: 0; font: 600 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; }
 nav .links { display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; }
 nav .links::-webkit-scrollbar { display: none; }
-nav a { text-decoration: none; padding: 12px 0 10px; white-space: nowrap; border-bottom: 2px solid transparent; }
+nav a { text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 2px 0 0; white-space: nowrap; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--destaque); }
 nav a[aria-current="page"] { color: var(--destaque); border-bottom-color: var(--destaque); }
-nav form { margin-left: auto; padding: 6px 0; }
-nav input { font: 15px var(--meta); padding: 7px 10px; border: 1px solid var(--regra-2); background: var(--cartao); color: var(--tinta); border-radius: 3px; width: 220px; }
-#tema { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--regra-2); color: var(--tinta); font: 12px var(--meta); letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 3px; cursor: pointer; min-height: 32px; }
+nav form { margin-left: auto; padding: 4px 0; }
+nav input { font: 16px var(--meta); height: 44px; padding: 0 12px; border: 1px solid var(--borda-controle); background: var(--cartao); color: var(--tinta); border-radius: 3px; width: 220px; }
+#tema { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--borda-controle); color: var(--tinta); font: 12px var(--meta); letter-spacing: .04em; text-transform: uppercase; padding: 0 12px; border-radius: 3px; cursor: pointer; min-height: 44px; }
 #tema:hover { border-color: var(--tinta); }
 
 /* Títulos de seção */
@@ -77,14 +89,14 @@ h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6
 .barra .b-confirmado { background: var(--v-confirmado); } .barra .b-provavel { background: var(--v-provavel); }
 .barra .b-exagerado { background: var(--v-exagerado); } .barra .b-nao-verificavel { background: var(--v-nao-verificavel); } .barra .b-bullshit { background: var(--v-bullshit); }
 .legenda { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font: 12px var(--meta); color: var(--tinta-2); }
-.legenda a { text-decoration: none; }
+.legenda a { text-decoration: none; padding: 5px 0; }
 .legenda a:hover { text-decoration: underline; }
 .legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 1px; margin-right: 5px; vertical-align: baseline; }
 
 /* Em 1 minuto */
 .minuto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin: 18px 0 8px; }
 .minuto details { border-top: 3px solid var(--regra); padding-top: 4px; }
-.minuto summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; }
+.minuto summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 13px 0; font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .1em; }
 .minuto summary::-webkit-details-marker { display: none; }
 .minuto summary::after { content: "+"; font-weight: 400; color: var(--tinta-2); }
 .minuto details[open] summary::after { content: "–"; }
@@ -120,7 +132,7 @@ h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6
 .manchetes li { break-inside: avoid; padding: 7px 0; border-bottom: 1px dotted var(--regra-2); font-size: 15.5px; line-height: 1.35; }
 .manchetes a { text-decoration: none; }
 .manchetes a:hover { text-decoration: underline; }
-.ponto { display: inline-block; font: 700 10px var(--meta); letter-spacing: .06em; margin-right: 6px; vertical-align: 1px; }
+.ponto { display: inline-block; font: 700 12px var(--meta); letter-spacing: .06em; margin-right: 6px; vertical-align: 1px; }
 
 /* Lateral */
 .lateral section { margin-bottom: 28px; }
@@ -129,7 +141,7 @@ h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6
 .lateral .lista-simples a { text-decoration: none; }
 .lateral .lista-simples a:hover { text-decoration: underline; }
 .radar { border: 1.5px dashed var(--tinta-2); padding: 12px 14px; background: var(--cartao); }
-.radar .etiqueta { display: inline-block; font: 700 11px var(--meta); letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; background: var(--tinta); color: var(--papel); margin-bottom: 6px; }
+.radar .etiqueta { display: inline-block; font: 700 12px var(--meta); letter-spacing: .1em; text-transform: uppercase; padding: 3px 7px; background: var(--tinta); color: var(--papel); margin-bottom: 6px; }
 .radar h3 { font: 700 20px var(--titulo); margin: 2px 0 4px; }
 .radar ul { padding-left: 18px; margin: 6px 0 8px; font-size: 15px; }
 .legenda-selos { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
@@ -140,27 +152,27 @@ h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6
 .cartao h3 a, .manchete h3 a { text-decoration: none; }
 .cartao h3 a:hover, .manchete h3 a:hover { text-decoration: underline; }
 .cartao p { margin: 0 0 10px; font-size: 16px; color: var(--tinta-2); }
-.chapeu { font: 700 11px var(--meta); text-transform: uppercase; letter-spacing: .12em; color: var(--destaque); }
+.chapeu { font: 700 12px var(--meta); text-transform: uppercase; letter-spacing: .12em; color: var(--destaque); }
 .rodape-cartao { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font: 12.5px var(--meta); color: var(--tinta-2); }
-.selo { font: 700 11px var(--meta); letter-spacing: .06em; padding: 3px 7px; border: 1.5px solid currentColor; border-radius: 2px; white-space: nowrap; text-decoration: none; }
+.selo { font: 700 12px var(--meta); letter-spacing: .06em; padding: 4px 8px; border: 1.5px solid currentColor; border-radius: 2px; white-space: nowrap; text-decoration: none; }
 a.selo:hover { background: var(--realce); }
 .v-confirmado { color: var(--v-confirmado); } .v-provavel { color: var(--v-provavel); } .v-exagerado { color: var(--v-exagerado); }
 .v-nao-verificavel { color: var(--v-nao-verificavel); } .v-bullshit { color: var(--v-bullshit); }
-.tag { font: 12.5px var(--meta); text-decoration: none; color: var(--tinta-2); padding: 3px 0; }
+.tag { font: 12.5px var(--meta); text-decoration: none; color: var(--tinta-2); padding: 5px 0; }
 .tag:hover { color: var(--destaque); text-decoration: underline; }
 
 /* Listas */
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
-.filtros a { font: 600 13px var(--meta); text-decoration: none; padding: 7px 12px; border: 1px solid var(--regra-2); border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; }
+.filtros a { font: 600 13px var(--meta); text-decoration: none; padding: 7px 16px; border: 1px solid var(--borda-controle); border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
 .filtros a:hover { border-color: var(--tinta); }
 .filtros a[aria-current="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .dia-titulo { font: 700 13px var(--meta); text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-2); margin: 26px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--regra); }
 .lista { max-width: 780px; }
 .lista .cartao { border-bottom: 1px solid var(--regra-2); padding: 14px 0; }
-.mais { display: block; margin: 20px 0; font: 600 14px var(--meta); padding: 10px 18px; background: none; border: 1px solid var(--tinta); color: var(--tinta); border-radius: 3px; cursor: pointer; }
+.mais { display: block; margin: 20px 0; font: 600 14px var(--meta); min-height: 44px; padding: 0 16px; background: none; border: 1px solid var(--tinta); color: var(--tinta); border-radius: 3px; cursor: pointer; }
 .mais:hover { background: var(--realce); }
 .nuvem { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.nuvem a { text-decoration: none; font: 14px var(--meta); padding: 3px 0; }
+.nuvem a { text-decoration: none; font: 14px var(--meta); padding: 5px 0; }
 .nuvem a:hover { color: var(--destaque); }
 .nuvem a small { color: var(--tinta-2); }
 
@@ -170,9 +182,9 @@ article.materia { max-width: 740px; margin: 26px auto 0; }
 .trilha a { color: var(--tinta-2); }
 article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin: 8px 0 12px; }
 .meta-materia { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font: 13px var(--meta); color: var(--tinta-2); padding: 10px 0; border-top: 1px solid var(--regra); border-bottom: 1px solid var(--regra-2); margin-bottom: 18px; }
-.meta-materia button { font: 600 13px var(--meta); background: none; border: 0; padding: 4px 0; color: var(--destaque); cursor: pointer; text-decoration: underline; }
+.meta-materia button { font: 600 13px var(--meta); background: none; border: 0; min-height: 44px; padding: 0; color: var(--destaque); cursor: pointer; text-decoration: underline; }
 .veredito-box { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; border: 1.5px solid currentColor; border-left-width: 6px; padding: 12px 16px; margin: 0 0 22px; background: var(--cartao); }
-.veredito-box .vb-rotulo { font: 700 11px var(--meta); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.veredito-box .vb-rotulo { font: 700 12px var(--meta); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
 .veredito-box .vb-veredito { font: 900 22px/1.1 var(--titulo); }
 .veredito-box .vb-conf { font: 13px var(--meta); color: var(--tinta); }
 .veredito-box .vb-conf .medidor { display: inline-block; vertical-align: middle; width: 120px; height: 8px; background: var(--regra-2); border-radius: 2px; overflow: hidden; margin: 0 8px; }
@@ -213,7 +225,7 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .abas-area > h2 { font: 900 28px/1.1 var(--titulo); margin: 0 0 4px; border-top: 3px double var(--regra); padding-top: 18px; }
 .ab-lista { display: flex; gap: 4px; border-bottom: 2px solid var(--regra); overflow-x: auto; scrollbar-width: none; margin-top: 12px; }
 .ab-lista::-webkit-scrollbar { display: none; }
-.ab-lista button { font: 700 14px var(--meta); letter-spacing: .04em; text-transform: uppercase; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--tinta-2); padding: 12px 16px 10px; cursor: pointer; white-space: nowrap; margin-bottom: -2px; }
+.ab-lista button { font: 700 14px var(--meta); letter-spacing: .04em; text-transform: uppercase; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--tinta-2); min-height: 44px; padding: 3px 16px 0; cursor: pointer; white-space: nowrap; margin-bottom: -2px; }
 .ab-lista button:hover { color: var(--tinta); }
 .ab-lista button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--destaque); }
 .ab-lista button small { font-weight: 400; color: var(--tinta-2); margin-left: 4px; }
@@ -234,7 +246,6 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .bs-topo h1.pagina { font-size: clamp(36px, 5vw, 56px); }
 .bs-topo > div:first-child { flex: 1 1 480px; max-width: 680px; }
 .bs-topo p { margin: 0; font-size: 19px; line-height: 1.45; color: var(--tinta-2); }
-.bs-topo .filtros a { min-height: 44px; padding: 7px 16px; }
 .bs-destaque { border-top: 3px solid var(--regra); display: flex; flex-wrap: wrap; gap: 24px 56px; padding: 24px 0 30px; }
 .bs-destaque > div:first-child { flex: 1.25 1 420px; min-width: 0; }
 .bs-destaque h2 { font: 900 clamp(32px, 4.2vw, 54px)/1.06 var(--titulo); margin: 8px 0 14px; text-wrap: balance; overflow-wrap: break-word; }
@@ -279,7 +290,11 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .g-continue a { text-decoration: none; font: 700 19px/1.3 var(--titulo); }
 .g-continue a:hover { text-decoration: underline; }
 
-.vazio { padding: 40px 0; color: var(--tinta-2); font-style: italic; }
+.vazio { display: flex; align-items: center; gap: 20px; padding: 40px 0; color: var(--tinta-2); }
+.vazio p { margin: 0; }
+.fim { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 40px 0 0; color: var(--tinta-2); }
+.fim p { margin: 0; }
+.metodo .escala dt { display: flex; align-items: center; gap: 14px; }
 .metodo dt { font: 700 15px var(--meta); margin-top: 14px; }
 .metodo dd { margin: 4px 0 0 0; }
 footer { margin-top: 40px; border-top: 1px solid var(--regra-2); padding-top: 10px; font: 12px var(--meta); color: var(--tinta-2); text-align: center; }
@@ -335,6 +350,8 @@ footer a { color: var(--tinta-2); }
   .relacionadas { grid-template-columns: 1fr; }
   .veredito-box { grid-template-columns: 1fr; }
   .faixa .contagem { display: none; }
+  .logo .boneco img { width: 64px; height: 64px; }
+  body.interna .logo .boneco img { width: 32px; height: 32px; }
   nav .links { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
 }
 /* ---------- Laboratório 221B (Ferramentas): a edição noturna do jornal ----------
@@ -343,7 +360,7 @@ footer a { color: var(--tinta-2); }
 :root[data-lab] { --meta: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
 :root[data-lab]:not([data-theme="light"]) {
   color-scheme: dark;
-  --papel: #0d0f0c; --tinta: #ece6d9; --tinta-2: #a5a393; --regra: #ece6d9; --regra-2: #33382e;
+  --papel: #0d0f0c; --tinta: #ece6d9; --tinta-2: #a5a393; --regra: #ece6d9; --regra-2: #33382e; --borda-controle: #746e64;
   --destaque: #74f08a; --cartao: #141812; --realce: #1a2118; --sinal: #74f08a; --t-fundo: #060806;
   --v-confirmado: #74f08a; --v-provavel: #6cc7f5; --v-exagerado: #f5b54a; --v-nao-verificavel: #a5a393; --v-bullshit: #ff7a6e;
 }
@@ -364,7 +381,7 @@ footer a { color: var(--tinta-2); }
 .lab-linha input { flex: 1 1 200px; min-width: 0; font: inherit; background: none; border: 0; outline: 0; padding: 8px 0; color: var(--t-tinta); caret-color: var(--t-sinal); }
 .lab-linha input::placeholder { color: var(--t-2); opacity: 1; }
 .lab-linha input::-webkit-search-cancel-button { filter: invert(1) grayscale(1); }
-.lab-linha button, .lab-linha select { font: inherit; background: none; border: 0; padding: 7px 8px; min-height: 38px; max-width: 100%; cursor: pointer; border-radius: 2px; color: var(--t-tinta); }
+.lab-linha button, .lab-linha select { font: inherit; background: none; border: 0; padding: 7px 8px; min-height: 44px; max-width: 100%; cursor: pointer; border-radius: 2px; color: var(--t-tinta); }
 .lab-linha option { background: #060806; color: #c9f5d0; }
 .lab-linha button:hover, .lab-linha select:hover { background: #1d271e; }
 .lab-linha button[aria-pressed="true"] { background: var(--t-sinal); color: #060806; font-weight: 600; }
@@ -414,8 +431,8 @@ footer a { color: var(--tinta-2); }
 .lab .corpo h3 { font: 700 22px/1.25 var(--titulo); margin: 30px 0 8px; }
 .lab .corpo code { font-family: var(--meta); background: var(--realce); }
 .lab-bloco { margin: 18px 0; overflow: hidden; }
-.lab-bloco div { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #25301f; padding: 2px 6px 2px 16px; font-size: 13px; color: var(--t-2); }
-.lab-bloco button { font: inherit; background: none; border: 0; color: var(--t-sinal); cursor: pointer; padding: 7px 10px; }
+.lab-bloco div { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #25301f; padding: 0 6px 0 16px; font-size: 13px; color: var(--t-2); }
+.lab-bloco button { font: inherit; background: none; border: 0; color: var(--t-sinal); cursor: pointer; min-height: 44px; padding: 0 10px; }
 .lab-bloco button:hover { text-decoration: underline; }
 .lab .corpo .lab-bloco pre { margin: 0; padding: 14px 16px; background: none; font: 14.5px/1.6 var(--meta); }
 .lab .corpo .lab-bloco code { background: none; padding: 0; font: inherit; }
@@ -426,6 +443,29 @@ footer a { color: var(--tinta-2); }
   .carimbao { justify-self: start; margin: 8px 0 0 6px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* Contraste forçado: a cor é o dado nestes elementos, então ela fica. */
+@media (forced-colors: active) { .barra span, .legenda i, .medidor span, .carimbao span { forced-color-adjust: none; }
+  nav a:not([aria-current]), .ab-lista button[aria-selected="false"] { border-bottom-color: Canvas; } }
+@media print {
+  :root { color-scheme: light !important;
+    --papel: #fff !important; --cartao: #fff !important; --realce: #fff !important; --tinta: #000 !important; --tinta-2: #444 !important; --regra: #000 !important; --regra-2: #bbb !important;
+    --destaque: #8c1d18 !important; --sinal: #1c6b34 !important; --codigo: #fff !important; --codigo-tinta: #000 !important; --t-fundo: #fff !important; --t-borda: #bbb !important; --t-tinta: #000 !important; --t-2: #444 !important; --t-sinal: #1c6b34 !important;
+    --v-confirmado: #1f6b3a !important; --v-provavel: #1d4f8a !important; --v-exagerado: #9a5200 !important; --v-nao-verificavel: #646464 !important; --v-bullshit: #a3161b !important; }
+  body { font-size: 11pt; }
+  .folha { max-width: none; padding: 0; }
+  .pular, #tema, nav, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .lab-cmd, [data-ir], [data-copiar] { display: none !important; }
+  .so-impressao { display: inline; }
+  .capa, article.materia-wrap, article.dossie-wrap { display: block; max-width: none; }
+  article.materia, .materia-wrap .m-corpo, .dossie-wrap .corpo { max-width: none; }
+  .principal { border: 0; padding: 0; }
+  .logo a { font-size: 34pt; }
+  .cartao, .veredito-box, .ressalvas, .evidencias li { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .barra span, .legenda i, .medidor span, .carimbao span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .evidencias a[href^="http"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
+  .evidencias .dominio { display: none; }
+  .corpo pre, .lab .corpo .lab-bloco pre { white-space: pre-wrap; }
+}
 </style>
 </head>
 <body>
@@ -433,7 +473,7 @@ footer a { color: var(--tinta-2); }
 <div class="folha">
   <div class="faixa"><span id="data-edicao"></span><span id="contagem" class="contagem"></span>
     <button id="tema" type="button"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span id="tema-rotulo">Tema</span></button></div>
-  <header class="logo"><a href="#/">Dr. Watsonews</a></header>
+  <header class="logo"><a href="#/"><span id="simbolo"></span><img class="so-impressao" src="{{marca:logo/simbolo-mono.svg}}" width="64" height="64" alt=""><span>Dr. Watsonews</span></a></header>
   <p class="lema">Elementar, meu caro leitor: só o que sobreviveu à checagem.</p>
   <nav aria-label="Seções">
     <div class="links" id="menu">
@@ -493,6 +533,42 @@ const lnk = {
   n: id => '#/n/' + encodeURIComponent(id), e: id => '#/e/' + encodeURIComponent(id), d: id => '#/d/' + encodeURIComponent(id),
   g: id => '#/g/' + encodeURIComponent(id), f: id => '#/f/' + encodeURIComponent(id), tag: t => '#/tag/' + encodeURIComponent(t), data: d => '#/data/' + encodeURIComponent(d), veredito: v => '#/veredito/' + slug(v),
 };
+
+// ---------- Personagem ----------
+// Cada desenho em [claro, escuro]; scripts/jornal.mjs troca {{marca:…}} pelo arquivo embutido.
+const ARTE = {
+  'simbolo': ['{{marca:logo/simbolo.svg}}', '{{marca:logo/simbolo-escuro.svg}}'],
+  'investigando': ['{{marca:personagem/investigando.svg}}', '{{marca:personagem/investigando-escuro.svg}}'],
+  'corpo': ['{{marca:personagem/corpo.svg}}', '{{marca:personagem/corpo-escuro.svg}}'],
+  'pose-corpo': ['{{marca:personagem/pose-corpo.svg}}', '{{marca:personagem/pose-corpo-escuro.svg}}'],
+  'cumprimento': ['{{marca:personagem/cumprimento.svg}}', '{{marca:personagem/cumprimento-escuro.svg}}'],
+  'pose-parado': ['{{marca:personagem/pose-parado.svg}}', '{{marca:personagem/pose-parado-escuro.svg}}'],
+  'pose-confirmado': ['{{marca:personagem/pose-confirmado.svg}}', '{{marca:personagem/pose-confirmado-escuro.svg}}'],
+  'pose-provavel': ['{{marca:personagem/pose-provavel.svg}}', '{{marca:personagem/pose-provavel-escuro.svg}}'],
+  'pose-exagerado': ['{{marca:personagem/pose-exagerado.svg}}', '{{marca:personagem/pose-exagerado-escuro.svg}}'],
+  'pose-nao-verificavel': ['{{marca:personagem/pose-nao-verificavel.svg}}', '{{marca:personagem/pose-nao-verificavel-escuro.svg}}'],
+  'pose-bullshit': ['{{marca:personagem/pose-bullshit.svg}}', '{{marca:personagem/pose-bullshit-escuro.svg}}'],
+};
+// Quadro parado de cada animação e quando parar, num ponto em que os dois são iguais. Nada se move por mais de 5 s.
+const ANIMADA = { investigando: ['simbolo', 4300], corpo: ['pose-corpo', 4500], cumprimento: ['pose-parado', 2700] };
+function boneco(nome, largura, alt = '') {
+  const [parado] = ANIMADA[nome] || [nome];
+  const altura = nome === 'corpo' ? largura * 1.5 : largura;
+  return `<span class="boneco" data-boneco="${nome}">${['claro', 'escuro'].map((t, i) => `<img class="so-${t}" src="${ARTE[parado][i]}" width="${largura}" height="${altura}" alt="${alt}">`).join('')}</span>`;
+}
+let volta = 0;
+function pararBoneco(el) {
+  clearTimeout(el.relogio);
+  el.relogio = 0;
+  el.querySelectorAll('img').forEach((img, i) => { img.src = ARTE[ANIMADA[el.dataset.boneco][0]][i]; });
+}
+function animarBoneco(el) {
+  if (!el || el.relogio || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  volta++; // endereço novo faz a animação recomeçar do primeiro quadro
+  el.querySelectorAll('img').forEach((img, i) => { img.src = ARTE[el.dataset.boneco][i] + '#' + volta; });
+  el.relogio = setTimeout(() => pararBoneco(el), ANIMADA[el.dataset.boneco][1]);
+}
+const vazio = (html, nome = 'pose-parado', largura = 96) => `<div class="vazio">${boneco(nome, largura)}<p>${html}</p></div>`;
 
 // ---------- Dados ----------
 const limparCorpo = c => c.replace(/\r\n/g, '\n').replace(/^Edição:.*$/m, '').trim();
@@ -679,11 +755,11 @@ const cartaoFerramenta = f => `<div class="cartao">
     ${f.meta.resumo ? `<p>${esc(f.meta.resumo)}</p>` : ''}
     <div class="rodape-cartao">${seloFerramenta(f)}${f.meta.versao ? `<span>v${esc(f.meta.versao)}</span>` : ''}<span>${esc(dataBR(f.meta.data))}</span>${chipsTags(f, 3)}</div></div>`;
 // Fichas que casam com a busca ou a tag, acima da lista de notícias.
-const introFerramentas = lista => lista.length ? { vazio: 'Nenhuma notícia.', intro: `<h2 class="dia-titulo">Ferramentas</h2><div class="lista">${lista.map(cartaoFerramenta).join('')}</div>` } : {};
+const introFerramentas = lista => lista.length ? { aviso: 'Nenhuma notícia.', intro: `<h2 class="dia-titulo">Ferramentas</h2><div class="lista">${lista.map(cartaoFerramenta).join('')}</div>` } : {};
 // Guias e fichas que casam com a busca ou a tag, acima da lista de notícias.
 function introExtras(gs, fs) {
   const f = introFerramentas(fs);
-  return gs.length ? { vazio: 'Nenhuma notícia.', intro: blocoGuias(gs) + (f.intro || '') } : f;
+  return gs.length ? { aviso: 'Nenhuma notícia.', intro: blocoGuias(gs) + (f.intro || '') } : f;
 }
 
 function contaVereditos(lista) {
@@ -841,7 +917,7 @@ let limite = POR_PAGINA;
 
 const telas = {
   inicio() {
-    if (!noticias.length) return { titulo: '', html: '<p class="vazio">O cofre ainda não tem notícias. Rode <code>/elementar</code>.</p>' };
+    if (!noticias.length) return { titulo: '', html: vazio('O cofre ainda não tem notícias. Rode <code>/elementar</code>.') };
     const blocos = blocosHoje();
     const capa = blocos.flatMap(b => b.lista);
     const diaCapa = capa.map(n => n.meta.data).sort().pop();
@@ -900,10 +976,11 @@ const telas = {
       ${datasAnt.length ? `<section><h3 class="secao-titulo">Edições anteriores</h3><ul class="lista-simples">${datasAnt.map(d => `<li><a href="${lnk.data(d)}">${esc(dataLonga(d))}</a> <span class="meta-txt">${noticias.filter(n => n.meta.data === d).length}</span></li>`).join('')}</ul><p><a class="tag" href="#/arquivo">Arquivo completo →</a></p></section>` : ''}
     </aside>`;
 
-    return { titulo: '', html: resumo + minuto + `<div class="capa"><div class="principal">${secoes}</div>${lateral}</div>` + abasArea() };
+    return { titulo: '', html: resumo + minuto + `<div class="capa"><div class="principal">${secoes}</div>${lateral}</div>` + abasArea()
+      + `<div class="fim" id="fim">${boneco('cumprimento', 64)}<p>Fim da edição de ${esc(dataBR(diaCapa))}.</p></div>` };
   },
 
-  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false, vazio = 'Nada por aqui.' } = {}) {
+  lista(titulo, lista, { intro = '', base, filtrar = true, agrupar = true, chapeuArea = false, aviso = 'Nada por aqui.' } = {}) {
     const v = new URLSearchParams(location.hash.split('?')[1] || '').get('v');
     const cont = contaVereditos(lista);
     const filtrada = v ? lista.filter(n => slug(n.meta.veredito) === v) : lista;
@@ -918,7 +995,7 @@ const telas = {
     }
     const resta = filtrada.length - visiveis.length;
     return { titulo, html: `<h1 class="pagina">${esc(titulo)}</h1>${intro}${filtros}
-      <div class="lista">${visiveis.length ? corpo : `<p class="vazio">${esc(vazio)}</p>`}
+      <div class="lista">${visiveis.length ? corpo : (intro.includes('class="cartao') ? `<p class="meta-txt">${esc(aviso)}</p>` : vazio(esc(aviso)))}
       ${resta > 0 ? `<button class="mais" type="button" data-mais>Mostrar mais ${Math.min(resta, POR_PAGINA)} de ${resta}</button>` : ''}</div>` };
   },
 
@@ -932,7 +1009,7 @@ const telas = {
         ${a === 'darkweb' ? '<p class="aviso-radar"><strong>Radar, não checagem.</strong> Tudo aqui é alegação de criminosos ou relato de empresas de inteligência de ameaças. Sem nomes de vítimas e sem acesso a Tor.</p>' : ''}
         <div class="lista">${eds.map(e => `<div class="cartao"><div class="chapeu">${esc(dataLonga(e.meta.data))}</div>
           <h3><a href="${lnk.e(e.id)}">Radar de ${esc(dataBR(e.meta.data))}</a></h3>
-          <p>${esc(textoPlano(secaoMd(e.corpo, 'Destaques').split('\n').find(l => /^\s*[-*] /.test(l))?.replace(/^\s*[-*] /, '') || ''))}</p></div>`).join('') || '<p class="vazio">Nenhuma edição ainda.</p>'}</div>` };
+          <p>${esc(textoPlano(secaoMd(e.corpo, 'Destaques').split('\n').find(l => /^\s*[-*] /.test(l))?.replace(/^\s*[-*] /, '') || ''))}</p></div>`).join('') || (a === 'darkweb' ? '<p class="meta-txt">Nenhuma edição ainda.</p>' : vazio('Nenhuma edição ainda.'))}</div>` };
     }
     const intro = `<p class="meta-txt">${plural(lista.length, 'notícia', 'notícias')} em ${plural(eds.length, 'edição', 'edições')}. Últimas edições: ${eds.slice(0, 7).map(e => `<a href="${lnk.e(e.id)}">${esc(dataBR(e.meta.data))}</a>`).join(' · ')}</p>
       <details style="margin:8px 0"><summary class="meta-txt" style="cursor:pointer">Assuntos de ${esc(nomeArea(a))}</summary><div style="margin-top:8px">${nuvem(lista, 40)}</div></details>`;
@@ -950,7 +1027,7 @@ const telas = {
   busca(q) {
     const termos = slug(q).split(/-|\s+/).filter(Boolean);
     const bate = x => termos.length && termos.every(t => x.busca.includes(t));
-    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true,
+    return telas.lista(`Busca: “${q}”`, noticias.filter(n => termos.every(t => n.busca.includes(t))), { base: '#/busca/' + encodeURIComponent(q), chapeuArea: true, aviso: `Nada sobre “${q}”. Tente uma palavra mais curta.`,
       ...introExtras(guias.filter(bate), ferramentas.filter(bate)) });
   },
   tags: () => ({ titulo: 'Assuntos', html: `<h1 class="pagina">Assuntos</h1><p class="meta-txt">Todas as tags, da mais usada para a menos usada.</p>${nuvem([...noticias, ...guias])}` }),
@@ -1013,7 +1090,7 @@ const telas = {
       <div class="chapeu">Dossiê · ${esc(nomeArea(d.meta.area))}</div>
       <h3><a href="${lnk.d(d.id)}">${esc(d.meta.titulo || d.id)}</a></h3>
       <div style="font-size:15px">${markdown(secaoMd(d.corpo.replace(/\r\n/g, '\n'), 'Em 30 segundos'))}</div>
-      <div class="rodape-cartao"><span>${esc(dataBR(d.meta.data))}</span>${chipsTags(d, 5)}</div></div>`).join('') : '<p class="vazio">Nenhum dossiê ainda.</p>'}</div>` }),
+      <div class="rodape-cartao"><span>${esc(dataBR(d.meta.data))}</span>${chipsTags(d, 5)}</div></div>`).join('') : vazio('Nenhum dossiê ainda.')}</div>` }),
   dossie(id) {
     const d = dosPorId[id];
     if (!d) return null;
@@ -1045,7 +1122,7 @@ const telas = {
         ${lider.meta.resumo ? `<p>${esc(lider.meta.resumo)}</p>` : ''}
         <div class="rodape-cartao">${metaGuia(lider)}${chipsTags(lider, 4)}</div></div>
         ${lider.titulos.length > 1 ? `<div class="bs-sumario"><h3>Neste guia</h3><ul>${lider.titulos.slice(0, 7).map(t => `<li>${esc(textoPlano(t))}</li>`).join('')}</ul></div>` : ''}
-      </section>` : '<p class="vazio">Nenhum guia ainda. Crie uma nota em <code>baker-street/</code> no cofre ou rode <code>/baker-street</code>.</p>'}
+      </section>` : vazio('Nenhum guia ainda. Crie uma nota em <code>baker-street/</code> no cofre ou rode <code>/baker-street</code>.')}
       ${resto.length ? `<section class="bs-grade" aria-label="Outros guias">${resto.map(cartaoGuia).join('')}</section>` : ''}
       <p class="meta-txt bs-nota">Os guias não passam pela checagem do jornal. Por isso não têm selo de veredito.</p>` };
   },
@@ -1119,7 +1196,7 @@ const telas = {
       <dt>Consenso</dt><dd>Se os dois concordam, esse é o veredito. Se divergem, fica o pior. Se divergem em dois níveis ou mais, a notícia sai marcada como <strong>contestada</strong>.</dd>
     </dl>
     <h2 class="secao-titulo" style="margin-top:26px">Os vereditos</h2>
-    <dl>${ORDEM.map(v => `<dt><span class="selo ${vClasse(v)}">${esc(v)}</span></dt><dd>${esc(DESCRICAO[v])}</dd>`).join('')}</dl>
+    <dl class="escala">${ORDEM.map(v => `<dt>${boneco('pose-' + slug(v), 64)}<span class="selo ${vClasse(v)}">${esc(v)}</span></dt><dd>${esc(DESCRICAO[v])}</dd>`).join('')}</dl>
     <h2 class="secao-titulo" style="margin-top:26px">A nota de confiança</h2>
     <p>De 0 a 100, é a média das confianças dos verificadores, menos 15 pontos quando a história é contestada. <strong>Checagem simples</strong> quer dizer que só o verificador analisou, o que acontece quando a fonte primária confirma os fatos. <strong>Checagem dupla</strong>: verificador e cético analisaram de forma independente.</p>
     <h2 class="secao-titulo" style="margin-top:26px">Manchetes</h2>
@@ -1148,7 +1225,7 @@ function rotear() {
     n: () => telas.noticia(arg), e: () => telas.edicao(arg), dossies: () => telas.dossies(), d: () => telas.dossie(arg), ferramentas: () => telas.ferramentas(), f: () => telas.ferramenta(arg), metodo: () => telas.metodo(),
     'baker-street': () => telas.bakerStreet(), g: () => telas.guia(arg),
   }[rota];
-  const r = (tela && tela()) || { titulo: 'Página não encontrada', html: '<p class="vazio">Página não encontrada. <a href="#/">Voltar para a capa</a>.</p>' };
+  const r = (tela && tela()) || { titulo: 'Página não encontrada', html: `<h1 class="pagina">Página não encontrada</h1>${vazio('Esta página não existe. <a href="#/">Volte para a capa</a>.', 'corpo')}` };
   const app = document.getElementById('app');
   app.innerHTML = r.html;
   document.title = r.titulo ? `${r.titulo} · Dr. Watsonews` : 'Dr. Watsonews · checagem diária';
@@ -1156,6 +1233,12 @@ function rotear() {
   const noLab = rota === 'ferramentas' || rota === 'f' || (rota === 'area' && arg === 'ferramentas');
   document.documentElement.toggleAttribute('data-lab', noLab);
   rotuloTema();
+  const simbolo = document.querySelector('#simbolo .boneco');
+  if (rota) pararBoneco(simbolo);
+  else if (!simbolo.vista) { simbolo.vista = true; animarBoneco(simbolo); }
+  animarBoneco(app.querySelector('[data-boneco="corpo"]'));
+  const fim = document.getElementById('fim');
+  if (fim) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); animarBoneco(fim.firstElementChild); } }, { threshold: 1 }).observe(fim);
   const atual = noLab ? 'ferramentas' : rota === 'area' ? 'area/' + arg : rota === 'g' ? 'baker-street' : rota;
   document.querySelectorAll('#menu a').forEach(a => a.dataset.rota === atual ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const mesmaPagina = rotaAnterior && caminho === rotaAnterior.split('?')[0];
@@ -1221,6 +1304,8 @@ const maisRecente = noticias[0]?.meta.data;
 document.getElementById('data-edicao').textContent = maisRecente ? 'Edição de ' + dataBR(maisRecente) : '';
 document.getElementById('contagem').textContent = `${noticias.length} notícias · ${edicoes.length} edições · ${dossies.length} dossiês${ferramentas.length ? ' · ' + plural(ferramentas.length, 'ferramenta', 'ferramentas') : ''}${guias.length ? ' · ' + plural(guias.length, 'guia', 'guias') : ''}`;
 document.getElementById('rodape').innerHTML = `Gerado em ${esc(new Date(DADOS.gerado).toLocaleString('pt-BR'))} a partir do cofre Obsidian · <a href="#/metodo">Como checamos</a>`;
+document.getElementById('simbolo').innerHTML = boneco('investigando', 96);
+document.querySelector('.logo a').addEventListener('mouseenter', () => { if (!document.body.classList.contains('interna')) animarBoneco(document.querySelector('#simbolo .boneco')); });
 addEventListener('hashchange', rotear);
 rotear();
 </script>
