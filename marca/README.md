@@ -14,8 +14,9 @@
 
 | Pasta | O que tem |
 |---|---|
+| `compartilhar.png` | Imagem de compartilhamento, 1200 × 630 px. É a captura de `logo/compartilhar.svg` no navegador: refaça se o SVG mudar |
 | `logo/` | Símbolo, horizontal, empilhado e só o nome, em SVG. Versões clara, `-escuro` e `-mono`; o nome tem também `-negativo`. Símbolo em PNG de 1024 px |
-| `personagem/` | Quatro animações (`investigando`, `lendo`, `cumprimento`, `corpo`) em SVG e GIF, e as poses paradas em SVG |
+| `personagem/` | Seis animações (`investigando`, `lendo`, `cumprimento`, `corpo`, `lestrade`, `mycroft`) em SVG e GIF, e as poses paradas em SVG |
 | `icones/` | Favicon, ícones de 180, 192 e 512 px e avatar de 1024 px |
 
 ## Gerar de novo
@@ -27,6 +28,6 @@ node scripts/marca.mjs --check   # confere sprites, contraste e se os tokens bat
 
 Edite só `sprites.mjs` (desenho), `tokens.css` (cores e medidas), `guia.template.html` (texto do guia) e os briefings. O comando apaga e recria `logo/`, `personagem/` e `icones/`, então não guarde arquivo próprio ali.
 
-## Licença da fonte
+## Licença das fontes
 
-O nome no logo é o contorno da Playfair Display Black, da SIL Open Font License 1.1.
+O nome no logo é o contorno da Playfair Display Black, e o lema na imagem de compartilhamento, o da Source Serif 4 itálica. As duas são da SIL Open Font License 1.1.

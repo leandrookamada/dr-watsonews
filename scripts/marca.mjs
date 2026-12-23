@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import assert from 'node:assert/strict';
-import { ANIMACOES, CAMADAS, CORES, PALAVRA, POSES } from '../marca/sprites.mjs';
+import { ANIMACOES, CAMADAS, CORES, LEMA, PALAVRA, POSES } from '../marca/sprites.mjs';
 
 const MARCA = fileURLToPath(new URL('../marca', import.meta.url));
 const TINTA = CORES.K, PAPEL = '#f6f1e7', TINTA_ESCURO = '#ece6d9', PAPEL_ESCURO = '#171614', VINHO = '#8c1d18', VINHO_ESCURO = '#e0645c';
@@ -96,6 +96,16 @@ function logotipo(forma, tema) {
   const simb = pixels(caminhos(TEMA[tema](compor(POSES.simbolo))));
   if (forma === 'horizontal') return svg(w + 38, 32, 'Dr. Watsonews', simb + palavra(38, 22, t, d));
   return svg(w, 50, 'Dr. Watsonews', `<g transform="translate(${(w - 32) / 2} 0)">${simb}</g>` + palavra(0, 49, t, d));
+}
+
+// Imagem de compartilhamento, 1200 × 630: nome, lema e o elenco a 11 px por pixel, sobre uma faixa vinho.
+function compartilhar() {
+  const maiuscula = 84, e = maiuscula / 1000, corpo = 31 / 1000, busto = 11 * L, x0 = (1200 - busto * 3) / 2;
+  const nx = (1200 - PALAVRA.largura * e) / 2, elenco = ['lestrade', 'simbolo', 'mycroft'];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Dr. Watsonews"><title>Dr. Watsonews</title><rect width="1200" height="630" fill="${PAPEL}"/><rect y="500" width="1200" height="130" fill="${VINHO}"/>`
+    + `<path fill="${TINTA}" transform="translate(${nx.toFixed(1)} 62) scale(${e})" d="${PALAVRA.d}"/><path fill="${VINHO}" d="M${(nx + PALAVRA.pontoX * e).toFixed(1)} 124h22v22h-22z"/>`
+    + `<path fill="#55514a" transform="translate(${((1200 - LEMA.largura * corpo) / 2).toFixed(1)} 206) scale(${corpo})" d="${LEMA.d}"/>`
+    + pixels(elenco.map((p, i) => caminhos(compor(POSES[p]), x0 + i * busto, 630 - busto, 11)).join('')) + '</svg>\n';
 }
 
 // ---------- PNG, ICO e GIF ----------
@@ -202,7 +212,8 @@ for (const t of ['claro', 'escuro', 'mono']) {
   for (const f of ['horizontal', 'empilhado', 'palavra']) gravar(`logo/${f}${suf(t)}.svg`, logotipo(f, t));
 }
 gravar('logo/palavra-negativo.svg', logotipo('palavra', 'negativo'));
-const NOMES = { investigando: 'Dr. Watson examina com a lupa', lendo: 'Dr. Watson lê o jornal', cumprimento: 'Dr. Watson tira o chapéu', corpo: 'Dr. Watson de corpo inteiro' };
+const NOMES = { investigando: 'Dr. Watson examina com a lupa', lendo: 'Dr. Watson lê o jornal', cumprimento: 'Dr. Watson tira o chapéu', corpo: 'Dr. Watson de corpo inteiro', lestrade: 'Lestrade consulta o bloco de notas', mycroft: 'Mycroft duvida' };
+gravar('logo/compartilhar.svg', compartilhar());
 for (const t of ['claro', 'escuro']) {
   for (const id of Object.keys(ANIMACOES)) {
     gravar(`personagem/${id}${suf(t)}.svg`, svgAnimado(id, t, NOMES[id]));
@@ -210,7 +221,7 @@ for (const t of ['claro', 'escuro']) {
   }
   for (const p of Object.keys(POSES).filter(p => p !== 'simbolo')) {
     const alt = p === 'corpo' ? 48 : 32;
-    gravar(`personagem/pose-${p}${suf(t)}.svg`, svg(L, alt, 'Dr. Watson', pixels(caminhos(TEMA[t](compor(POSES[p], alt))))));
+    gravar(`personagem/pose-${p}${suf(t)}.svg`, svg(L, alt, { lestrade: 'Lestrade', mycroft: 'Mycroft' }[p] || 'Dr. Watson', pixels(caminhos(TEMA[t](compor(POSES[p], alt))))));
   }
 }
 const mini = compor(['mini'], 16, 16), simb = compor(POSES.simbolo);
@@ -229,7 +240,7 @@ const template = readFileSync(join(MARCA, 'guia.template.html'), 'utf8');
 const num = r => r.toFixed(1).replace('.', ',');
 const uri = n => { assert.ok(arquivos[n], `guia cita ${n}, que não existe`); return `data:image/svg+xml;base64,${Buffer.from(arquivos[n]).toString('base64')}`; };
 // Navegador não repassa prefers-reduced-motion para SVG dentro de <img>: animação vai em <picture>, com o quadro parado no <source>.
-const PARADA = { investigando: 'logo/simbolo', lendo: 'personagem/pose-lendo', cumprimento: 'personagem/pose-parado', corpo: 'personagem/pose-corpo' };
+const PARADA = { investigando: 'logo/simbolo', lendo: 'personagem/pose-lendo', cumprimento: 'personagem/pose-parado', corpo: 'personagem/pose-corpo', lestrade: 'personagem/pose-lestrade', mycroft: 'personagem/pose-mycroft' };
 const imagem = (n, s, w, alt) => {
   const img = `<img class="px so-${s ? 'escuro' : 'claro'}" src="${uri(n + s + '.svg')}" width="${w}" alt="${alt}">`, p = PARADA[n.replace('personagem/', '')];
   return p ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${uri(p + s + '.svg')}">${img}</picture>` : img;

@@ -75,7 +75,7 @@ td i b { display: block; width: 100%; height: 100%; }
 .escada img { margin: 0 auto 8px; max-width: none; }
 .paleta { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; }
 .anima { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 20px 0; }
-.anima img { margin-top: 80px; } .anima img[alt*="inteiro"] { margin-top: 0; }
+.anima img { margin-top: 80px; } .anima[style] img { margin-top: 0; } .anima img[alt*="inteiro"] { margin-top: 0; }
 .anima h4 { margin: 14px 0 0; } .anima p { font-size: 16px; line-height: 1.45; margin: 4px 0 0; }
 .anima button { all: unset; cursor: pointer; font: 600 14px var(--meta); min-height: 44px; line-height: 44px; text-decoration: underline; }
 .anima button:focus-visible { outline: 2px solid var(--destaque); }
@@ -263,6 +263,14 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
       <tr><th scope="row"><code>corpo</code></th><td><code>personagem/pose-corpo</code></td></tr>
     </tbody>
   </table>
+
+  <h3>O elenco</h3>
+  <div class="anima" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div>{{par:personagem/lestrade|160|Lestrade, de capacete da polícia, consulta o bloco de notas}}<h4>Lestrade, a triagem</h4><p>Capacete da Scotland Yard, costeletas, lápis atrás da orelha e bloco de notas. Rosto magro e pressa.</p></div>
+    <div>{{par:logo/simbolo|160|Watson com a lupa}}<h4>Watson, o verificador</h4><p>Chapéu-coco, bigode e lupa. É o único que aparece no logo.</p></div>
+    <div>{{par:personagem/mycroft|160|Mycroft, de cartola e monóculo, desconfiado}}<h4>Mycroft, o cético</h4><p>Cartola, monóculo e sobrancelha erguida. Rosto largo, boca para baixo.</p></div>
+  </div>
+  <p>Todos têm uma peça vinho, que os liga à marca. Lestrade e Mycroft servem para explicar as etapas em “Como checamos”, na apresentação e na imagem de compartilhamento. Nunca substituem o Watson no logo.</p>
 
   <h3>Uma expressão por veredito</h3>
   <ul class="grade" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
@@ -531,7 +539,9 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
       <tr><th scope="row">Tela vazia</th><td><code>vazio('Nenhum dossiê ainda.')</code></td></tr>
     </tbody>
   </table>
-  <p>Ainda não existem: imagem de compartilhamento de 1200 × 630 px e os personagens de Lestrade e Mycroft.</p>
+  <h3>Imagem de compartilhamento</h3>
+  <p>1200 × 630 px, em <code>marca/compartilhar.png</code>. Nome no alto, lema embaixo e o elenco apoiado na faixa vinho. É igual em todos os modos.</p>
+  <img src="{{img:logo/compartilhar.svg}}" width="1200" height="630" alt="Dr. Watsonews, com Lestrade, Watson e Mycroft lado a lado">
 </section>
 </main>
 <footer>Gerado por <code>node scripts/marca.mjs</code> a partir de <code>marca/guia.template.html</code>, <code>marca/tokens.css</code> e <code>marca/sprites.mjs</code>.</footer>
