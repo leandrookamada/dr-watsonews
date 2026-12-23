@@ -161,6 +161,8 @@ Cada guia é uma nota em `<cofre>/baker-street/`. Escreva direto no Obsidian ou 
 
 Para quem não programa, use `/baker-street <tema> para: iniciantes`. A skill `explicar-simples` cuida da linguagem e dos desenhos: fluxogramas e comparações saem de um roteiro em texto, transformado em SVG por um script. Ela também funciona sozinha, fora do jornal: `/explicar-simples o que é uma API`.
 
+Imagens de um guia ficam em `<cofre>/baker-street/imagens/` e entram na nota como `![descrição](imagens/nome.png)`. O jornal embute a imagem no HTML.
+
 ```markdown
 ---
 titulo: Como criar um ambiente em nuvem

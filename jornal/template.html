@@ -185,7 +185,7 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .corpo table { border-collapse: collapse; width: 100%; font: 14px var(--meta); display: block; overflow-x: auto; }
 .corpo th, .corpo td { border-bottom: 1px solid var(--regra-2); padding: 6px 8px; text-align: left; vertical-align: top; }
 .corpo blockquote { margin: 0 0 16px; padding: 4px 14px; border-left: 3px solid var(--destaque); color: var(--tinta-2); }
-.corpo img { max-width: 100%; }
+.corpo img { max-width: 100%; height: auto; border: 1px solid var(--regra); }
 .corpo figure { margin: 24px 0 28px; text-align: center; }
 .corpo figure svg { height: auto; font-family: var(--meta); }
 .corpo figcaption { max-width: 460px; margin: 10px auto 0; font-size: 17px; line-height: 1.45; font-style: italic; color: var(--tinta-2); }
@@ -550,7 +550,7 @@ const ferPorId = Object.fromEntries(ferramentas.map(f => [f.id, f]));
 const semCodigo = md => md.replace(/```[\s\S]*?(?:```|$)/g, '');
 const guias = (DADOS.guias || []).map(g => {
   const corpo = g.corpo.replace(/\r\n/g, '\n').trim().replace(/^# .*(?:\n|$)/, '').trim();
-  const semDesenho = corpo.replace(/<svg[\s\S]*?<\/svg>/g, '');
+  const semDesenho = corpo.replace(/<svg[\s\S]*?<\/svg>|\(data:image[^)]*\)/g, '');
   const titulos = [...semCodigo(corpo).matchAll(/^## +(.+)$/gm)].map(m => m[1].trim());
   const tags = [].concat(g.meta.tags || []).map(t => String(t).replace(/^#/, ''));
   const meta = { ...g.meta, tags, titulo: g.meta.titulo || g.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' '), categoria: String(g.meta.categoria || 'Geral') };

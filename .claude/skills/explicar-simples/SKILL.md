@@ -60,6 +60,16 @@ Regras para qualquer desenho:
 
 Desenho que só enfeita atrapalha. Se tirar a figura não faz falta, tire.
 
+### Prints de tela
+
+O desenho explica a ideia. O print mostra **onde clicar**. Use quando a pessoa vai procurar um botão em uma tela que não conhece.
+
+- Recorte só a parte que importa e marque o lugar com uma moldura. Uma marca por print, no máximo duas.
+- Prefira um exemplo real e público. Confira se não aparece e-mail, token, nome de cliente nem aba de outro sistema.
+- Se a tela só existe para quem está logado e você não tem acesso, use a imagem da documentação oficial, com crédito na linha de baixo. Nunca monte uma tela falsa.
+- O texto antes do print tem de bastar sozinho, porque a tela muda. A descrição da imagem diz o que se vê nela.
+- Em guia da Baker Street, salve em `<cofre>/baker-street/imagens/` e escreva `![descrição](imagens/nome.png)`. O jornal embute a imagem.
+
 ## 4. Como escrever
 
 - Frases curtas, uma ideia em cada. Fale com "você".
