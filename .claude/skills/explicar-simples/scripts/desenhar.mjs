@@ -68,6 +68,10 @@ export function lerRoteiro(texto) {
 
 const seta = (x, y1, y2) => `<path d="M${x} ${y1}V${y2 - 7}" stroke="currentColor" stroke-width="2" fill="none"/><path d="M${x - 5} ${y2 - 8}h10l-5 8z" fill="currentColor"/>`;
 
+// O que volta é vermelho e grosso; o que segue é verde; o desvio para a frente é neutro e tracejado.
+const LOOP = '#d0503a', SEGUE = '#2f7d4f', DESVIO = '#6b6559';
+const etiqueta = (x, y, t, cor) => `<rect x="${x - 21}" y="${y - 12}" width="42" height="24" rx="12" fill="${cor}"/><text x="${x}" y="${y + 5}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`;
+
 function fluxo(r) {
   if (r.itens.length > 8) throw new Error(`${r.itens.length} passos é demais para um desenho só; divida em dois (máximo 8)`);
   const passos = r.itens.map((it, i) => {
@@ -89,16 +93,26 @@ function fluxo(r) {
   passos.forEach((p, i) => {
     if (p.chave === 'fim' && i < passos.length - 1 && !passos.some(q => q.volta?.para === i + 1)) throw new Error(`linha ${passos[i + 1].linha}: nada leva a este passo, porque o anterior é um fim`);
   });
-  const voltas = passos.filter(p => p.volta).length;
-  if (voltas > 2) throw new Error('no máximo duas perguntas por desenho; divida em dois');
-  const calha = voltas ? 26 + 26 * voltas : 6;
-  const w = L - 6 - calha, vao = 34;
+  if (passos.filter(p => p.volta).length > 2) throw new Error('no máximo duas perguntas por desenho; divida em dois');
+  // Um trilho por destino: duas respostas que voltam ao mesmo passo usam a mesma linha. O mais curto fica por dentro.
+  const trilhos = [];
+  passos.forEach((p, i) => {
+    if (!p.volta) return;
+    const loop = p.volta.para < i;
+    const t = trilhos.find(t => t.para === p.volta.para && t.loop === loop);
+    if (t) t.de.push(i); else trilhos.push({ para: p.volta.para, loop, de: [i] });
+    if (loop) passos[p.volta.para].recebeLoop = true;
+  });
+  const vaoDe = t => Math.max(...t.de.map(i => Math.abs(i - t.para)));
+  trilhos.sort((a, b) => vaoDe(a) - vaoDe(b));
+  const calha = trilhos.length ? 34 + 28 * trilhos.length : 6;
+  const w = L - 6 - calha, vao = 38;
   let y = 6;
   for (const p of passos) {
     p.linhas = quebrar(p.texto, w - 72, 16);
     if (p.nome.length * 13 * 0.6 > w - 90) throw new Error(`linha ${p.linha}: nome longo demais: "${p.nome}"`);
-    p.y = y; p.h = 44 + p.linhas.length * 21;
-    y += p.h + vao;
+    p.y = y; p.h = 44 + p.linhas.length * 21 + (p.recebeLoop ? 24 : 0);
+    y += p.h + (p.volta ? vao + 18 : vao);
   }
   const A = y - vao + 6, cx = 6 + w / 2, partes = [];
   let faixa = 0;
@@ -111,13 +125,23 @@ function fluxo(r) {
     partes.push(`<text x="66" y="${p.y + 24}" font-size="13" font-weight="700" fill="${cor}">${i + 1}. ${esc(p.nome)}</text>`);
     partes.push(linhasSvg(p.linhas, 66, p.y + 45, 16));
     if (i < passos.length - 1 && p.chave !== 'fim') partes.push(seta(cx, p.y + p.h, passos[i + 1].y));
-    if (p.volta) {
-      const [desce, sobe] = p.volta.sim ? ['Não', 'Sim'] : ['Sim', 'Não'];
-      const alvo = passos[p.volta.para], x = w + 6 + 24 + 26 * faixa++, y1 = p.y + p.h / 2, y2 = alvo.y + alvo.h / 2 + (faixa > 1 ? 8 : 0);
-      partes.push(`<text x="${cx + 12}" y="${p.y + p.h + 21}" font-size="15" font-weight="700" fill="currentColor">${desce}</text>`);
-      partes.push(`<path d="M${w + 6} ${y1}H${x}V${y2}H${w + 14}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" fill="none"/><path d="M${w + 15} ${y2 - 5}v10l-8-5z" fill="currentColor"/>`);
-      partes.push(`<text x="${x + 2}" y="${p.volta.para > i ? y1 - 9 : y1 + 20}" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">${sobe}</text>`);
+    if (p.recebeLoop) {
+      const yt = p.y + p.h - 12;
+      partes.push(`<path d="M76 ${yt - 9}a5.500 5.500 0 1 0 1.500 4M77.500 ${yt - 12}v4h-4" fill="none" stroke="${LOOP}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`);
+      partes.push(`<text x="86" y="${yt}" font-size="14" font-weight="700" fill="${LOOP}">Volta para cá</text>`);
     }
+    if (p.volta) partes.push(etiqueta(cx, p.y + p.h + 22, p.volta.sim ? 'Não' : 'Sim', SEGUE));
+  });
+  trilhos.forEach((t, k) => {
+    const x = w + 6 + 36 + 28 * k, alvo = passos[t.para], y2 = alvo.y + alvo.h / 2, cor = t.loop ? LOOP : 'currentColor';
+    const ys = t.de.map(i => passos[i].y + passos[i].h / 2), longe = t.loop ? Math.max(...ys) : Math.min(...ys), s = t.loop ? 1 : -1;
+    const traco = `fill="none" stroke="${cor}" stroke-width="${t.loop ? 4 : 2}"${t.loop ? '' : ' stroke-dasharray="5 4"'}`;
+    partes.push(`<path d="M${x} ${longe}V${y2 + 12 * s}Q${x} ${y2} ${x - 12} ${y2}H${w + 18}" ${traco}/>`);
+    for (const y of ys) partes.push(`<path d="M${w + 6} ${y}H${x}" ${traco}/>`);
+    partes.push(`<path d="M${w + 20} ${y2 - 9}v18l-14-9z" fill="${cor}"/>`);
+    // Setas no meio do caminho, para o sentido ficar claro sem procurar a ponta.
+    if (t.loop) [y2, ...ys].sort((a, b) => a - b).forEach((y, n, v) => { if (n && y - v[n - 1] > 70) { const m = (y + v[n - 1]) / 2; partes.push(`<path d="M${x - 9} ${m + 6}l9-12 9 12z" fill="${cor}"/>`); } });
+    t.de.forEach((i, n) => partes.push(etiqueta(x, ys[n], passos[i].volta.sim ? 'Sim' : 'Não', t.loop ? LOOP : DESVIO)));
   });
   const fala = passos.map((p, i) => `${i + 1}. ${p.nome}: ${p.texto}${p.volta ? ` ${p.volta.sim ? 'Se sim' : 'Se não'}, vai para o passo ${p.volta.para + 1}.` : ''}`).join(' ');
   return { A, partes, fala };
@@ -166,6 +190,9 @@ if (process.argv.includes('--check')) {
   assert.ok(!/\n\s*\n/.test(s), 'linha em branco no SVG');
   assert.ok(s.includes('&lt;o&gt;') && !s.includes('<o>'));
   assert.ok(s.includes('2. Robô') && s.includes('Se não, vai para o passo 2.'));
+  assert.equal(s.split('Volta para cá').length, 2);
+  const doisLoops = desenhar(base + 'ia: a\npergunta: b? | nao vai 1\npergunta: c? | nao vai 1\nfim: d');
+  assert.equal(doisLoops.split('Volta para cá').length, 2, 'dois loops para o mesmo passo dividem a linha');
   assert.throws(() => desenhar(base + 'robo: x'), /não existe/);
   assert.throws(() => desenhar(base + 'pessoa: a\npergunta: b? | nao vai 5\nfim: c'), /não existe o passo 5/);
   assert.throws(() => desenhar(base + 'pessoa: a\npergunta: b? | nao vai 3\nfim: c'), /outro passo/);

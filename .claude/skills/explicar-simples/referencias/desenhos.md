@@ -19,6 +19,7 @@ fim: A mudança passa a valer
 - **Quem age:** `pessoa`, `ia`, `maquina` (o que acontece sozinho), `pergunta` e `fim`.
 - **Outro nome na caixa:** entre parênteses, como `maquina(GitHub)` ou `pessoa(Cliente)`.
 - **Pergunta:** sempre com resposta sim ou não. Uma das respostas sai pelo lado e vai para outro passo, antes ou depois: `| nao vai 2` ou `| sim vai 6`. A outra segue para baixo. Não pode ser o último item.
+- **Loop:** a resposta que volta a um passo anterior sai em vermelho, com linha grossa, e o passo de chegada ganha o aviso "Volta para cá". Duas perguntas que voltam ao mesmo passo dividem a linha. Explique o loop no texto: é onde a pessoa pensa que deu errado, e na verdade está funcionando.
 - **Dois finais:** quando a recusa encerra o caminho, ponha um segundo `fim` por último e mande a resposta para ele. De um `fim` não sai seta.
 - **Limites:** 8 passos e 2 perguntas por desenho.
 - **Exemplo de dois finais:**
