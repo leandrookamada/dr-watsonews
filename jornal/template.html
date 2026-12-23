@@ -39,6 +39,8 @@ html { scroll-padding-top: 16px; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 var(--texto); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 2px; }
+/* O conteúdo recebe o foco pelo código ao trocar de página, para o leitor de tela: não é um controle, então não ganha moldura. */
+#app:focus-visible { outline: none; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pular { position: absolute; left: -9999px; top: 8px; background: var(--tinta); color: var(--papel); padding: 8px 12px; font: 14px var(--meta); z-index: 10; }
 .pular:focus { left: 8px; }
@@ -1077,7 +1079,7 @@ const formaGrafo = t => `<svg class="gf-forma" viewBox="-1.3 -1.3 2.6 2.6" aria-
 
 // As duas funções abaixo não tocam na página: a segunda também roda dentro de um Worker, e `jornal.mjs --check` testa as duas.
 // São geradoras para o trabalho poder ser fatiado: cada `yield` diz quanto já foi feito, de 0 a 1.
-// notas: [{ tipo, id, titulo, corpo, tags }]. Em id repetido entre pastas, vale a primeira, como em `alvoDoLink`.
+// notas: [{ tipo, id, titulo, corpo, tags }]. Em id repetido entre pastas, vale a primeira: a mesma prioridade de `NOTAS`.
 function* montarGrafo(notas) {
   const nos = [], arestas = [], vistas = new Set(), porNome = new Map(), porTag = new Map();
   notas.forEach((n, i) => { nos.push({ tipo: n.tipo, id: n.id, titulo: n.titulo }); if (!porNome.has(n.id)) porNome.set(n.id, i); });
@@ -1203,7 +1205,7 @@ function calcularLayout(n, arestas, aoAvancar, sinal) {
   });
 }
 
-// Notas que viram ponto, na ordem de `alvoDoLink`. O corpo é o original: o das notícias perde a linha "Edição:" na limpeza.
+// Notas que viram ponto, da maior para a menor prioridade em `NOTAS`. O corpo é o original: o das notícias perde a linha "Edição:" na limpeza.
 // As tags "edicao" e "dossie" só repetem o tipo da nota, então não viram assunto.
 function notasDoGrafo() {
   const brutas = new Map(DADOS.noticias.map(n => [n.id, n.corpo]));
