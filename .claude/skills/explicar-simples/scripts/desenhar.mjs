@@ -116,7 +116,7 @@ function fluxo(r) {
       const alvo = passos[p.volta.para], x = w + 6 + 24 + 26 * faixa++, y1 = p.y + p.h / 2, y2 = alvo.y + alvo.h / 2 + (faixa > 1 ? 8 : 0);
       partes.push(`<text x="${cx + 12}" y="${p.y + p.h + 21}" font-size="15" font-weight="700" fill="currentColor">${desce}</text>`);
       partes.push(`<path d="M${w + 6} ${y1}H${x}V${y2}H${w + 14}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" fill="none"/><path d="M${w + 15} ${y2 - 5}v10l-8-5z" fill="currentColor"/>`);
-      partes.push(`<text x="${x + 2}" y="${y1 + 20}" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">${sobe}</text>`);
+      partes.push(`<text x="${x + 2}" y="${p.volta.para > i ? y1 - 9 : y1 + 20}" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">${sobe}</text>`);
     }
   });
   const fala = passos.map((p, i) => `${i + 1}. ${p.nome}: ${p.texto}${p.volta ? ` ${p.volta.sim ? 'Se sim' : 'Se não'}, vai para o passo ${p.volta.para + 1}.` : ''}`).join(' ');
