@@ -1,7 +1,7 @@
 // Diz se o código pode entrar na main sem quebrar o site. Roda em todo pull request (.github/workflows/validar-main.yml).
 // Uso: node scripts/validar-main.mjs   (precisa do Chrome ou Chromium; se ele não for achado, defina CHROME=<caminho>)
 // Trabalha em uma cópia temporária: não toca no cofre nem no jornal/index.html de quem roda.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -38,9 +38,31 @@ const NOTAS = [
 
 const CHROME = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'].find(c => c && existsSync(c));
+// No Windows o Chrome entrega a página, não encerra sozinho e demora a morrer. Por isso fecha quando o HTML
+// chega inteiro e segue meio segundo depois, tempo de ler os erros de JavaScript, que o Chrome escreve antes do HTML.
+function despejar(args) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(CHROME, args);
+    let stdout = '', stderr = '', completo = false;
+    // No Windows, kill() deixa os processos auxiliares do Chrome vivos; taskkill /T encerra todos.
+    const fechar = () => process.platform === 'win32' ? spawn('taskkill', ['/PID', String(p.pid), '/T', '/F'], { stdio: 'ignore' }) : p.kill('SIGKILL');
+    const limite = setTimeout(fechar, 60000);
+    p.stdout.setEncoding('utf8').on('data', d => {
+      stdout += d;
+      if (completo || !/<\/html>\s*$/.test(stdout)) return;
+      completo = true;
+      clearTimeout(limite);
+      fechar();
+      setTimeout(() => { p.stdout.destroy(); p.stderr.destroy(); p.unref(); resolve({ stdout, stderr }); }, 500);
+    });
+    p.stderr.setEncoding('utf8').on('data', d => { stderr += d; });
+    p.on('error', reject);
+    p.on('close', () => { clearTimeout(limite); if (!completo) reject(new Error(`o Chrome não entregou a página\n${stderr}`)); });
+  });
+}
 // Devolve o que a pessoa vê: o HTML depois do JavaScript, sem os blocos <script> (os dados embutidos têm todos os títulos).
-function abrir(pagina, rota) {
-  const r = rodar(CHROME, ['--headless', '--no-sandbox', '--disable-gpu', '--enable-logging=stderr', `--user-data-dir=${join(TMP, 'chrome')}`,
+async function abrir(pagina, rota) {
+  const r = await despejar(['--headless', '--no-sandbox', '--disable-gpu', '--disable-extensions', '--enable-logging=stderr', `--user-data-dir=${mkdtempSync(join(TMP, 'chrome-'))}`,
     '--virtual-time-budget=10000', '--dump-dom', pathToFileURL(pagina).href + rota]);
   const erro = r.stderr.match(/Uncaught[^\n]*/);
   exigir(!erro, `erro de JavaScript em ${rota}: ${erro?.[0]}`);
@@ -55,7 +77,7 @@ const etapas = {
     return `${comTeste.length} scripts`;
   },
 
-  'Jornal abre no navegador'() {
+  async 'Jornal abre no navegador'() {
     exigir(CHROME, 'não achei o Chrome; defina CHROME=<caminho>');
     const dir = copiaLimpa('pagina');
     for (const [pasta, id, , titulo, resto] of NOTAS) {
@@ -64,14 +86,21 @@ const etapas = {
     }
     rodar(process.execPath, ['scripts/jornal.mjs'], { cwd: dir });
     const pagina = join(dir, 'jornal', 'index.html');
-    const capa = abrir(pagina, '#/');
-    exigir(capa.includes('Notícia de teste'), 'a capa não mostra a notícia');
-    exigir(!abrir(pagina, '#/baker-street').includes('Rascunho de teste'), 'um guia em rascunho apareceu na página');
     const comTela = NOTAS.filter(n => n[2]);
-    for (const [pasta, id, letra, titulo] of comTela) {
-      const html = abrir(pagina, `#/${letra}/${id}`);
-      exigir(html.includes(titulo) && html.includes('<strong>negrito-de-teste</strong>'), `a tela de ${pasta} não mostra a nota`);
+    const rotas = ['#/', '#/baker-street', ...comTela.map(([, id, letra]) => `#/${letra}/${id}`)];
+    // Três páginas por vez: o Chrome demora a abrir.
+    const telas = [];
+    for (let i = 0; i < rotas.length; i += 3) {
+      const grupo = await Promise.allSettled(rotas.slice(i, i + 3).map(r => abrir(pagina, r)));
+      const falha = grupo.find(r => r.status === 'rejected');
+      if (falha) throw falha.reason;
+      telas.push(...grupo.map(r => r.value));
     }
+    const [capa, guias, ...notas] = telas;
+    exigir(capa.includes('Notícia de teste'), 'a capa não mostra a notícia');
+    exigir(!guias.includes('Rascunho de teste'), 'um guia em rascunho apareceu na página');
+    comTela.forEach(([pasta, , , titulo], i) =>
+      exigir(notas[i].includes(titulo) && notas[i].includes('<strong>negrito-de-teste</strong>'), `a tela de ${pasta} não mostra a nota`));
     return `capa e ${comTela.length} tipos de nota`;
   },
 
@@ -94,10 +123,17 @@ const etapas = {
 
 try {
   for (const [nome, etapa] of Object.entries(etapas)) {
-    try { console.log(`ok     ${nome}: ${etapa()}`); }
+    try { console.log(`ok     ${nome}: ${await etapa()}`); }
     catch (e) { console.error(`FALHOU ${nome}: ${e.message.trim()}`); process.exitCode = 1; }
   }
 } finally {
-  rmSync(TMP, { recursive: true, force: true, maxRetries: 5 });
+  // O Chrome ainda pode estar soltando arquivos. Sobra de pasta temporária não reprova o código.
+  for (const fim = Date.now() + 15000; ;) {
+    try { rmSync(TMP, { recursive: true, force: true }); break; }
+    catch (e) {
+      if (Date.now() > fim) { console.warn(`aviso  não apaguei ${TMP}: ${e.code}`); break; }
+      await new Promise(r => setTimeout(r, 500));
+    }
+  }
 }
 console.log(process.exitCode ? '\nNão faça o merge: corrija o que falhou.' : '\nPode entrar na main.');
