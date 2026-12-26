@@ -22,7 +22,7 @@ Dr. Watson, médico e verificador. É ele quem vai até a fonte.
 | Corpo inteiro | 32 × 48 pixels, com a mesma cabeça |
 | Mini | 16 × 16 pixels, redesenhado e sem lupa |
 | Contorno | 1 pixel, `#1b1a17`; por fora vira `#ece6d9` no escuro |
-| Paleta | 27 cores fixas, em `sprites.mjs` |
+| Paleta | 29 cores fixas, em `sprites.mjs` |
 | Luz | De cima e da esquerda |
 | Suavização | Nenhuma. Sem meio-tom, transparência ou degradê |
 
@@ -49,7 +49,20 @@ Uma animação nova precisa ter quadro de pelo menos 70 ms, volta de menos de 5 
 | Vinho em | Capa do bloco | Fita da cartola e lenço |
 | Animação | Olha em volta e confere o bloco | Ergue a sobrancelha, o monóculo brilha |
 
-Só existem em busto e nunca entram no logo.
+No jornal, aparecem em busto; de corpo inteiro, só na cena da rua. Nunca entram no logo.
+
+## Cena da rua
+
+No topo da Baker Street, o elenco anda de corpo inteiro (32 × 48 pixels). São tiras de quadros em `../rua/elenco-*.png`, montadas em `CENA`, no fim de `../sprites.mjs`.
+
+| Quem | Como se reconhece | O que faz |
+|---|---|---|
+| Watson | Chapéu-coco, bigode, lupa | Chega ao 221B e espera |
+| Sherlock | Boné de caçador, cachimbo, capa verde-musgo | Sai pela porta e para ao lado do Watson |
+| Moriarty | Testa alta, calvo, sobretudo preto | Fica à espreita, leva um susto e vai embora |
+| Lestrade, Mycroft e Hudson | Capacete, cartola, touca e cesta | Atravessam a rua |
+
+O passo tem quatro quadros e avança 6 pixels por quadro, a distância entre os pés no desenho. Quem muda um muda o outro, senão o pé escorrega.
 
 ## Expressões
 

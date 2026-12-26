@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Trilhas · Dr. Watsonews</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root { --papel:#f6f1e7; --tinta:#1b1a17; --tinta-2:#55514a; --regra:#1b1a17; --regra-2:#cfc6b4; --destaque:#8c1d18; --cartao:#fbf8f1; --realce:#efe6d2; --ok:#1f6b3a;
+  --titulo:"Playfair Display",Georgia,serif; --texto:"Source Serif 4",Georgia,serif; --meta:system-ui,"Segoe UI",sans-serif; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --papel:#171614; --tinta:#ece6d9; --tinta-2:#a9a396; --regra:#ece6d9; --regra-2:#3b3833; --destaque:#e0645c; --cartao:#1e1d1a; --realce:#26241f; --ok:#5cc382; } }
+:root[data-theme="dark"] { --papel:#171614; --tinta:#ece6d9; --tinta-2:#a9a396; --regra:#ece6d9; --regra-2:#3b3833; --destaque:#e0645c; --cartao:#1e1d1a; --realce:#26241f; --ok:#5cc382; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--papel); color:var(--tinta); font:17px/1.55 var(--texto); }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--destaque); outline-offset:2px; }
+.folha { max-width:1100px; margin:0 auto; padding:0 16px 60px; }
+.aviso { font:13px var(--meta); text-align:center; padding:8px; background:var(--realce); }
+.logo { text-align:center; padding:14px 0 10px; font:900 44px/1 var(--titulo); }
+nav { border-top:3px double var(--regra); border-bottom:1px solid var(--regra); display:flex; gap:18px; overflow-x:auto; font:600 13px var(--meta); text-transform:uppercase; letter-spacing:.08em; align-items:center; }
+nav a, nav span { padding:12px 0 10px; white-space:nowrap; text-decoration:none; }
+nav span { color:var(--tinta-2); }
+nav a { color:var(--destaque); border-bottom:2px solid var(--destaque); }
+button { font:600 14px var(--meta); cursor:pointer; color:var(--tinta); background:none; border:1px solid var(--regra-2); border-radius:3px; padding:9px 16px; min-height:40px; }
+#tema { margin-left:auto; padding:4px 10px; min-height:32px; }
+.botao { display:inline-block; font:600 14px var(--meta); background:var(--tinta); color:var(--papel); padding:10px 18px; border-radius:3px; border:0; text-decoration:none; }
+h1 { font:900 clamp(30px,5vw,44px)/1.1 var(--titulo); margin:26px 0 8px; }
+h2 { font:700 13px var(--meta); text-transform:uppercase; letter-spacing:.1em; border-top:3px solid var(--regra); padding-top:8px; margin:32px 0 10px; }
+h3 { font:700 22px/1.2 var(--titulo); margin:4px 0 6px; }
+.sub { color:var(--tinta-2); margin:0 0 18px; max-width:660px; }
+.meta { font:13px var(--meta); color:var(--tinta-2); }
+.chapeu { font:700 11px var(--meta); text-transform:uppercase; letter-spacing:.12em; color:var(--destaque); }
+.barra { height:8px; background:var(--regra-2); border-radius:2px; overflow:hidden; margin:6px 0; }
+.barra span { display:block; height:100%; background:var(--ok); }
+.continuar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:var(--cartao); border-left:5px solid var(--destaque); padding:14px 18px; margin-top:20px; }
+.grade { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; }
+.cartao { background:var(--cartao); border:1px solid var(--regra-2); padding:18px; display:flex; flex-direction:column; gap:6px; }
+.cartao p { margin:0; font-size:16px; color:var(--tinta-2); }
+.cartao .botao { align-self:flex-start; margin-top:auto; }
+.breve { opacity:.6; border-style:dashed; }
+.migalha { font:13px var(--meta); color:var(--tinta-2); margin-top:18px; }
+.coluna { max-width:720px; margin:0 auto; }
+.duas { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0 28px; }
+.mapa { list-style:none; padding:0; margin:0; }
+.mapa li { position:relative; padding:0 0 22px 52px; }
+.mapa li::before { content:""; position:absolute; left:16px; top:34px; bottom:0; border-left:2px solid var(--regra-2); }
+.mapa li:last-child::before { display:none; }
+.bola { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; border:2px solid var(--regra-2); display:grid; place-items:center; font:700 14px var(--meta); }
+.feito .bola { background:var(--ok); border-color:var(--ok); color:var(--papel); }
+.atual .bola { border-color:var(--destaque); color:var(--destaque); }
+.mapa a { text-decoration:none; }
+.mapa a:hover h3 { text-decoration:underline; }
+.bloco { margin-top:28px; }
+.porque { background:var(--realce); border-left:4px solid var(--destaque); padding:12px 16px; }
+.termo { font:inherit; padding:0; min-height:0; border:0; border-bottom:2px dotted var(--destaque); border-radius:0; }
+.glossa { display:block; font:14px/1.5 var(--meta); background:var(--cartao); border:1px solid var(--regra-2); padding:8px 12px; margin:8px 0; }
+.glossa[hidden] { display:none; }
+.fonte { border:1px solid var(--regra-2); background:var(--cartao); padding:12px 16px; margin-bottom:8px; }
+pre { background:var(--cartao); border:1px solid var(--regra-2); padding:12px; overflow-x:auto; font-size:14px; }
+details { border-bottom:1px solid var(--regra-2); padding:10px 0; }
+summary { cursor:pointer; }
+.fim { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--regra); margin-top:34px; padding-top:16px; }
+
+:root { --mata:#4f7a4a; --mata-2:#3c6139; --chao:#e6dcc0; --caminho:#b98a52; --neve:#fffdf8; --ceu:#dbe8e6; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --mata:#3f6b45; --mata-2:#2d5134; --chao:#252a20; --caminho:#8a683f; --neve:#cfd3d6; --ceu:#1b252b; } }
+:root[data-theme="dark"] { --mata:#3f6b45; --mata-2:#2d5134; --chao:#252a20; --caminho:#8a683f; --neve:#cfd3d6; --ceu:#1b252b; }
+.cenario { position:relative; max-width:640px; margin:18px auto 0; aspect-ratio:400/1120; border:1px solid var(--regra-2); border-radius:14px; overflow:hidden; background:var(--chao); }
+.cenario svg { position:absolute; inset:0; width:100%; height:100%; }
+.marco { position:absolute; width:15%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; display:grid; place-items:center; text-decoration:none; font:900 clamp(18px,4.5vw,28px) var(--titulo);
+  background:var(--cartao); border:4px solid var(--regra-2); box-shadow:0 6px 0 rgba(0,0,0,.25); transition:transform .15s; }
+.marco:hover { transform:translate(-50%,-56%); }
+.marco.feito { background:var(--ok); border-color:var(--neve); color:#fff; }
+.marco.atual { border-color:var(--destaque); color:var(--destaque); animation:pulso 1.8s infinite; }
+@keyframes pulso { 0%,100% { box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 0 0 rgba(200,60,50,.55); } 60% { box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 0 16px rgba(200,60,50,0); } }
+.placa { position:absolute; width:44%; transform:translateY(-50%); background:var(--cartao); border:2px solid var(--caminho); border-radius:8px; padding:8px 10px; text-decoration:none; box-shadow:0 4px 0 rgba(0,0,0,.18); }
+.placa strong { display:block; font:700 clamp(13px,2.6vw,17px)/1.2 var(--titulo); }
+.placa small { font:clamp(10px,2vw,12px) var(--meta); color:var(--tinta-2); }
+.placa.atual { border-color:var(--destaque); }
+.caminhante { position:absolute; width:13%; transform:translate(-50%,-100%); pointer-events:none; animation:passo 1.2s ease-in-out infinite; z-index:2; }
+.caminhante svg { position:static; height:auto; display:block; }
+@keyframes passo { 50% { transform:translate(-50%,-108%); } }
+@media (prefers-reduced-motion:reduce) { .marco.atual,.caminhante { animation:none; } }
+</style>
+</head>
+<body>
+<div class="aviso">Mockup para avaliar a navegação. Textos, durações e materiais são ilustrativos.</div>
+<div class="folha">
+  <div class="logo">Dr. Watsonews</div>
+  <nav><span>Hoje</span><span>Tech</span><span>Política</span><span>IA</span><span>Dossiês</span><a href="#/">Trilhas</a><button id="tema" type="button">Claro / escuro</button></nav>
+  <main id="app"></main>
+</div>
+<script>
+const ETAPAS = [
+  ['Como um computador fala com outro', '1 h', 'O que acontece quando você digita um endereço no navegador.'],
+  ['O que é criptografia', '2 h', 'Trancar uma mensagem para que só o destinatário abra.'],
+  ['Certificados: como saber com quem se fala', '2 h', 'O documento de identidade dos sites.'],
+  ['O que o cadeado do navegador garante', '1 h', 'E o que ele não garante.'],
+  ['A conversa de abertura (TLS)', '2 h', 'Como navegador e servidor combinam o segredo.'],
+  ['Quando dá errado', '2 h', 'Erros comuns, certificados vencidos e golpes.'],
+];
+const $ = id => document.getElementById(id);
+let feitas = new Set([0, 1]);
+try { const s = JSON.parse(localStorage.getItem('mockup-trilha')); if (s) feitas = new Set(s); } catch {}
+const salvar = () => { try { localStorage.setItem('mockup-trilha', JSON.stringify([...feitas])); } catch {} };
+const atual = () => ETAPAS.findIndex((_, i) => !feitas.has(i));
+const barra = () => `<div class="barra"><span style="width:${feitas.size / ETAPAS.length * 100}%"></span></div><div class="meta">${feitas.size} de ${ETAPAS.length} etapas concluídas</div>`;
+
+function catalogo() {
+  const a = atual();
+  return `<h1>Trilhas de estudo</h1>
+  <p class="sub">Não sabe por onde começar? Escolha o que você quer entender. Cada trilha mostra o que estudar, em que ordem e por quê.</p>
+  ${a >= 0 && feitas.size ? `<div class="continuar"><div><div class="chapeu">Continuar de onde parou</div><h3>${ETAPAS[a][0]}</h3><div class="meta">Etapa ${a + 1} · ${ETAPAS[a][1]}</div></div><a class="botao" href="#/etapa/${a}">Retomar →</a></div>` : ''}
+  <h2>O que você quer aprender?</h2>
+  <div class="grade">
+    <div class="cartao"><div class="chapeu">Segurança · do zero</div><h3>Entender como a internet se protege</h3>
+      <p>Certificados, HTTPS e criptografia, sem pré-requisitos.</p><div class="meta">6 etapas · cerca de 10 h</div>${barra()}<a class="botao" href="#/mapa">${feitas.size ? 'Ver trilha' : 'Começar'} →</a></div>
+    <div class="cartao breve"><div class="chapeu">Em breve</div><h3>Saber como uma empresa controla quem entra</h3><p>Identidade, senhas, Active Directory e Kerberos.</p></div>
+    <div class="cartao breve"><div class="chapeu">Em breve</div><h3>Entender como a IA responde</h3><p>Modelos de linguagem, do básico aos agentes.</p></div>
+  </div>`;
+}
+
+// Posições no cenário 400x1120: a trilha sobe de baixo (largada) até o cume.
+const PONTOS = [[110,985],[290,845],[110,705],[290,565],[110,425],[290,285]];
+const LARGADA = [200,1085], CUME = [200,120];
+const trecho = (a, b) => { const m = (a[1] + b[1]) / 2; return `C ${a[0]} ${m}, ${b[0]} ${m}, ${b[0]} ${b[1]}`; };
+const rota = pts => `M ${pts[0].join(' ')} ` + pts.slice(1).map((p, i) => trecho(pts[i], p)).join(' ');
+const pinheiro = ([x, y, e]) => `<g transform="translate(${x} ${y}) scale(${e})"><rect x="-3" y="14" width="6" height="10" fill="#7a5533"/><path d="M0-26 14 0H-14Z" fill="var(--mata)"/><path d="M0-12 18 16H-18Z" fill="var(--mata-2)"/></g>`;
+const ARVORES = [[30,1060,1],[62,1078,.8],[350,1040,1.2],[375,1070,.9],[355,870,.8],[40,860,1.1],[40,775,.7],[360,725,1],[385,760,.8],[30,590,1],[35,480,.7],[365,455,1.1],[40,315,.8],[370,345,.6]];
+
+function caminhante() {
+  return `<svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="4" fill="rgba(0,0,0,.25)"/>
+  <rect x="12" y="34" width="14" height="24" rx="6" fill="#7a5533"/><path d="M22 58l-4 16M38 58l4 16" stroke="#2b2a27" stroke-width="7" stroke-linecap="round"/>
+  <rect x="19" y="32" width="24" height="30" rx="10" fill="#8c1d18"/><circle cx="31" cy="22" r="13" fill="#e9b98d"/>
+  <path d="M17 19q14-22 30 0z" fill="#6b5a3e"/><path d="M14 20h36" stroke="#4f4230" stroke-width="4" stroke-linecap="round"/><circle cx="35" cy="23" r="2" fill="#2b2a27"/>
+  <path d="M52 36v38" stroke="#7a5533" stroke-width="4" stroke-linecap="round"/><path d="M40 42l12 6" stroke="#8c1d18" stroke-width="7" stroke-linecap="round"/></svg>`;
+}
+
+function mapa() {
+  const a = atual();
+  const todos = [LARGADA, ...PONTOS, CUME];
+  const andado = todos.slice(0, (a < 0 ? PONTOS.length + 1 : a + 1) + 1);
+  const pos = ([x, y]) => `left:${x / 4}%;top:${y / 11.2}%`;
+  const onde = a < 0 ? [235, 130] : [PONTOS[a][0], PONTOS[a][1] - 28];
+  return `<div class="coluna"><div class="migalha"><a href="#/">Trilhas</a></div>
+  <h1>Entender como a internet se protege</h1>
+  <p class="sub">Suba a montanha um acampamento por vez. Do alto, você vai saber o que o cadeado do navegador garante.</p>${barra()}
+  <div class="cenario">
+    <svg viewBox="0 0 400 1120" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="400" height="230" fill="var(--ceu)"/><circle cx="335" cy="55" r="24" fill="#e8b84a"/>
+      <path d="M-20 240 90 105l60 70 50-75 75 100 40-45 125 85Z" fill="var(--mata-2)"/>
+      <path d="M200 100l-24 36 14-5 11 11 10-10 17 4ZM90 105l-18 22 12-3 8 8 9-7 10 3Z" fill="var(--neve)"/>
+      <path d="M0 225q100-35 200-5t200-10v45H0Z" fill="var(--chao)"/>
+      <ellipse cx="325" cy="935" rx="55" ry="30" fill="#6ea6b5"/><ellipse cx="65" cy="200" rx="0" ry="0"/>
+      <path d="${rota(todos)}" fill="none" stroke="var(--caminho)" stroke-width="22" stroke-linecap="round"/>
+      <path d="${rota(todos)}" fill="none" stroke="var(--chao)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <path d="${rota(andado)}" fill="none" stroke="var(--destaque)" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"/>
+      ${ARVORES.map(pinheiro).join('')}
+      <g transform="translate(345 610)"><path d="M0 0 30 40H-30Z" fill="#c9772f"/><path d="M0 12 10 40H-10Z" fill="#4a2f1b"/></g>
+      <path d="M200 120V62" stroke="#4f4230" stroke-width="4"/><path d="M202 62h38l-10 12 10 12h-38Z" fill="var(--destaque)"/>
+      <text x="200" y="1108" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="14" fill="var(--tinta)">LARGADA</text>
+    </svg>
+    ${ETAPAS.map(([t, h], i) => { const [x, y] = PONTOS[i]; const est = feitas.has(i) ? 'feito' : i === a ? 'atual' : '';
+      return `<a class="marco ${est}" style="${pos(PONTOS[i])}" href="#/etapa/${i}" aria-label="Etapa ${i + 1}: ${t}">${feitas.has(i) ? '✓' : i + 1}</a>
+      <a class="placa ${est}" style="${x < 200 ? 'left:40%' : 'right:40%'};top:${y / 11.2}%" href="#/etapa/${i}" tabindex="-1"><strong>${t}</strong><small>⛺ ${h}${i === a ? ' · você está aqui' : ''}</small></a>`; }).join('')}
+    <div class="caminhante" style="${pos(onde)}">${caminhante()}</div>
+  </div></div>`;
+}
+
+function etapa(i) {
+  const [t, h, d] = ETAPAS[i];
+  const exemplo = i === 2;
+  return `<div class="coluna"><div class="migalha"><a href="#/">Trilhas</a> › <a href="#/mapa">Como a internet se protege</a> · etapa ${i + 1} de ${ETAPAS.length}</div>
+  <h1>${t}</h1><div class="meta">${h}</div>
+  ${exemplo ? `
+  <div class="bloco porque"><strong>Por que isso vem agora.</strong> Você já sabe trancar uma mensagem. Falta saber se a chave é mesmo de quem diz ser.</div>
+  <div class="bloco"><h2>Em palavras simples</h2><p>Um <button class="termo" type="button" data-g="g1">certificado</button> é como um documento de identidade: diz o nome do site e é assinado por alguém em quem o seu navegador já confia, a <button class="termo" type="button" data-g="g2">autoridade certificadora</button>.</p>
+    <span class="glossa" id="g1" hidden><strong>Certificado:</strong> arquivo que liga o nome de um site à chave pública dele.</span>
+    <span class="glossa" id="g2" hidden><strong>Autoridade certificadora:</strong> organização que confere quem pede o certificado e o assina.</span></div>
+  <div class="bloco"><h2>O que estudar, nesta ordem</h2><ol><li>O que um certificado contém</li><li>Quem assina e por que confiamos</li><li>A cadeia de confiança</li><li>Validade e revogação</li></ol></div>
+  <div class="bloco"><h2>Onde estudar</h2>
+    <div class="fonte"><div class="chapeu">Principal · gratuito</div><strong>[Artigo introdutório sobre certificados]</strong><div class="meta">Texto · 20 min · em português</div></div>
+    <div class="fonte"><div class="chapeu">Se preferir vídeo</div><strong>[Vídeo introdutório]</strong><div class="meta">15 min · legendado</div></div></div>
+  <div class="bloco"><h2>Mão na massa</h2><p>Abra um site, clique no ícone ao lado do endereço e encontre o certificado. Anote quem emitiu e até quando vale.</p></div>
+  <div class="bloco"><h2>Você entendeu se…</h2>
+    <details><summary>Quem garante que o certificado é verdadeiro?</summary><p>A autoridade certificadora que o assinou, e o seu navegador já confia nela.</p></details>
+    <details><summary>O que acontece quando ele vence?</summary><p>O navegador avisa que não consegue mais confiar na identidade do site.</p></details>
+    <details><summary>Um site com cadeado pode ser golpe?</summary><p>Pode. O cadeado protege a conversa, mas não diz se quem está do outro lado é honesto.</p></details></div>
+  <div class="bloco"><h2>Para ir além (opcional)</h2><p>Dossiê de estudo: SSL/TLS · Notícias do jornal sobre certificados</p></div>`
+  : `<p class="bloco">${d}</p><p class="sub">No mockup, só a <a href="#/etapa/2">etapa 3</a> está preenchida. Todas seguem os mesmos blocos.</p>`}
+  <div class="fim">${i ? `<a href="#/etapa/${i - 1}" class="meta">← etapa anterior</a>` : '<a href="#/mapa" class="meta">← mapa da trilha</a>'}
+    <button class="botao" type="button" data-fim="${i}">${feitas.has(i) ? 'Concluída ✓ · avançar →' : 'Marcar como concluída →'}</button></div></div>`;
+}
+
+function rotear() {
+  const [, tela, n] = location.hash.split('/');
+  $('app').innerHTML = tela === 'mapa' ? mapa() : tela === 'etapa' && ETAPAS[n] ? etapa(+n) : catalogo();
+  scrollTo(0, 0);
+  if (tela === 'mapa') document.querySelector('.marco.atual')?.scrollIntoView({ block: 'center' });
+}
+addEventListener('click', e => {
+  const g = e.target.closest('[data-g]');
+  if (g) { $(g.dataset.g).hidden = !$(g.dataset.g).hidden; return; }
+  const f = e.target.closest('[data-fim]');
+  if (f) { const i = +f.dataset.fim; feitas.add(i); salvar(); location.hash = i + 1 < ETAPAS.length ? '#/etapa/' + (i + 1) : '#/mapa'; }
+});
+$('tema').onclick = () => { const r = document.documentElement; const escuro = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; r.dataset.theme = escuro ? 'light' : 'dark'; };
+addEventListener('hashchange', rotear);
+rotear();
+</script>
+</body>
+</html>

@@ -210,6 +210,27 @@ O script da opinião externa não vem liberado em `.claude/settings.json`, entã
 </details>
 
 <details>
+<summary><b>Rotina diária com Codex e agy</b></summary>
+
+`scripts/rotina-diaria.sh` roda o briefing de `tech`, `politica` e `ia` com verificadores de fora da família Claude e o radar `darkweb`. Tudo roda fora do Claude Code, sem gastar cota do Claude:
+
+1. `scripts/externo/triagem.sh <área>`: coleta e Lestrade (feito pelo **Codex**), com lotes em `coleta/lotes/<data>/<área>/`.
+2. `scripts/externo/verificar.sh <área>`: o **Codex** (`codex exec`, só leitura, com busca web) faz o papel do Watson e o **agy** (Gemini, modo plan) faz o do Mycroft. Os prompts saem de `.claude/agents/` e das "Checagens extras" da área. Lotes de risco baixo só passam pelo agy se o Codex não confirmar.
+3. `scripts/externo/consenso.sh <área>`: o Codex aplica o consenso de `.claude/commands/consenso-externo.md` e grava notas e edição no cofre.
+4. Em paralelo, `scripts/externo/radar.sh darkweb`: o Codex faz o radar (sem checagem) seguindo `areas/darkweb.md`.
+5. No fim, `node scripts/jornal.mjs` e `scripts/publicar-site.sh`, que publica o jornal em produção na Vercel (`watsonews.lkamadas.com.br`) pela CLI (`npx vercel`; faça `npx vercel login` uma vez). `PUBLICAR=0` pula a publicação.
+
+Os comandos `/triagem-externa` e `/consenso-externo` continuam valendo para rodar as etapas 1 e 3 dentro do Claude Code.
+
+Requisitos: `codex` e `agy` instalados e logados no seu usuário. Logs em `logs/<data>/`. Para agendar às 9:30 (acorda o PC da suspensão; se ele estava desligado, roda quando ligar):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\agendar-rotina.ps1 -Hora 09:30
+```
+
+</details>
+
+<details>
 <summary><b>Rodar em nuvem</b></summary>
 
 Uma área com a linha `Execução: só nuvem` no topo do arquivo não roda na sua máquina: a coleta se recusa e não baixa nada. É útil para o radar `darkweb`.

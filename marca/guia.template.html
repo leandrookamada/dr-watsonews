@@ -246,7 +246,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
 
 <section id="personagem">
   <h2>Personagem</h2>
-  <p>É o Dr. Watson, não o Sherlock. No projeto, quem faz o trabalho são os coadjuvantes. Três traços o definem e não podem faltar: <strong>chapéu-coco com fita vinho, bigode de pontas viradas e gravata-borboleta</strong>. A lupa é o quarto elemento e só sai de cena quando ele lê ou cumprimenta.</p>
+  <p>É o Dr. Watson, não o Sherlock, que só aparece na cena da Baker Street. No projeto, quem faz o trabalho são os coadjuvantes. Três traços o definem e não podem faltar: <strong>chapéu-coco com fita vinho, bigode de pontas viradas e gravata-borboleta</strong>. A lupa é o quarto elemento e só sai de cena quando ele lê ou cumprimenta.</p>
 
   <h3>Animações</h3>
   <div class="anima">
@@ -257,7 +257,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
   </div>
   <ul>
     <li>A animação troca de quadro sem transição. Nada de suavizar, girar ou deslizar entre pixels.</li>
-    <li>Só uma animação por tela. As demais ficam paradas.</li>
+    <li>Só uma animação por tela. As demais ficam paradas. A cena da Baker Street conta como uma.</li>
     <li>GIF só onde SVG não entra, como em e-mail.</li>
   </ul>
   <p>Dentro de <code>&lt;img&gt;</code>, o navegador não avisa o SVG de que a pessoa pediu movimento reduzido. Por isso a animação entra sempre assim, com o quadro parado no <code>&lt;source&gt;</code>:</p>
@@ -543,7 +543,8 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
     <thead><tr><th>Peça</th><th>Medida</th><th>Regra</th></tr></thead>
     <tbody>
       <tr><th scope="row">Rua</th><td>208 px de altura, 2 px por pixel</td><td>Só no topo da lista. Repete para os lados</td></tr>
-      <tr><th scope="row">221B</th><td>96 × 208 px, a 96 px da borda direita; no celular, encostada</td><td>Uma por tela, com o Dr. Watson de 64 × 96 px. Ele toca uma vez e para</td></tr>
+      <tr><th scope="row">221B</th><td>96 × 208 px, a 96 px da borda direita; no celular, encostada</td><td>Uma por tela, com a porta que abre na cena</td></tr>
+      <tr><th scope="row">Cena</th><td>Pessoas de 64 × 96 px; passo de 12 px por quadro de 80 a 110 ms. De 8 a 17 s, conforme a largura da tela</td><td>O elenco passa, e o Sherlock sai do 221B. Toca na primeira visita e para com ele e o Watson na porta. Botão de 44 px para pausar e ver de novo</td></tr>
       <tr><th scope="row">Placa grande</th><td>Nome de 27 a 46 px, em maiúsculas; borda de 3 px e fio interno</td><td>É o título da página</td></tr>
       <tr><th scope="row">Placa pequena</th><td>44 px de altura, letra de 15 px</td><td>No guia, é o link de volta para a área</td></tr>
       <tr><th scope="row">Porta</th><td>48 × 96 px; 72 × 144 no destaque e no guia; 48 × 96 no celular</td><td>Apoiada na linha de baixo do cartão ou do cabeçalho</td></tr>
@@ -562,7 +563,7 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
     <li>Tudo funciona pelo teclado, com foco visível e o atalho “Pular para o conteúdo” em primeiro.</li>
     <li>A troca de tela leva o foco para o conteúdo e muda o título da aba do navegador.</li>
     <li>Personagem decorativo tem <code>alt=""</code>. Quando ele explica algo, o <code>alt</code> diz o quê.</li>
-    <li>Nada se move sozinho por mais de 5 segundos. Na capa, a animação ({{duracao:investigando}}) para aos 4,3 s, com a lupa no olho, quando o quadro é igual a <code>logo/simbolo.svg</code>. Ela toca na primeira visita à capa e recomeça com o mouse em cima. A de espera é exceção, porque termina com a espera.</li>
+    <li>Nada se move sozinho por mais de 5 segundos. Na capa, a animação ({{duracao:investigando}}) para aos 4,3 s, com a lupa no olho, quando o quadro é igual a <code>logo/simbolo.svg</code>. Ela toca na primeira visita à capa e recomeça com o mouse em cima. A de espera é exceção, porque termina com a espera. A cena da Baker Street também, porque tem botão de pausar.</li>
     <li>Com zoom de 200% e tela de 320 px, a página não rola para o lado.</li>
   </ul>
 </section>

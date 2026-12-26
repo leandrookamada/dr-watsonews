@@ -127,8 +127,17 @@ if (process.argv.includes('--check')) {
   const areas = template.match(/<nav class="areas"[\s\S]*?<\/nav>/)[0];
   assert.deepEqual([...areas.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['#/', '#/ferramentas', '#/baker-street', '#/grafos']);
   assert.equal(template.match(/class="lupa"/g).length, 2);
-  // Grafo: as mesmas funções da página, tiradas do template.
   const trecho = re => template.match(re)[0];
+  // Cena da Baker Street: Sherlock só aparece com a porta aberta, e no fim ficam ele e o Watson, inteiros, na rua.
+  const quadroDaCena = new Function(`${trecho(/^const PASSO = .*$/m)}\n${trecho(/^const PARADO = .*$/m)}\n${trecho(/^function anda\([\s\S]*?^}$/m)}\n${trecho(/^function quadroDaCena[\s\S]*?^}$/m)}\nreturn quadroDaCena;`)();
+  for (const [largura, casa] of [[288, 192], [358, 262], [1407, 1215], [2400, 2208]]) {
+    let t = 0; while (quadroDaCena(t, largura, casa).pessoas.sherlock.x === undefined) t += 50;
+    assert.ok(quadroDaCena(t, largura, casa).aberta, `porta fechada na saída do Sherlock, em ${largura} px`);
+    const { fim } = quadroDaCena(0, largura, casa), ultimo = quadroDaCena(fim, largura, casa), naRua = Object.entries(ultimo.pessoas).filter(([, p]) => p.x !== undefined);
+    assert.deepEqual(naRua.map(([n]) => n), ['watson', 'sherlock']);
+    assert.ok(!ultimo.aberta && naRua.every(([, p]) => p.x >= 0 && p.x + 64 <= largura), `fim da cena fora da rua, em ${largura} px`);
+  }
+  // Grafo: as mesmas funções da página, tiradas do template.
   const { montarGrafo, layoutGrafo } = new Function(`${trecho(/^const nomeDoLink = .*$/m)}\n${trecho(/^function\* montarGrafo[\s\S]*?^}$/m)}\n${trecho(/^function\* layoutGrafo[\s\S]*?^}$/m)}\nreturn { montarGrafo, layoutGrafo };`)();
   const ateOFim = g => { for (;;) { const r = g.next(); if (r.done) return r.value; } };
   const g = ateOFim(montarGrafo([

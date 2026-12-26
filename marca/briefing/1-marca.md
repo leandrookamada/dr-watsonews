@@ -8,7 +8,7 @@ Dr. Watsonews é um briefing diário de notícias com checagem de fatos, feito p
 
 > Quem faz o trabalho pesado são os coadjuvantes.
 
-Lestrade faz a triagem, Watson procura a fonte primária e Mycroft duvida. Sherlock não aparece, e a marca não deve mostrá-lo.
+Lestrade faz a triagem, Watson procura a fonte primária e Mycroft duvida. Sherlock não aparece na marca. A única exceção é a cena da rua, na Baker Street, em que ele sai do 221B.
 
 ## O que a marca precisa dizer
 

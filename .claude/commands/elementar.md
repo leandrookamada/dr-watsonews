@@ -72,6 +72,21 @@ tags: [<área>, <1-3 tags de assunto da lista do arquivo da área>, <até 2 tags
 
 **Por que importa:** <1 frase: quem é afetado, o que muda>
 
+## O que aconteceu
+<2 a 4 parágrafos em ordem: quem, o quê, quando, como foi descoberto ou anunciado, com os números e as citações curtas (atribuídas) que o Watson trouxe>
+
+## Contexto
+<1 ou 2 parágrafos: antecedentes e o que o leitor precisa saber do tema para entender a notícia>
+
+## O que ainda não se sabe
+- <pontos em aberto, segundo as fontes>
+
+## Próximos passos
+- <data: o que acontece>
+
+## Cobertura anterior
+- [[AAAA-MM-DD-<slug>]] · <1 linha sobre o que aquela nota trouxe>
+
 ## Evidências
 - [fonte primária](url)
 - [corroboração independente](url)
@@ -107,6 +122,8 @@ tags: [edicao, <área>]
 
 <sub>Feeds com falha: ...</sub>
 ```
+
+**Aprofundamento.** As seções "O que aconteceu", "Contexto", "O que ainda não se sabe" e "Próximos passos" saem da apuração do Watson (campos de mesmo nome e "detalhes") e, quando trouxerem fatos com fonte, dos achados do Mycroft. Mire em 300 a 600 palavras por nota. Cada fato, número, data e citação precisa estar numa fonte listada em "Evidências": inclua ali toda URL usada no texto. Seção sem material apurado fica de fora; nunca a preencha com suposição. "O que ainda não se sabe" é o que está em aberto no fato; problemas da cobertura (manchete exagerada, fonte fraca) continuam em "Red flags". "Cobertura anterior": até 3 notas de `<cofre>/noticias/` dos últimos 60 dias com a mesma entidade ou o mesmo assunto (procure pelas tags e pelo título); sem nenhuma, omita a seção.
 
 Ordene cada seção por relevância × confiança. `BULLSHIT` e `NÃO VERIFICÁVEL` vão só para a tabela "Descartado".
 Se a nota de edição de hoje já existir, acrescente `## Atualização HH:MM` só com as histórias novas.

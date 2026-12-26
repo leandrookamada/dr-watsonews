@@ -167,6 +167,8 @@ Resumo em 2 a 4 frases, só com o que foi verificado.
 Edição: [[2026-01-05-tech]]
 ```
 
+Depois de "Por que importa" vem o aprofundamento: o que aconteceu, contexto, o que ainda não se sabe, próximos passos e cobertura anterior no cofre, só com o que o Watson apurou em fonte.
+
 O campo `checagem` é `simples` quando só o Watson analisou e `dupla` quando o Mycroft também analisou.
 
 ## Dossiês e estudos

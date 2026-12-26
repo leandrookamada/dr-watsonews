@@ -270,9 +270,22 @@ article.materia h1 { font: 900 clamp(30px, 5vw, 46px)/1.08 var(--titulo); margin
 .bs-rua, .bs-casa, .porta { background-repeat: no-repeat; image-rendering: pixelated; }
 .bs-rua { position: relative; height: 208px; margin: 20px 0 0; background-image: url({{marca:rua/rua.svg}}); background-repeat: repeat-x; background-size: 384px 416px; background-position: right 96px top calc(var(--noite) * -208px); }
 .bs-casa { position: absolute; right: 96px; bottom: 0; width: 96px; height: 208px; background-image: url({{marca:rua/221b.svg}}); background-size: 96px 416px; background-position: 0 calc(var(--noite) * -208px); }
-.bs-casa .boneco { position: absolute; left: -26px; bottom: 6px; }
+.bs-casa .porta { position: absolute; left: 42px; bottom: 24px; }
+.porta-221b { background-image: url({{marca:rua/porta-221b.svg}}); }
+/* A cena: cada pessoa é uma tira de quadros de 64 × 96 px; o script escolhe o quadro e o lugar. */
+.bs-cena { position: absolute; inset: 0; overflow: hidden; }
+.bs-cena i { position: absolute; left: 0; bottom: 0; width: 64px; height: 96px; background-repeat: no-repeat; background-size: auto 192px; background-position: 0 calc(var(--noite) * -96px); image-rendering: pixelated; }
+.bs-moriarty { background-image: url({{marca:rua/elenco-moriarty.png}}); }
+.bs-watson { background-image: url({{marca:rua/elenco-watson.png}}); }
+.bs-sherlock { background-image: url({{marca:rua/elenco-sherlock.png}}); }
+.bs-mycroft { background-image: url({{marca:rua/elenco-mycroft.png}}); }
+.bs-hudson { background-image: url({{marca:rua/elenco-hudson.png}}); }
+.bs-lestrade { background-image: url({{marca:rua/elenco-lestrade.png}}); }
+.bs-tocar { position: absolute; z-index: 1; top: 8px; right: 12px; min-width: 104px; min-height: 44px; padding: 0 14px; font: 700 14px var(--meta); color: var(--tinta); background: var(--cartao); border: 2px solid var(--tinta); cursor: pointer; }
+.bs-tocar:hover { text-decoration: underline; }
+.bs-tocar:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
 .placa { display: inline-block; background: var(--cartao); color: var(--tinta); border: 3px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--cartao), inset 0 0 0 3px var(--regra-2); }
-.bs-rua .placa { position: absolute; z-index: 1; left: clamp(12px, 2.4vw, 32px); top: 18px; padding: 12px 24px 13px; }
+.bs-rua .placa { position: absolute; z-index: 1; left: clamp(12px, 2.4vw, 32px); top: 8px; padding: 12px 24px 13px; }
 .bs-rua .placa h1 { margin: 0; font: 900 clamp(27px, 4vw, 46px)/1 var(--titulo); letter-spacing: .02em; text-transform: uppercase; }
 .bs-rua .placa p { margin: 8px 0 0; font: 700 12px/1.3 var(--meta); letter-spacing: .06em; text-transform: uppercase; color: var(--destaque); }
 /* A cor da porta é da categoria, nunca de um veredito. O nome da categoria está sempre escrito ao lado. */
@@ -353,6 +366,7 @@ article.guia { max-width: 820px; }
 .guia .corpo .g-continue h3 { margin: 0; font-size: 19px; }
 @media (max-width: 600px) {
   .bs-casa { right: 0; }
+  .bs-tocar { top: auto; bottom: -56px; left: 0; right: auto; } .bs-topo { padding-top: 70px; } /* a placa ocupa a rua toda: o botão desce */
   .bs-destaque { gap: 24px 16px; } .bs-destaque > .bs-chamada { flex-basis: 0; } .g-entrada { gap: 16px; }
   .porta.grande { width: 48px; height: 96px; background-size: 96px 192px; background-position-y: calc(var(--noite) * -96px); }
   .porta.grande.aberta, .bs-destaque:hover > .porta.grande, .bs-destaque:focus-within > .porta.grande { background-position-x: -48px; }
@@ -577,7 +591,7 @@ footer a { color: var(--tinta-2); }
     --v-confirmado: #1f6b3a !important; --v-provavel: #1d4f8a !important; --v-exagerado: #9a5200 !important; --v-nao-verificavel: #646464 !important; --v-bullshit: #a3161b !important; }
   body { font-size: 11pt; }
   .folha { max-width: none; padding: 0; }
-  .pular, #tema, .menu, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .porta, .bs-casa, .lab-cmd, .gf-espera, .gf-tipos, .gf-tela, .gf-busca, .gf-linha button, [data-ir], [data-copiar] { display: none !important; }
+  .pular, #tema, .menu, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .porta, .bs-casa, .bs-cena, .bs-tocar, .lab-cmd, .gf-espera, .gf-tipos, .gf-tela, .gf-busca, .gf-linha button, [data-ir], [data-copiar] { display: none !important; }
   .so-impressao { display: inline; }
   #app { outline: 0; }
   .bs-rua { height: auto; background: none; } .bs-rua .placa { position: static; }
@@ -704,6 +718,92 @@ function animarBoneco(el) {
   el.querySelectorAll('img').forEach((img, i) => { img.src = ARTE[el.dataset.boneco][i] + '#' + volta; });
   el.relogio = setTimeout(() => pararBoneco(el), ANIMADA[el.dataset.boneco][1]);
 }
+
+// ---------- Cena da Baker Street ----------
+// O elenco passa pela rua e o Sherlock sai do 221B. A cena é uma conta do tempo: pausar, repetir e mostrar o fim usam a mesma função.
+// A ordem é a de desenho: quem vem depois passa na frente.
+const ELENCO = ['moriarty', 'watson', 'sherlock', 'mycroft', 'hudson', 'lestrade'];
+const PASSO = 12; // px por quadro, a distância entre os pés no desenho: assim o pé não escorrega
+const PARADO = 4, OUTRO = 5, FUMO = 5, LONGE = 7, DEGRAU = 8; // quadros das tiras, na ordem de CENA em marca/sprites.mjs
+function anda(t, inicio, ms, de, ate) {
+  const total = Math.ceil(Math.abs(ate - de) / PASSO), n = Math.floor((t - inicio) / ms), fim = inicio + total * ms;
+  if (n < 0) return { fim };
+  if (n >= total) return { fim, chegou: true, x: ate, q: PARADO };
+  return { fim, x: de + Math.sign(ate - de) * n * PASSO, q: n % 4, vira: ate < de };
+}
+// Onde está cada um no instante t (ms), numa rua de `largura` px com a casa 221B em `casa`. Sem `x`, a pessoa está fora da rua.
+function quadroDaCena(t, largura, casa) {
+  const fora = -64, espreita = Math.round(largura * (largura < 600 ? .2 : .36)); // na tela larga, depois da placa
+  const lestrade = anda(t, 1500, 90, fora, largura), mycroft = anda(t, 700, 110, largura, fora), hudson = anda(t, 4600, 100, fora, largura);
+  let moriarty = anda(t, 0, 110, fora, espreita);
+  const watson = anda(t, 1700, 90, largura, Math.min(casa - 26, largura - 138)); // no celular, abre espaço para o Sherlock
+  if (watson.chegou && (t - watson.fim) % 2600 > 2450) watson.q = OUTRO; // pisca
+  // A porta abre quando o Watson chega e o Moriarty já está à espreita.
+  const abre = Math.max(watson.fim, moriarty.fim) + 300, naRua = abre + 1200, vao = casa + 34, lugar = Math.min(casa + 92, largura - 64);
+  let sherlock = {};
+  if (t >= naRua + 400) {
+    sherlock = anda(t, naRua + 400, 90, vao, lugar);
+    if (sherlock.chegou) {
+      sherlock.vira = true; // olha para o Watson
+      const f = (t - sherlock.fim) % 1800;
+      if (f > 1200) sherlock.q = FUMO + (f > 1500);
+    }
+  } else if (t >= naRua) sherlock = { x: vao, q: PARADO };
+  else if (t >= naRua - 300) sherlock = { x: vao, y: 18, q: DEGRAU };
+  else if (t >= abre + 400) sherlock = { x: vao, y: 28, q: LONGE };
+  // Moriarty vê o Sherlock, leva um susto e volta por onde veio, mais depressa.
+  const susto = naRua + 500, foge = susto + 700;
+  if (t >= foge) { moriarty = anda(t, foge, 80, espreita, fora); if (moriarty.chegou) delete moriarty.x; }
+  else if (t >= susto) moriarty.q = OUTRO;
+  for (const p of [lestrade, mycroft, hudson]) if (p.chegou) delete p.x;
+  const fim = Math.max(lestrade.fim, mycroft.fim, hudson.fim, foge + (espreita - fora) / PASSO * 80, naRua + 3000);
+  if (t >= fim) { watson.q = PARADO; sherlock.q = PARADO; }
+  return { fim, aberta: t >= abre && t < naRua + 1100, pessoas: { lestrade, mycroft, hudson, moriarty, watson, sherlock } };
+}
+const cena = { t: 0, tocando: false, acabou: false, pedido: 0 };
+function desenharCena() {
+  const rua = document.querySelector('.bs-rua');
+  if (!rua) return false;
+  const c = quadroDaCena(cena.acabou ? Infinity : cena.t, rua.clientWidth, rua.querySelector('.bs-casa').offsetLeft);
+  if (!cena.acabou && cena.t >= c.fim) { cena.acabou = true; cena.tocando = false; }
+  for (const [nome, p] of Object.entries(c.pessoas)) {
+    const el = rua.querySelector('.bs-' + nome);
+    el.hidden = p.x === undefined;
+    if (el.hidden) continue;
+    const y = p.y ?? (['moriarty', 'watson', 'sherlock'].includes(nome) ? 6 : 2); // quem só passa anda mais perto do meio-fio
+    el.style.transform = `translate(${p.x}px, ${-y}px)${p.vira ? ' scaleX(-1)' : ''}`;
+    el.style.backgroundPositionX = p.q * -64 + 'px';
+  }
+  rua.querySelector('.porta-221b').classList.toggle('aberta', c.aberta);
+  const rotulo = cena.tocando ? 'Pausar' : cena.acabou ? 'Ver a cena' : 'Continuar', botao = rua.querySelector('[data-cena]');
+  if (botao.textContent !== rotulo) botao.textContent = rotulo;
+  return cena.tocando;
+}
+function tocarCena() {
+  cancelAnimationFrame(cena.pedido);
+  let antes = 0;
+  const quadro = agora => {
+    if (antes) cena.t += Math.min(agora - antes, 100); // aba escondida: a cena espera
+    antes = agora;
+    if (desenharCena()) cena.pedido = requestAnimationFrame(quadro);
+  };
+  cena.pedido = requestAnimationFrame(quadro);
+}
+// Toca na primeira visita. Depois, ou com movimento reduzido, fica no quadro final até a pessoa pedir.
+function abrirCena() {
+  if (!document.querySelector('.bs-rua')) return;
+  if (!cena.vista) { cena.vista = true; cena.tocando = !matchMedia('(prefers-reduced-motion: reduce)').matches; cena.acabou = !cena.tocando; }
+  desenharCena();
+  if (cena.tocando) tocarCena();
+}
+function alternarCena() {
+  cancelAnimationFrame(cena.pedido); // sem isto, a pausa ainda andaria um quadro
+  if (cena.acabou) Object.assign(cena, { t: 0, acabou: false, tocando: true });
+  else cena.tocando = !cena.tocando;
+  desenharCena();
+  if (cena.tocando) tocarCena();
+}
+addEventListener('resize', desenharCena);
 const vazio = (html, nome = 'pose-parado', largura = 96) => `<div class="vazio">${boneco(nome, largura)}<p>${html}</p></div>`;
 
 // ---------- Dados ----------
@@ -988,6 +1088,7 @@ function abasArea() {
         <span class="ac-tit">${esc(n.meta.titulo)}</span>
         <span class="rodape-cartao">${selo(n, false)}${fontesTxt(n)}${checagemTxt(n)}</span></summary>
         <div class="ac-corpo corpo">${p.abertura.innerHTML}
+          ${p.outras ? markdown(p.outras) : ''}
           ${p.evid.textContent.trim() ? `<div class="evidencias"><h4>Evidências</h4>${p.evid.innerHTML}</div>` : ''}
           ${p.flags ? `<div class="ressalvas"><h2>Ressalvas (red flags)</h2>${markdown(p.flags)}</div>` : ''}
           <p class="meta-txt" style="margin-top:12px"><a href="${lnk.n(n.id)}">Abrir como página</a> · ${n.leitura} min de leitura</p></div></details>`;
@@ -1796,7 +1897,7 @@ const telas = {
     const filtros = Object.keys(cats).length > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por categoria">
       <a href="#/baker-street" aria-current="${!cats[c]}">Todos ${guias.length}</a>
       ${Object.entries(cats).sort((a, b) => a[1].nome.localeCompare(b[1].nome)).map(([k, v]) => `<a href="#/baker-street?c=${encodeURIComponent(k)}" aria-current="${k === c}">${esc(v.nome)} ${v.q}</a>`).join('')}</div>` : '';
-    return { titulo: 'Baker Street', html: `<div class="bs-rua"><div class="placa"><h1>Baker Street</h1><p>Guias de quem faz o jornal</p></div><div class="bs-casa">${boneco('corpo', 64)}</div></div>
+    return { titulo: 'Baker Street', html: `<div class="bs-rua"><div class="placa"><h1>Baker Street</h1><p>Guias de quem faz o jornal</p></div><div class="bs-casa"><span class="porta porta-221b"></span></div><div class="bs-cena" aria-hidden="true">${ELENCO.map(n => `<i class="bs-${n}" hidden></i>`).join('')}</div><button type="button" class="bs-tocar" data-cena></button></div>
       <div class="bs-topo"><div><p>Como organizar os agentes, como criar um ambiente para cada tarefa e o que deu certo no caminho.</p></div>${filtros}</div>
       ${lider ? `<section class="bs-destaque" aria-label="Guia em destaque">${portaGuia(lider, ' grande')}<div class="bs-chamada">
         <div class="chapeu">${esc(lider.meta.categoria)}</div>
@@ -1937,6 +2038,7 @@ function rotear() {
   if (rota) pararBoneco(simbolo);
   else if (!simbolo.vista) { simbolo.vista = true; animarBoneco(simbolo); }
   animarBoneco(app.querySelector('[data-boneco="corpo"]'));
+  abrirCena();
   const fim = document.getElementById('fim');
   if (fim) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); animarBoneco(fim.firstElementChild); } }, { threshold: 1 }).observe(fim);
   // Toda rota pertence a uma área; o que não é do Laboratório, da Baker Street ou dos Grafos é do Jornal.
@@ -1997,6 +2099,7 @@ document.addEventListener('click', ev => {
   if (mais) { const y = scrollY; limite += POR_PAGINA; rotear(); scrollTo(0, y); return; }
   const aba = ev.target.closest('[data-aba]');
   if (aba) { trocarAba(aba.dataset.aba); return; }
+  if (ev.target.closest('[data-cena]')) { alternarCena(); return; }
   const ir = ev.target.closest('[data-ir]');
   if (ir) { const alvo = document.getElementById(ir.dataset.ir); if (alvo) { alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); alvo.focus({ preventScroll: true }); } }
 });

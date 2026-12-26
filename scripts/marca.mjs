@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { ALTURA_PORTA, ALTURA_RUA, LARGURA_CASA, LARGURA_PORTA, PORTAS, casa221b, corRua, porta, rua } from '../marca/rua.mjs';
-import { ANIMACOES, CAMADAS, CORES, LEMA, PALAVRA, POSES } from '../marca/sprites.mjs';
+import { ANIMACOES, CAMADAS, CENA, CORES, LEMA, PALAVRA, POSES } from '../marca/sprites.mjs';
 
 const MARCA = fileURLToPath(new URL('../marca', import.meta.url));
 const TINTA = CORES.K, PAPEL = '#f6f1e7', TINTA_ESCURO = '#ece6d9', PAPEL_ESCURO = '#171614', VINHO = '#8c1d18', VINHO_ESCURO = '#e0645c';
@@ -240,6 +240,13 @@ for (const t of ['claro', 'escuro']) {
     + caminhos(TEMA[t](compor(POSES.corpo, 48)), w - 13, ALTURA_RUA - 51))));
 }
 for (const c of Object.keys(PORTAS)) gravar(`rua/porta-${c}.svg`, diaENoite(LARGURA_PORTA * 2, ALTURA_PORTA, 'Porta fechada e aberta', (n, y) => caminhos(porta(), 0, y, 1, corRua(n, c)) + caminhos(porta({ aberta: true }), LARGURA_PORTA, y, 1, corRua(n, c))));
+gravar('rua/porta-221b.svg', diaENoite(LARGURA_PORTA * 2, ALTURA_PORTA, 'Porta do 221B, fechada e aberta', (n, y) => [false, true].map((aberta, i) => caminhos(porta({ aberta, numero: true }), i * LARGURA_PORTA, y, 1, corRua(n, 'grafite'))).join('')));
+// O elenco da cena: uma tira por pessoa, com um quadro ao lado do outro.
+// Em PNG: com tantos quadros, o SVG ficaria mais de dez vezes maior dentro do jornal.
+for (const [nome, quadros] of Object.entries(CENA)) {
+  const tira = tema => { const gs = quadros.map(c => TEMA[tema](compor(c, 48))); return gs[0].map((_, j) => gs.flatMap(g => g[j])); };
+  gravar(`rua/elenco-${nome}.png`, png([...tira('claro'), ...tira('escuro')], 1));
+}
 const mini = compor(['mini'], 16, 16), simb = compor(POSES.simbolo);
 // O ícone da aba troca de contorno sozinho quando o sistema está escuro.
 gravar('icones/favicon.svg', svg(16, 16, 'Dr. Watsonews', `<style>.e{display:none}@media(prefers-color-scheme:dark){.c{display:none}.e{display:inline}}</style><g class="c">${pixels(caminhos(mini))}</g><g class="e">${pixels(caminhos(contornoClaro(mini)))}</g>`));

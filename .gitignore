@@ -3,3 +3,5 @@ coleta/
 cofre/
 config.local.json
 .claude/settings.local.json
+logs/
+.env*
