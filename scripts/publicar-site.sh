@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publica o jornal (jornal/index.html, gerado por scripts/jornal.mjs) em produção no projeto
-# dr-watsonews da Vercel (dr-watsonews.vercel.app e dr-watsonews.lkamadas.com.br).
+# dr-watsonews da Vercel (dr-watsonews.vercel.app e watsonews.lkamadas.com.br).
 #
 # Envia só o index.html, como site estático, pela CLI da Vercel (npx vercel).
 # Autenticação: login da CLI no seu usuário (rode uma vez: npx vercel login) ou VERCEL_TOKEN.
