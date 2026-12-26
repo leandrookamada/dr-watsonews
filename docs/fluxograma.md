@@ -67,5 +67,5 @@ A página pronta (`jornal/index.html`) e o cofre ficam fora do Git. A Vercel cop
 
 De onde a parte C pega as notas reais:
 
-- **Supabase (sugestão):** o site atualiza sozinho. Antes, é preciso terminar o envio do cofre para lá.
+- **Supabase (sugestão):** o site atualiza sozinho. O envio do cofre para lá já existe (`scripts/supabase.mjs`); falta a página ler do banco.
 - **Seu computador:** mais simples, mas você publica com um comando. A parte C não roda sozinha.

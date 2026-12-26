@@ -26,7 +26,7 @@ function rodar(cmd, args, opcoes) {
 
 // Uma nota fictícia de cada tipo.
 const F = '\n\nTexto com **negrito-de-teste**.\n';
-const ficha = () => readFileSync(join(RAIZ, 'scripts', 'jornal.mjs'), 'utf8').match(/const SECOES = \[([\s\S]*?)\];/)[1].match(/'[^']+'/g).map(s => `## ${s.slice(1, -1)}${F}`).join('\n');
+const ficha = () => readFileSync(join(RAIZ, 'scripts', 'cofre.mjs'), 'utf8').match(/const SECOES = \[([\s\S]*?)\];/)[1].match(/'[^']+'/g).map(s => `## ${s.slice(1, -1)}${F}`).join('\n');
 const NOTAS = [
   ['noticias', '2026-01-05-teste', 'n', 'Notícia de teste', () => `area: tech\nsecao: Cybersecurity\nveredito: PROVÁVEL\nconfianca: 72\ncontestado: false\nchecagem: dupla\ntags: [tech]\n---${F}\nEdição: [[2026-01-05-tech]]\n`],
   ['edicoes', '2026-01-05-tech', 'e', '', () => `area: tech\ntags: [tech]\n---${F}\n- [[2026-01-05-teste]]\n`],

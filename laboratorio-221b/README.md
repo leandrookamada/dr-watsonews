@@ -217,11 +217,12 @@ Esta pasta guarda só a documentação. O código fica junto com o do resto do p
 .claude/commands/ferramenta.md   o passo a passo da ficha
 areas/ferramentas.md             escopo, regras, critérios e categorias
 .claude/agents/                  Watson e Mycroft
+scripts/cofre.mjs                as regras que a ficha precisa cumprir
 scripts/jornal.mjs               confere a ficha e gera a página
 jornal/template.html             o visual, no bloco "Laboratório 221B"
 ```
 
-As categorias, as recomendações e as seções obrigatórias estão em `scripts/jornal.mjs` e também nos dois primeiros arquivos. Ao mudar uma, mude nos três. Esta verificação acusa diferença:
+As categorias, as recomendações e as seções obrigatórias estão em `scripts/cofre.mjs` e também nos dois primeiros arquivos. Ao mudar uma, mude nos três. Esta verificação acusa diferença:
 
 ```bash
 node scripts/jornal.mjs --check

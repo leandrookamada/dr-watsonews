@@ -115,6 +115,8 @@ Se a nota de edição de hoje já existir, acrescente `## Atualização HH:MM` s
 
 Rode `node scripts/jornal.mjs`. Ele regera `jornal/index.html` a partir do cofre.
 
+Depois rode `node scripts/supabase.mjs`, que copia o cofre para o banco. Se falhar, a nota continua valendo e vai no próximo envio: não tente contornar. Linhas `IGNORADA`, `RECUSADA`, `FALTA` ou `falhou` vão para a resposta final.
+
 ## 6. Resposta final
 
-Responda com os Destaques e o caminho da nota de edição. Nada mais.
+Responda com os Destaques, o caminho da nota de edição e, se houve problema no envio ao banco, a mensagem. Nada mais.
