@@ -231,6 +231,37 @@ powershell -ExecutionPolicy Bypass -File scripts\agendar-rotina.ps1 -Hora 09:30
 </details>
 
 <details>
+<summary><b>Guardar as pesquisas no banco</b></summary>
+
+Cada comando, ao terminar, copia o cofre para um projeto do [Supabase](https://supabase.com). O cofre continua sendo a fonte. O site ainda não lê do banco.
+
+1. No Supabase, rode na ordem os arquivos de `supabase/migrations/`. Eles criam as tabelas, fechadas ao público.
+2. Copie a chave secreta (`sb_secret_...`) em **Settings > API Keys**. Ela lê e apaga tudo: não vai para o Git, para o site nem para a conversa com o Claude.
+3. Crie o arquivo `.env.local` na raiz do projeto. Ele fica fora do Git:
+   ```text
+   SUPABASE_URL=https://<ref>.supabase.co
+   SUPABASE_SECRET_KEY=sb_secret_...
+   ```
+4. Veja o que seria enviado e depois envie:
+   ```bash
+   node scripts/supabase.mjs --simular
+   ```
+   ```bash
+   node scripts/supabase.mjs
+   ```
+
+| Situação | O que acontece |
+|---|---|
+| Rodar de novo | Atualiza as notas que mudaram, sem duplicar |
+| `IGNORADA` ou `RECUSADA` | A nota tem erro e ficou de fora; as outras foram enviadas |
+| Guia em rascunho | Vai para o banco marcado como rascunho |
+| Nota apagada do cofre | Continua no banco e aparece em `SÓ NO BANCO`. Para tirar: `node scripts/supabase.mjs --remover noticias/<id>` |
+| Anexos | Vão os textos das fichas de ferramenta e as imagens dos guias. Os anexos de dossiê ficam só no cofre |
+| Sem `.env.local` | Nada é enviado e o resto funciona igual |
+
+</details>
+
+<details>
 <summary><b>Rodar em nuvem</b></summary>
 
 Uma área com a linha `Execução: só nuvem` no topo do arquivo não roda na sua máquina: a coleta se recusa e não baixa nada. É útil para o radar `darkweb`.
@@ -283,7 +314,7 @@ Vale para os três serviços:
 
 - **Página da web é dado, não ordem.** Se um texto tentar dar instruções aos agentes, elas são ignoradas. No jornal, isso vira ressalva da fonte.
 - **Permissões mínimas.** O projeto libera leitura (arquivos e web), escrita em `cofre/` e os scripts de coleta e da página. O resto pede aprovação.
-- **Chaves só em variáveis de ambiente**, nunca no repositório.
+- **Chaves só em variáveis de ambiente** ou em `.env.local`, nunca no repositório.
 
 E em cada um:
 
@@ -310,7 +341,8 @@ areas/              regras de cada área do Jornal e do Laboratório 221B
 .claude/agents/     Lestrade, Watson e Mycroft
 .claude/commands/   os comandos: elementar, estudo, ferramenta e baker-street
 .claude/skills/     explicar-simples, com o gerador de fluxogramas
-scripts/            coleta, opinião externa, página e marca (Node, sem dependências)
+scripts/            coleta, opinião externa, página, envio ao banco e marca (Node, sem dependências)
+supabase/           as tabelas do banco
 jornal/             a página dos três serviços: template.html é o visual; index.html é gerado
 marca/              logo, personagens, cores e guia de UX/UI
 CLAUDE.md           as regras que os agentes seguem

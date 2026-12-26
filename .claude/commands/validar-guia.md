@@ -65,6 +65,8 @@ Acrescente ao registro uma linha por problema aceito, inclusive os já corrigido
 
 Escreva o problema de modo que faça sentido sem o guia ao lado: "limite escrito depois de entregar a tarefa", não "passo 5".
 
+Por fim, rode `node scripts/supabase.mjs`, que copia o cofre para o banco (guia em rascunho vai marcado como rascunho). Se falhar, a nota continua valendo e vai no próximo envio: não tente contornar. Linhas `IGNORADA`, `RECUSADA`, `FALTA` ou `falhou` vão para a resposta final.
+
 ## 7. Resposta
 
 Em poucas linhas: acertos da Hudson (como `4 de 5`), quantos problemas por gravidade, o que foi corrigido, o que ficou para a pessoa decidir. Rode `node <skill>/scripts/validar.mjs --padroes <registro>` e, se algo aparecer como `MUDAR A SKILL`, sugira `/validar-guia melhorar`.

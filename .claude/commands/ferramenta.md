@@ -118,6 +118,8 @@ Antes de gravar, confira as regras white hat uma a uma e procure dado sensível 
 
 Rode `node scripts/jornal.mjs`. Se ele disser `RECUSADA`, corrija a ficha e rode de novo. Se disser `AVISO` (IP público, chave ou token), confira cada caso antes de seguir.
 
+Depois rode `node scripts/supabase.mjs`, que copia o cofre para o banco. Se falhar, a nota continua valendo e vai no próximo envio: não tente contornar. Linhas `IGNORADA`, `RECUSADA`, `FALTA` ou `falhou` vão para a resposta final.
+
 ## 6. Resposta final
 
 Responda com:

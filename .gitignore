@@ -2,6 +2,7 @@ jornal/index.html
 coleta/
 cofre/
 config.local.json
+.env.local
 .claude/settings.local.json
 logs/
 .env*
