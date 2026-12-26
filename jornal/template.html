@@ -382,6 +382,10 @@ footer a { color: var(--tinta-2); }
   .dossie-wrap .m-cab { grid-area: cab; }
   .dossie-wrap .indice { grid-area: indice; position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
   .dossie-wrap .indice ol { columns: auto; }
+  /* A régua ao lado dos itens se preenche até a seção que está sendo lida. */
+  .dossie-wrap .indice li { border-left: 3px solid var(--regra-2); padding: 3px 0 3px 12px; }
+  .dossie-wrap .indice li:has(~ li [aria-current]), .dossie-wrap .indice li:has([aria-current]) { border-left-color: var(--destaque); }
+  .dossie-wrap .indice [aria-current] { color: var(--destaque); font-weight: 700; }
   .dossie-wrap .corpo { grid-area: corpo; max-width: 780px; }
 }
 @media (min-width: 1400px) {
@@ -499,6 +503,10 @@ footer a { color: var(--tinta-2); }
 .lab .indice ol { list-style: none; padding-left: 0; }
 .lab .indice button { text-decoration: none; color: var(--tinta-2); padding: 3px 0; }
 .lab .indice button:hover { color: var(--sinal); }
+@media (min-width: 1200px) {
+  .lab .dossie-wrap .indice [aria-current] { color: var(--sinal); }
+  .lab .dossie-wrap .indice li:has(~ li [aria-current]), .lab .dossie-wrap .indice li:has([aria-current]) { border-left-color: var(--sinal); }
+}
 .lab .corpo a { color: var(--sinal); }
 .lab .corpo h2 { font: 900 30px/1.15 var(--titulo); border-top: 3px solid var(--regra); padding-top: 10px; margin: 44px 0 12px; }
 .lab .corpo > h2:first-child { margin-top: 0; }
@@ -1949,7 +1957,31 @@ function rotear() {
   const mesmaPagina = rotaAnterior && caminho === rotaAnterior.split('?')[0];
   if (!mesmaPagina) { window.scrollTo(0, 0); if (rotaAnterior !== '') app.focus({ preventScroll: true }); }
   rotaAnterior = hash || ' ';
+  secaoEscolhida = null;
+  acompanharLeitura();
 }
+
+// ---------- Sumário que acompanha a leitura (fichas e dossiês) ----------
+// A seção atual é a última que passou da linha de leitura, a um quarto da tela. Perto do fim da página essa linha desce até
+// o rodapé: sem isso, as últimas seções, curtas demais para chegar ao topo, nunca seriam marcadas.
+let secaoEscolhida = null; // item clicado no sumário: vale até a pessoa voltar a rolar
+function acompanharLeitura() {
+  const nav = document.querySelector('.dossie-wrap .indice');
+  if (!nav) return;
+  const itens = [...nav.querySelectorAll('[data-ir]')];
+  const falta = document.documentElement.scrollHeight - innerHeight - scrollY;
+  const linha = innerHeight * (1 - .75 * Math.min(1, Math.max(0, falta / innerHeight)));
+  const atual = secaoEscolhida || itens.findLast(b => document.getElementById(b.dataset.ir).getBoundingClientRect().top <= linha) || itens[0];
+  if (atual.hasAttribute('aria-current')) return;
+  itens.forEach(b => b.removeAttribute('aria-current'));
+  atual.setAttribute('aria-current', 'location');
+  // Sumário mais alto que a tela: ele rola por dentro para manter o item à vista, sem mexer na página.
+  const a = atual.getBoundingClientRect(), n = nav.getBoundingClientRect();
+  if (a.top < n.top + 40 || a.bottom > n.bottom - 40) nav.scrollTop += a.top - n.top - n.height / 2;
+}
+addEventListener('scroll', acompanharLeitura, { passive: true });
+addEventListener('resize', acompanharLeitura);
+for (const e of ['scrollend', 'wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(e, () => { secaoEscolhida = null; }, { passive: true });
 
 // ---------- Áreas do site ----------
 const nomesAreas = [...document.querySelectorAll('#areas a')];
@@ -1998,7 +2030,7 @@ document.addEventListener('click', ev => {
   const aba = ev.target.closest('[data-aba]');
   if (aba) { trocarAba(aba.dataset.aba); return; }
   const ir = ev.target.closest('[data-ir]');
-  if (ir) { const alvo = document.getElementById(ir.dataset.ir); if (alvo) { alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); alvo.focus({ preventScroll: true }); } }
+  if (ir) { const alvo = document.getElementById(ir.dataset.ir); if (ir.closest('.indice')) { secaoEscolhida = ir; acompanharLeitura(); } if (alvo) { alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); alvo.focus({ preventScroll: true }); } }
 });
 // O sumário do guia fecha ao escolher um item, ao clicar fora e com Esc.
 // Ao abrir sem espaço para a lista, a barra sobe para o topo da tela.
