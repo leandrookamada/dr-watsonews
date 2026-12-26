@@ -6,7 +6,8 @@
 #   2. scripts/externo/verificar.sh <área>  -> Watson = Codex, Mycroft = agy
 #   3. scripts/externo/consenso.sh <área>   -> consenso, notas e edição (Codex)
 # Em paralelo: scripts/externo/radar.sh darkweb (radar, sem checagem, Codex).
-# No fim: node scripts/jornal.mjs e scripts/publicar-site.sh (Vercel; PUBLICAR=0 pula).
+# No fim: node scripts/jornal.mjs, scripts/publicar-site.sh (Vercel; PUBLICAR=0 pula) e
+# scripts/supabase.mjs (cópia do cofre no banco; BANCO=0 pula; sem .env.local, nada é enviado).
 #
 # Agendado pelo Agendador de Tarefas do Windows (ver scripts/agendar-rotina.ps1).
 # Logs em logs/<AAAA-MM-DD>/. Variáveis opcionais: AREAS (padrão "tech politica ia"),
@@ -47,4 +48,6 @@ wait
 
 node scripts/jornal.mjs
 [[ ${PUBLICAR:-1} == 0 ]] || bash scripts/publicar-site.sh || echo "publicação do site falhou"
+# Depois do site, para o banco não atrasar a publicação. Se falhar, as notas vão no próximo envio.
+[[ ${BANCO:-1} == 0 ]] || node scripts/supabase.mjs || echo "cópia para o banco falhou ou ficou incompleta"
 echo "=== $(date '+%F %T') fim"

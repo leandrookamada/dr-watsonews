@@ -219,6 +219,7 @@ O script da opinião externa não vem liberado em `.claude/settings.json`, entã
 3. `scripts/externo/consenso.sh <área>`: o Codex aplica o consenso de `.claude/commands/consenso-externo.md` e grava notas e edição no cofre.
 4. Em paralelo, `scripts/externo/radar.sh darkweb`: o Codex faz o radar (sem checagem) seguindo `areas/darkweb.md`.
 5. No fim, `node scripts/jornal.mjs` e `scripts/publicar-site.sh`, que publica o jornal em produção na Vercel (`watsonews.lkamadas.com.br`) pela CLI (`npx vercel`; faça `npx vercel login` uma vez). `PUBLICAR=0` pula a publicação.
+6. Por último, `node scripts/supabase.mjs` copia o cofre para o banco, se ele estiver configurado (veja "Guardar as pesquisas no banco"). `BANCO=0` pula.
 
 Os comandos `/triagem-externa` e `/consenso-externo` continuam valendo para rodar as etapas 1 e 3 dentro do Claude Code.
 
