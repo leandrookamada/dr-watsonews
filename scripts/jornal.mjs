@@ -1,95 +1,9 @@
 // Gera jornal/index.html a partir das notas do cofre Obsidian (<cofre>/noticias, edicoes, dossies, ferramentas e baker-street).
 // Uso: node scripts/jornal.mjs   |   node scripts/jornal.mjs --check (só valida o parser)
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
-import { join, basename } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import assert from 'node:assert/strict';
-
-const RAIZ = fileURLToPath(new URL('..', import.meta.url));
-const caminho = (...p) => join(RAIZ, ...p);
-// Caminho do cofre: campo "cofre" de config.local.json (fora do git); sem ele, cofre/ dentro do projeto.
-const CONFIG = join(RAIZ, 'config.local.json');
-const COFRE = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')).cofre : join(RAIZ, 'cofre');
-
-// Frontmatter só no subconjunto usado aqui: `chave: valor`, listas `[a, b]` e listas em linhas `- a`
-// (é assim que o Obsidian grava as propriedades editadas pela interface dele).
-export function parseNota(texto) {
-  // Notas gravadas pelo pipeline externo (PowerShell) podem vir com BOM UTF-8, que quebraria o `^---`.
-  const raw = texto.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
-  const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
-  const meta = {};
-  if (m) {
-    let ultima = '';
-    for (const linha of m[1].split('\n')) {
-      const item = linha.match(/^\s*-\s+(.+)$/);
-      if (item && ultima) {
-        if (!Array.isArray(meta[ultima])) meta[ultima] = [];
-        meta[ultima].push(item[1].trim().replace(/^(["'])(.*)\1$/, '$2'));
-        continue;
-      }
-      const i = linha.indexOf(':');
-      if (i < 0) continue;
-      const chave = linha.slice(0, i).trim();
-      let v = linha.slice(i + 1).trim();
-      if (v.startsWith('[') && v.endsWith(']')) v = v.slice(1, -1).split(',').map(s => s.trim()).filter(Boolean);
-      else if (/^-?\d+(\.\d+)?$/.test(v)) v = Number(v);
-      else if (v === 'true' || v === 'false') v = v === 'true';
-      else v = v.replace(/^(["'])(.*)\1$/, '$2');
-      meta[chave] = v;
-      ultima = v === '' ? chave : '';
-    }
-  }
-  return { meta, corpo: m ? raw.slice(m[0].length) : raw };
-}
-
-// Rascunho não entra no HTML. Na dúvida (qualquer valor que não seja vazio ou "false"), é rascunho.
-export const ehRascunho = meta => !['', 'false'].includes(String(meta.rascunho ?? '').trim().toLowerCase());
-
-// Fichas de ferramenta: as mesmas categorias, recomendações e seções de areas/ferramentas.md e .claude/commands/ferramenta.md.
-const CATEGORIAS = ['Reconhecimento e varredura', 'Web e APIs', 'Redes e tráfego', 'Senhas e credenciais', 'Exploração e pós-exploração',
-  'Active Directory e identidade', 'Cloud e contêineres', 'Wireless e hardware', 'Engenharia reversa', 'Forense e resposta', 'Detecção e defesa'];
-const RECOMENDACOES = ['ADOTAR', 'EXPERIMENTAR', 'SITUACIONAL', 'EVITAR'];
-const SECOES = ['Em 30 segundos', 'Ficha técnica', 'Uso autorizado', 'Como funciona por dentro', 'Instalação segura', 'Laboratório',
-  'Tutorial passo a passo', 'Limites e falsos resultados', 'Como detectar e se defender', 'Avaliação', 'Fontes'];
-
-// Ficha com erro fica fora do jornal; o resto é gerado normalmente.
-export function errosDaFicha({ meta, corpo }) {
-  const erros = ['titulo', 'data', 'resumo', 'versao', 'licenca'].filter(k => !meta[k]).map(k => `falta o campo "${k}"`);
-  if (!CATEGORIAS.includes(meta.categoria)) erros.push(`categoria inválida: ${meta.categoria}`);
-  if (!RECOMENDACOES.includes(meta.recomendacao)) erros.push(`recomendação inválida: ${meta.recomendacao}`);
-  if (!['real', 'parcial', 'documental'].includes(meta.lab)) erros.push(`lab inválido: ${meta.lab}`);
-  if (meta.nota !== undefined && !(typeof meta.nota === 'number' && meta.nota >= 0 && meta.nota <= 5)) erros.push('nota fora de 0 a 5');
-  const semCodigo = corpo.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, '');
-  const titulos = [...semCodigo.matchAll(/^## (.+)$/gm)].map(m => m[1].trim());
-  return [...erros, ...SECOES.filter(s => !titulos.includes(s)).map(s => `falta a seção "${s}"`)];
-}
-
-// Avisos pedem conferência humana: número de versão com quatro partes também parece IP.
-const IP_LIVRE = /^(0|10|127|22[4-9]|23\d|24\d|25[0-5])\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|^169\.254\.|^192\.0\.2\.|^198\.51\.100\.|^203\.0\.113\./;
-export function avisosDaFicha(texto) {
-  const ips = [...new Set(texto.match(/(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?!\.?\d)/g) || [])].filter(ip => !IP_LIVRE.test(ip));
-  const avisos = ips.map(ip => `possível IP público: ${ip}`);
-  if (/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(texto)) avisos.push('chave privada no texto');
-  if (/\b(ghp_[A-Za-z0-9]{36}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[abpr]-[\w-]{10,})/.test(texto)) avisos.push('possível token no texto');
-  return avisos;
-}
-
-// Imagens de um guia ficam em baker-street/imagens/ e vão dentro do HTML, que continua sendo um arquivo só.
-const TIPOS = { png: 'png', jpg: 'jpeg', jpeg: 'jpeg', webp: 'webp' };
-export function embutirImagens(corpo, ler) {
-  return corpo.replace(/\]\((imagens\/[\w-]+\.(png|jpe?g|webp))\)/g, (tudo, arq, ext) => {
-    const dados = ler(arq);
-    return dados ? `](data:image/${TIPOS[ext]};base64,${dados.toString('base64')})` : tudo;
-  });
-}
-
-function lerPasta(pasta) {
-  const dir = join(COFRE, pasta);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter(f => f.endsWith('.md'))
-    .map(f => ({ id: basename(f, '.md'), ...parseNota(readFileSync(join(dir, f), 'utf8')) }));
-}
+import { caminho, COFRE, CATEGORIAS, RECOMENDACOES, SECOES, parseNota, lerPasta, ehRascunho, errosDaFicha, avisosDaFicha, embutirImagens } from './cofre.mjs';
 
 if (process.argv.includes('--check')) {
   const { meta, corpo } = parseNota('---\r\ntitulo: "A: b"\r\nconfianca: 71\r\ncontestado: false\r\ntags: [tech, ia]\r\n---\r\ntexto');

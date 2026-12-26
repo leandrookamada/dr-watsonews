@@ -62,8 +62,8 @@ Escreva em português, direto, com frases curtas. Um passo, uma ação. Para cit
 
 ## 3. Validar
 
-Siga a parte 1 de `.claude/commands/validar-guia.md` com a nota que você gravou: script, dois leitores, correção e registro.
+Siga a parte 1 de `.claude/commands/validar-guia.md` com a nota que você gravou: script, dois leitores, correção, registro e envio ao banco.
 
 ## 4. Resposta final
 
-Responda com o caminho da nota, a lista dos `[CONFERIR]` que ficaram e como publicar: trocar `rascunho` para `false` e rodar `node scripts/jornal.mjs`. Nada mais.
+Responda com o caminho da nota, a lista dos `[CONFERIR]` que ficaram e como publicar: trocar `rascunho` para `false`, rodar `node scripts/jornal.mjs` e `node scripts/supabase.mjs`. Se houve problema no envio ao banco, a mensagem. Nada mais.
