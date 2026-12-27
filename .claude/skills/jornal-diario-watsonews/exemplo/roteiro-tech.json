@@ -1,0 +1,323 @@
+{
+ "area": "tech",
+ "data": "27/12/2026",
+ "extenso": "27 de dezembro de 2026",
+ "titulo": "Hospitais de volta ao papel e o golpe do formulário falso",
+ "principais": [
+  {
+   "id": "2026-12-27-orlando-health-artex",
+   "motivo": "Mostra como um ataque digital atrapalha o atendimento de saúde, algo que qualquer pessoa entende."
+  },
+  {
+   "id": "2026-12-27-supre-cartoes",
+   "motivo": "Quem compra pela internet pode encontrar esse golpe, e há um sinal simples para desconfiar."
+  }
+ ],
+ "linhas": [
+  {
+   "bloco": "gancho",
+   "quem": "Lestrade",
+   "fala": "Ataque digital faz rede de hospitais voltar a aceitar pedidos em papel!",
+   "tela": "TELA CHEIA: monitor apagado e prancheta de papel sobre um balcão de hospital; faixa \"ALERTA\"; selo do veredito",
+   "ids": [
+    "2026-12-27-orlando-health-artex"
+   ],
+   "veredito": "CONFIRMADO 93,5"
+  },
+  {
+   "bloco": "abertura",
+   "quem": "Dr. Watson",
+   "fala": "Jornal do Dr. Watsonews, tecnologia. Domingo, vinte e sete de dezembro.",
+   "tela": "MESA: os dois sentados na bancada; letreiro \"Dr. Watsonews\" ao fundo; legenda \"TECNOLOGIA · 27/12/2026\"",
+   "ids": [],
+   "veredito": ""
+  },
+  {
+   "bloco": "principal1",
+   "quem": "Lestrade",
+   "fala": "A Orlando Health, nos Estados Unidos, desligou parte dos sistemas para conter o ataque.",
+   "tela": "MESA + TELÃO: mapa da Flórida com um ponto; \"Orlando Health · sistemas desligados em 20/12\"; selo do veredito",
+   "ids": [
+    "2026-12-27-orlando-health-artex"
+   ],
+   "veredito": "CONFIRMADO 93,5"
+  },
+  {
+   "bloco": "principal1",
+   "quem": "Dr. Watson",
+   "fala": "É como fechar o registro quando um cano estoura: evita um estrago maior.",
+   "tela": "TELA CHEIA: cano pingando e mão fechando o registro; ao lado, computadores sendo desligados um a um",
+   "ids": [
+    "2026-12-27-orlando-health-artex"
+   ],
+   "veredito": "CONFIRMADO 93,5"
+  },
+  {
+   "bloco": "principal1",
+   "quem": "Lestrade",
+   "fala": "Só que equipes perderam acesso aos prontuários!",
+   "tela": "MESA + TELÃO: tela de computador com a ficha do paciente em branco; legenda \"Prontos-socorros da Flórida: abertos\"",
+   "ids": [
+    "2026-12-27-orlando-health-artex"
+   ],
+   "veredito": "CONFIRMADO 93,5"
+  },
+  {
+   "bloco": "principal1",
+   "quem": "Dr. Watson",
+   "fala": "Prontuário é a ficha do paciente: doenças, remédios, exames. Sem ela, atender fica mais difícil.",
+   "tela": "TELA CHEIA: ficha genérica, sem nome, com três itens que surgem conforme a fala: doenças, remédios, exames",
+   "ids": [
+    "2026-12-27-orlando-health-artex"
+   ],
+   "veredito": "CONFIRMADO 93,5"
+  },
+  {
+   "bloco": "principal1",
+   "quem": "Lestrade",
+   "fala": "Roubaram dados dos pacientes?",
+   "tela": "MESA: Lestrade se vira para Watson",
+   "ids": [
+    "2026-12-27-orlando-health-artex"
+   ],
+   "veredito": "CONFIRMADO 93,5"
+  },
+  {
+   "bloco": "principal1",
+   "quem": "Dr. Watson",
+   "fala": "Ainda não se sabe. Uma dica: tenha em casa a lista dos seus remédios.",
+   "tela": "MESA + TELÃO: \"Ainda não se sabe: se houve acesso a dados e quando tudo volta\"; depois, papel com \"Meus remédios\" e legenda \"Dica do Watson\"",
+   "ids": [
+    "2026-12-27-orlando-health-artex"
+   ],
+   "veredito": "CONFIRMADO 93,5"
+  },
+  {
+   "bloco": "passagem",
+   "quem": "Dr. Watson",
+   "fala": "Outro assunto: um golpe nas compras pela internet.",
+   "tela": "VINHETA: \"NOTÍCIA 2 · COMPRAS PELA INTERNET\"; volta para a mesa",
+   "ids": [],
+   "veredito": ""
+  },
+  {
+   "bloco": "principal2",
+   "quem": "Lestrade",
+   "fala": "A loja australiana Supré avisou mais de trinta e dois mil clientes: dados de cartão podem ter sido roubados.",
+   "tela": "MESA + TELÃO: mapa da Austrália; \"Supré · mais de 32 mil avisados · período: 10/11 a 24/12\"; selo do veredito",
+   "ids": [
+    "2026-12-27-supre-cartoes"
+   ],
+   "veredito": "CONFIRMADO 92,5"
+  },
+  {
+   "bloco": "principal2",
+   "quem": "Dr. Watson",
+   "fala": "O site era verdadeiro, mas um programa escondido mostrava um formulário de pagamento falso.",
+   "tela": "TELA CHEIA: página de loja genérica; um formulário falso desliza e cobre o verdadeiro; \"Aparecia só para parte dos visitantes\"",
+   "ids": [
+    "2026-12-27-supre-cartoes"
+   ],
+   "veredito": "CONFIRMADO 92,5"
+  },
+  {
+   "bloco": "principal2",
+   "quem": "Lestrade",
+   "fala": "Que pedia até o código de segurança!",
+   "tela": "MESA + TELÃO: formulário com três campos: número, validade e código; o último pisca",
+   "ids": [
+    "2026-12-27-supre-cartoes"
+   ],
+   "veredito": "CONFIRMADO 92,5"
+  },
+  {
+   "bloco": "principal2",
+   "quem": "Dr. Watson",
+   "fala": "Aquele número curto, geralmente no verso, que ajuda a provar que o cartão está com você.",
+   "tela": "TELA CHEIA: verso de cartão genérico; círculo no campo do código, preenchido com \"•••\"",
+   "ids": [
+    "2026-12-27-supre-cartoes"
+   ],
+   "veredito": "CONFIRMADO 92,5"
+  },
+  {
+   "bloco": "principal2",
+   "quem": "Lestrade",
+   "fala": "Dava para desconfiar?",
+   "tela": "MESA: Lestrade com o bloco de notas, olhando para Watson; legenda \"Cartões capturados: total desconhecido\"",
+   "ids": [
+    "2026-12-27-supre-cartoes"
+   ],
+   "veredito": "CONFIRMADO 92,5"
+  },
+  {
+   "bloco": "principal2",
+   "quem": "Dr. Watson",
+   "fala": "Sim: o cliente tinha de preencher tudo de novo. Se acontecer, confira o extrato e, em caso de suspeita, troque o cartão.",
+   "tela": "TELA CHEIA: o mesmo formulário aparece duas vezes; depois, três passos: \"Desconfie\", \"Confira o extrato\", \"Peça outro cartão\"",
+   "ids": [
+    "2026-12-27-supre-cartoes"
+   ],
+   "veredito": "CONFIRMADO 92,5"
+  },
+  {
+   "bloco": "passagem",
+   "quem": "Lestrade",
+   "fala": "Agora, o giro: telefonia e arte digital.",
+   "tela": "VINHETA: \"GIRO\" com dois ícones: telefone e flor; volta para a mesa",
+   "ids": [],
+   "veredito": ""
+  },
+  {
+   "bloco": "giro",
+   "quem": "Lestrade",
+   "fala": "A operadora canadense Rogers avisou que dados de clientes podem ter sido expostos. Cuidado com falsos atendentes.",
+   "tela": "MESA + TELÃO: mapa do Canadá e telefone tocando; \"Clientes de internet e TV em 3 províncias\"; selo do veredito",
+   "ids": [
+    "2026-12-27-rogers"
+   ],
+   "veredito": "CONFIRMADO 94"
+  },
+  {
+   "bloco": "giro",
+   "quem": "Dr. Watson",
+   "fala": "Um programa de computador preenche letras e silhuetas com flores, sem ninguém posicionar uma a uma.",
+   "tela": "TELA CHEIA: contorno de uma letra se enche de flores e folhas; \"Projeto de Lingdong Huang, MIT Media Lab\"; selo do veredito",
+   "ids": [
+    "2026-12-27-flores-voronoi"
+   ],
+   "veredito": "CONFIRMADO 85"
+  },
+  {
+   "bloco": "fechamento",
+   "quem": "Dr. Watson",
+   "fala": "Na dúvida, confira. A checagem completa está em watsonews.lkamadas.com.br.",
+   "tela": "MESA: os dois na bancada; cartão final \"Dr. Watsonews\" e \"watsonews.lkamadas.com.br\"",
+   "ids": [],
+   "veredito": ""
+  }
+ ],
+ "explicacoes": [
+  {
+   "linha": 1,
+   "texto": "Orlando Health descrita como rede de hospitais (a nota diz \"rede\" e cita prontos-socorros na Flórida).",
+   "origem": "conhecimento geral"
+  },
+  {
+   "linha": 4,
+   "texto": "Comparação do desligamento com fechar o registro da água quando um cano estoura.",
+   "origem": "conhecimento geral"
+  },
+  {
+   "linha": 6,
+   "texto": "O que é um prontuário e por que a falta dele dificulta o atendimento.",
+   "origem": "conhecimento geral"
+  },
+  {
+   "linha": 8,
+   "texto": "Dica de ter em casa a lista de remédios; não é orientação da rede.",
+   "origem": "conhecimento geral"
+  },
+  {
+   "linha": 11,
+   "texto": "O código ocultava o formulário legítimo e exibia campos falsos a parte dos visitantes.",
+   "origem": "nota"
+  },
+  {
+   "linha": 13,
+   "texto": "O que é o código de segurança do cartão e para que serve.",
+   "origem": "conhecimento geral"
+  },
+  {
+   "linha": 15,
+   "texto": "O sinal era preencher os campos novamente; acompanhar o extrato e pedir a substituição do cartão em caso de suspeita.",
+   "origem": "nota"
+  },
+  {
+   "linha": 17,
+   "texto": "Dados de contato e número da conta ajudam alguém a se passar por atendente.",
+   "origem": "nota"
+  }
+ ],
+ "fora": [
+  {
+   "id": "2026-12-27-windows31",
+   "motivo": "Curiosa, mas exige explicar código-fonte e a origem não autenticada; não cabe numa frase."
+  },
+  {
+   "id": "2026-12-27-nexi-transacoes",
+   "motivo": "Também trata de dados de cartão; seria repetir o tema da Supré."
+  },
+  {
+   "id": "2026-12-27-vodafone",
+   "motivo": "Parecida com a da Rogers, que já traz o alerta sobre golpes."
+  },
+  {
+   "id": "2026-12-27-wireshark-correcoes",
+   "motivo": "Programa usado por especialistas em redes; não afeta o grande público."
+  },
+  {
+   "id": "2026-12-27-kali-2026-4",
+   "motivo": "Sistema para profissionais de segurança."
+  },
+  {
+   "id": "2026-12-27-asahi-linux-7-4",
+   "motivo": "Interessa a quem usa Linux em computadores da Apple."
+  },
+  {
+   "id": "2026-12-27-cmu-arvore-bplus",
+   "motivo": "Exercício de curso de bancos de dados; técnica demais."
+  },
+  {
+   "id": "2026-12-27-nvidia-euv",
+   "motivo": "Exige explicar como se fabricam chips; não cabe numa frase."
+  },
+  {
+   "id": "2026-12-27-dav1d",
+   "motivo": "O ganho maior só aparece em máquinas com muitos processos paralelos; exige ressalva técnica."
+  },
+  {
+   "id": "2026-12-27-mpeg",
+   "motivo": "Patentes de formatos de vídeo; interessa a desenvolvedores."
+  },
+  {
+   "id": "2026-12-27-false-sharing",
+   "motivo": "Teste de memória de processador; técnica demais."
+  },
+  {
+   "id": "2026-12-27-jazelle",
+   "motivo": "Tecnologia antiga de processador; técnica demais."
+  },
+  {
+   "id": "2026-12-27-json-gpu",
+   "motivo": "Algoritmo experimental; técnica demais."
+  }
+ ],
+ "pronuncias": [
+  {
+   "termo": "Watsonews",
+   "dica": "uótson-níus"
+  },
+  {
+   "termo": "Orlando Health",
+   "dica": "orlândo rélf"
+  },
+  {
+   "termo": "Supré",
+   "dica": "su-prê; confirmar"
+  },
+  {
+   "termo": "Rogers",
+   "dica": "ró-djers"
+  },
+  {
+   "termo": "watsonews.lkamadas.com.br",
+   "dica": "uótson-níus ponto éle-kamadas ponto com ponto bê-erre"
+  }
+ ],
+ "duvidas": [
+  "A Orlando Health atribui o ataque a uma ferramenta de inteligência artificial (ARTEX), sem confirmação independente. Ficou fora para não abrir outra explicação. Quer incluir?",
+  "São 2 notícias principais, para explicar melhor cada uma. Prefere 3 mais curtas, com a Rogers como terceira?",
+  "A dica de ter em casa a lista de remédios é nossa, não da nota. Manter?"
+ ]
+}
