@@ -234,6 +234,18 @@ No centro do cabeçalho ficam **O Jornal**, **Laboratório 221B**, **Baker Stree
 
 `Ctrl + Alt + ↓` vai para a próxima área e `Ctrl + Alt + ↑` volta para a anterior. Alguns sistemas usam essas teclas para outra coisa, como trocar de área de trabalho ou girar a tela. Nesse caso, o navegador não recebe o atalho: use o menu.
 
+### Como a capa mostra as áreas
+
+O seletor **Exibir as áreas**, acima das notícias, tem três modos:
+
+| Modo | O que mostra |
+|---|---|
+| Colunas | Tech, Política e IA lado a lado. Precisa de tela com 1024 px ou mais |
+| Uma por vez | Só uma área, com abas para trocar |
+| Empilhadas | Uma área embaixo da outra |
+
+A escolha fica salva no navegador. Quem nunca escolheu vê colunas em tela de 1800 px ou mais e áreas empilhadas nas menores.
+
 ### Grafos
 
 Mostra tudo o que está na página como pontos ligados, no estilo do Obsidian.

@@ -47,6 +47,7 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 5. Impressão e contraste forçado.
 6. Quatro áreas no centro do cabeçalho, com uma lupa em cada ponta do bloco, e as seções do Jornal em um segundo nível.
 7. Grafos: tela de espera com progresso, desenho em canvas e uma lista equivalente para teclado e leitor de tela.
+8. Capa com três modos de exibir as áreas: colunas, uma por vez e empilhadas. A escolha fica salva no navegador.
 
 ## Fora de escopo
 

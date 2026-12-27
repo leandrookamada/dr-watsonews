@@ -121,6 +121,16 @@ h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6
 
 /* Capa */
 .capa { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 32px; margin-top: 18px; }
+/* Seletor de exibição: colunas, uma área por vez ou empilhadas. O modo fica em .capa[data-modo] (pintarCapa). */
+.modo-capa { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 12px; margin-top: 18px; }
+.modo-capa [role="group"] { display: flex; border: 1px solid var(--borda-controle); border-radius: 3px; }
+.modo-capa button { min-height: 42px; padding: 0 16px; font: 600 14px var(--meta); color: var(--tinta); background: none; border: 0; cursor: pointer; }
+.modo-capa button:hover { background: var(--realce); }
+.modo-capa button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.modo-capa button + button { border-left: 1px solid var(--borda-controle); }
+.ab-lista.escolhe-area { margin: 0 0 14px; }
+.escolhe-area[hidden] { display: none; }
+.capa[data-modo="area"] .cab-area { border-top: 0; padding-top: 0; } /* o fio das abas já separa */
 .principal { border-right: 1px solid var(--regra-2); padding-right: 32px; min-width: 0; }
 .bloco-area { margin-bottom: 34px; }
 .cab-area { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-top: 3px solid var(--regra); padding-top: 6px; margin-bottom: 10px; }
@@ -138,10 +148,11 @@ h1.pagina { font: 900 clamp(28px, 4vw, 40px)/1.1 var(--titulo); margin: 22px 0 6
 @container (min-width: 1000px) {
   .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .manchetes { columns: 3; }
-  .manchete { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 32px; }
+  .manchete { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 32px; }
   .manchete .chapeu, .manchete h3 { grid-column: 1; }
-  .manchete h3 { grid-row: 2 / span 3; align-self: start; }
+  .manchete h3 { grid-row: 2 / span 4; align-self: start; }
   .manchete .linha-fina, .manchete .pqi-curto, .manchete .rodape-cartao { grid-column: 2; }
+  .manchete .linha-fina { grid-row: 2; } .manchete .pqi-curto { grid-row: 3; } .manchete .rodape-cartao { grid-row: 4; } /* começam ao lado do título, e não do chapéu */
 }
 .manchetes { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; column-gap: 28px; }
 .manchetes li { break-inside: avoid; padding: 7px 0; border-bottom: 1px dotted var(--regra-2); font-size: 15.5px; line-height: 1.35; }
@@ -411,9 +422,20 @@ footer a { color: var(--tinta-2); }
 }
 @media (min-width: 1800px) {
   .capa { grid-template-columns: minmax(0, 1fr) 380px; gap: 0 40px; }
-  .principal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; padding-right: 40px; }
-  .principal .manchete h3 { font-size: 30px; }
+  .principal { padding-right: 40px; }
   .ab-painel.ab-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Colunas: abaixo de 1024 px não cabem, e o botão some. Até 1799 px a lateral desce, para as colunas não ficarem estreitas. */
+@media (max-width: 1023px) { .modo-capa [data-modo="colunas"] { display: none; } .modo-capa [data-modo="colunas"] + button { border-left: 0; } }
+@media screen and (min-width: 1024px) {
+  .capa[data-modo="colunas"] .principal { display: grid; grid-template-columns: repeat(var(--areas), minmax(0, 1fr)); column-gap: 32px; }
+  .capa[data-modo="colunas"] .manchete h3 { font-size: clamp(24px, 1.7vw, 30px); }
+}
+@media screen and (min-width: 1024px) and (max-width: 1799px) {
+  .capa[data-modo="colunas"] { grid-template-columns: minmax(0, 1fr); }
+  .capa[data-modo="colunas"] .principal { border-right: 0; padding-right: 0; }
+  .capa[data-modo="colunas"] .lateral { columns: 3; column-gap: 32px; border-top: 1px solid var(--regra-2); padding-top: 24px; }
+  .capa[data-modo="colunas"] .lateral section { break-inside: avoid; }
 }
 @media (max-width: 1199px) { .atalho { display: none; } .links { gap: 0 13px; } }
 /* O atalho é de teclado: em tela de toque, a dica não ajuda. */
@@ -591,7 +613,8 @@ footer a { color: var(--tinta-2); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .areas-marca { transition: none; } }
 /* Contraste forçado: a cor é o dado nestes elementos, então ela fica. */
 @media (forced-colors: active) { .barra span, .legenda i, .medidor span, .carimbao span { forced-color-adjust: none; }
-  .links a:not([aria-current]), .ab-lista button[aria-selected="false"] { border-bottom-color: Canvas; } }
+  .links a:not([aria-current]), .ab-lista button[aria-selected="false"] { border-bottom-color: Canvas; }
+  .modo-capa button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 @media print {
   :root { color-scheme: light !important;
     --papel: #fff !important; --cartao: #fff !important; --realce: #fff !important; --tinta: #000 !important; --tinta-2: #444 !important; --regra: #000 !important; --regra-2: #bbb !important;
@@ -599,7 +622,7 @@ footer a { color: var(--tinta-2); }
     --v-confirmado: #1f6b3a !important; --v-provavel: #1d4f8a !important; --v-exagerado: #9a5200 !important; --v-nao-verificavel: #646464 !important; --v-bullshit: #a3161b !important; }
   body { font-size: 11pt; }
   .folha { max-width: none; padding: 0; }
-  .pular, #tema, .menu, .lateral, .relacionadas, .indice, .filtros, .mais, .abas-area, .fim, .boneco, .porta, .bs-casa, .bs-cena, .bs-tocar, .lab-cmd, .gf-espera, .gf-tipos, .gf-tela, .gf-busca, .gf-linha button, [data-ir], [data-copiar] { display: none !important; }
+  .pular, #tema, .menu, .lateral, .relacionadas, .indice, .filtros, .mais, .modo-capa, .escolhe-area, .abas-area, .fim, .boneco, .porta, .bs-casa, .bs-cena, .bs-tocar, .lab-cmd, .gf-espera, .gf-tipos, .gf-tela, .gf-busca, .gf-linha button, [data-ir], [data-copiar] { display: none !important; }
   .so-impressao { display: inline; }
   #app { outline: 0; }
   .bs-rua { height: auto; background: none; } .bs-rua .placa { position: static; }
@@ -1109,6 +1132,37 @@ function abasArea() {
     <div class="ab-painel${t.radar ? '' : ' ab-grade'}" id="painel-aba" role="tabpanel" aria-labelledby="aba-${abaAtual}">${painel}</div>
   </section>`;
 }
+// Preferências salvas no navegador. Sem acesso ao armazenamento, a página segue com o padrão.
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const lembrar = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch { return padrao; } };
+
+// Como a capa mostra as áreas. Sem escolha salva, a largura da tela decide: colunas a partir de 1800 px, empilhadas abaixo.
+const MODOS_CAPA = { colunas: 'Colunas', area: 'Uma por vez', pilha: 'Empilhadas' };
+const cabemColunas = matchMedia('(min-width: 1024px)'), telaLarga = matchMedia('(min-width: 1800px)');
+const seletorCapa = blocos => blocos.length < 2 ? '' : `<div class="modo-capa"><span class="meta-txt" id="modo-rotulo">Exibir as áreas</span>
+    <div role="group" aria-labelledby="modo-rotulo">${Object.entries(MODOS_CAPA).map(([m, r]) => `<button type="button" data-modo="${m}">${r}</button>`).join('')}</div></div>`;
+const abasCapa = blocos => blocos.length < 2 ? '' : `<div class="ab-lista escolhe-area" role="tablist" aria-label="Área em exibição" hidden>${blocos.map(b =>
+    `<button type="button" role="tab" id="capa-${b.a}" aria-controls="bloco-${b.a}" data-area-capa="${b.a}">${esc(nomeArea(b.a))}<small>${b.lista.length}</small></button>`).join('')}</div>`;
+function pintarCapa() {
+  const capa = document.querySelector('.capa');
+  if (!capa) return;
+  const abas = [...capa.querySelectorAll('[data-area-capa]')];
+  const salvo = lembrar('capa', {});
+  let modo = Object.hasOwn(MODOS_CAPA, salvo.modo) ? salvo.modo : telaLarga.matches ? 'colunas' : 'pilha';
+  if (!abas.length || (modo === 'colunas' && !cabemColunas.matches)) modo = 'pilha';
+  const area = (abas.find(b => b.dataset.areaCapa === salvo.area) || abas[0])?.dataset.areaCapa;
+  capa.dataset.modo = modo;
+  document.querySelectorAll('.modo-capa button').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === modo));
+  if (abas.length) capa.querySelector('.escolhe-area').hidden = modo !== 'area';
+  abas.forEach(b => { const on = b.dataset.areaCapa === area; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  capa.querySelectorAll('.bloco-area').forEach(s => {
+    s.hidden = modo === 'area' && s.id !== 'bloco-' + area;
+    if (modo === 'area') s.setAttribute('role', 'tabpanel'); else s.removeAttribute('role');
+  });
+}
+const mudarCapa = novo => { guardar('capa', { ...lembrar('capa', {}), ...novo }); pintarCapa(); };
+for (const m of [cabemColunas, telaLarga]) m.addEventListener('change', pintarCapa);
+
 function trocarAba(k) {
   abaAtual = k;
   const sec = document.getElementById('abas-area');
@@ -1727,7 +1781,7 @@ const telas = {
       const grade = resto.slice(0, 4), demais = resto.slice(4);
       const pqi = porQueImporta(lider);
       const dataBloco = b.e ? b.e.meta.data : lider.meta.data;
-      return `<section class="bloco-area" aria-labelledby="sec-${b.a}">
+      return `<section class="bloco-area" id="bloco-${b.a}" aria-labelledby="sec-${b.a}">
         <div class="cab-area"><h2 id="sec-${b.a}"><a href="#/area/${b.a}">${esc(nomeArea(b.a))}</a></h2>
           <span class="meta-txt">${plural(b.lista.length, 'história', 'histórias')} · ${esc(dataBR(dataBloco))}${b.e ? ` · <a href="${lnk.e(b.e.id)}">edição completa →</a>` : ''}</span></div>
         ${barraVereditos(b.lista, { legenda: false })}
@@ -1760,7 +1814,7 @@ const telas = {
       ${datasAnt.length ? `<section><h3 class="secao-titulo">Edições anteriores</h3><ul class="lista-simples">${datasAnt.map(d => `<li><a href="${lnk.data(d)}">${esc(dataLonga(d))}</a> <span class="meta-txt">${noticias.filter(n => n.meta.data === d).length}</span></li>`).join('')}</ul><p><a class="tag" href="#/arquivo">Arquivo completo →</a></p></section>` : ''}
     </aside>`;
 
-    return { titulo: '', html: resumo + minuto + `<div class="capa"><div class="principal">${secoes}</div>${lateral}</div>` + abasArea()
+    return { titulo: '', html: resumo + minuto + seletorCapa(blocos) + `<div class="capa" style="--areas:${Math.min(3, blocos.length)}"><div class="principal">${abasCapa(blocos)}${secoes}</div>${lateral}</div>` + abasArea()
       + `<div class="fim" id="fim">${boneco('cumprimento', 64)}<p>Fim da edição de ${esc(dataBR(diaCapa))}.</p></div>` };
   },
 
@@ -2061,6 +2115,7 @@ function rotear() {
   rotaAnterior = hash || ' ';
   secaoEscolhida = null;
   acompanharLeitura();
+  pintarCapa();
 }
 
 // ---------- Sumário que acompanha a leitura (fichas e dossiês) ----------
@@ -2131,6 +2186,10 @@ document.addEventListener('click', ev => {
   if (mais) { const y = scrollY; limite += POR_PAGINA; rotear(); scrollTo(0, y); return; }
   const aba = ev.target.closest('[data-aba]');
   if (aba) { trocarAba(aba.dataset.aba); return; }
+  const modo = ev.target.closest('.modo-capa [data-modo]');
+  if (modo) { mudarCapa({ modo: modo.dataset.modo }); return; }
+  const areaCapa = ev.target.closest('[data-area-capa]');
+  if (areaCapa) { mudarCapa({ area: areaCapa.dataset.areaCapa }); return; }
   if (ev.target.closest('[data-cena]')) { alternarCena(); return; }
   const ir = ev.target.closest('[data-ir]');
   if (ir) { const alvo = document.getElementById(ir.dataset.ir); if (ir.closest('.indice')) { secaoEscolhida = ir; acompanharLeitura(); } if (alvo) { alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); alvo.focus({ preventScroll: true }); } }
@@ -2164,12 +2223,14 @@ document.addEventListener('keydown', ev => {
   if (q && ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(INPUT|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); q.focus(); }
 });
 document.addEventListener('keydown', ev => {
-  const aba = ev.target.closest?.('[data-aba]');
+  const aba = ev.target.closest?.('[role="tab"]');
   if (!aba || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(ev.key)) return;
   ev.preventDefault();
-  const todas = [...document.querySelectorAll('[data-aba]')];
+  const todas = [...aba.parentElement.children];
   const i = { ArrowRight: todas.indexOf(aba) + 1, ArrowLeft: todas.indexOf(aba) - 1, Home: 0, End: todas.length - 1 }[ev.key];
-  trocarAba(todas[(i + todas.length) % todas.length].dataset.aba);
+  const nova = todas[(i + todas.length) % todas.length];
+  nova.click();
+  nova.focus(); // as abas do fim da capa são refeitas no clique, e trocarAba já põe o foco na nova
 });
 document.getElementById('pular').addEventListener('click', ev => { ev.preventDefault(); document.getElementById('app').focus(); });
 document.getElementById('busca').addEventListener('submit', ev => {

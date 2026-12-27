@@ -484,9 +484,9 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
     <thead><tr><th>Tela</th><th>Capa</th><th>Notícia</th><th>Menu</th></tr></thead>
     <tbody>
       <tr><th scope="row">Até 760 px</th><td>1 coluna, margem de 16 px</td><td>1 coluna, caixa do veredito antes do texto</td><td>Áreas em 2 × 2 entre as lupas, busca embaixo, seções rolam para o lado</td></tr>
-      <tr><th scope="row">761 a 1199 px</th><td>2 colunas, 2 para 1, com 32 px entre elas</td><td>1 coluna de 740 px</td><td>Áreas no centro. Até 899 px a busca desce; a partir de 900 px fica à direita</td></tr>
+      <tr><th scope="row">761 a 1199 px</th><td>2 colunas, 2 para 1, com 32 px entre elas. Desde 1024 px dá para pôr as áreas em colunas</td><td>1 coluna de 740 px</td><td>Áreas no centro. Até 899 px a busca desce; a partir de 900 px fica à direita</td></tr>
       <tr><th scope="row">1200 a 1799 px</th><td>2 colunas, 2 para 1</td><td>Texto de até 760 px e lateral de 300 a 360 px</td><td>Áreas no centro, dica do atalho à esquerda e busca de até 220 px à direita. Seções na linha de baixo</td></tr>
-      <tr><th scope="row">1800 px ou mais</th><td>3 áreas lado a lado e lateral de 380 px</td><td>Lateral de 400 px (desde 1700 px)</td><td>Igual</td></tr>
+      <tr><th scope="row">1800 px ou mais</th><td>Áreas em colunas, se a pessoa não escolheu outro modo, e lateral de 380 px</td><td>Lateral de 400 px (desde 1700 px)</td><td>Igual</td></tr>
     </tbody>
   </table>
   <p>A folha vai até 2400 px, com margem lateral de 16 a 56 px. Lista simples tem até 780 px. O Laboratório tem até 1320 px.</p>
@@ -545,6 +545,9 @@ footer { padding-block: 48px 40px; font: 14px var(--meta); color: var(--tinta-2)
 
   <div class="comp"><div><h3>Abas e acordeão</h3><div class="menu" style="border-top:0;border-bottom:2px solid var(--regra);text-transform:none;letter-spacing:0"><span class="on" style="color:var(--tinta);padding-inline:16px">Tech 7</span><span style="padding-inline:16px">Política 7</span><span style="padding-inline:16px">IA 7</span></div></div>
     <ul><li>Aba com 44 px de altura e 16 px nas laterais, letra 700 de 14 px</li><li>Aba ativa: fio vinho de 3 px. Setas, Home e End trocam de aba</li><li>Item do acordeão: 14 px acima e abaixo, título de 20 px, sinal de 24 px à direita, área de toque na linha toda</li></ul></div>
+
+  <div class="comp"><div><h3>Exibição da capa</h3><div class="linha"><div style="display:flex;border:1px solid var(--borda-controle);border-radius:3px;font:600 14px/42px var(--meta)"><span style="padding:0 16px;background:var(--tinta);color:var(--papel)">Colunas</span><span style="padding:0 16px">Uma por vez</span><span style="padding:0 16px;border-left:1px solid var(--borda-controle)">Empilhadas</span></div></div></div>
+    <ul><li>Botões juntos, 44 px de altura com a borda, letra 600 de 14 px, canto de 3 px. Ligado: tinta com texto papel</li><li>Colunas: até 3 áreas lado a lado, desde 1024 px. Até 1799 px a lateral desce para baixo delas. Em tela menor o botão some</li><li>Uma por vez: abas com a quantidade de histórias de cada área</li><li>Empilhadas: uma área embaixo da outra</li><li>A escolha fica salva no navegador. Sem escolha, vale a largura da tela: colunas desde 1800 px, empilhadas abaixo</li></ul></div>
 
   <div class="comp"><div><h3>Ícones</h3><div class="linha"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Trocar modo</span></div></div>
     <ul><li>16 × 16 px, traço de 1,5 px, na cor do texto, em SVG no próprio HTML</li><li>Sempre ao lado de uma palavra. Hoje só o botão de modo precisa de ícone</li><li>Setas (→ ↓ ›) são texto. Sem emoji na interface</li></ul></div>
