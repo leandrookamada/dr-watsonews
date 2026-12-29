@@ -84,8 +84,18 @@ const etapas = {
       mkdirSync(join(dir, 'cofre', pasta), { recursive: true });
       writeFileSync(join(dir, 'cofre', pasta, `${id}.md`), `---\n${titulo && `titulo: "${titulo}"\n`}data: 2026-01-05\n${resto()}`);
     }
+    // Uma tradução de verdade, pelo caminho da rotina, e uma de rascunho, que alguém marcou como aprovada: essa não pode sair.
+    const [noticia, resposta] = ['noticias/2026-01-05-teste', join(dir, 'resposta.md')];
+    const pedido = rodar(process.execPath, ['scripts/traducao.mjs', '--pedido', noticia], { cwd: dir }).stdout;
+    writeFileSync(resposta, pedido.match(/<nota>\n([\s\S]*)<\/nota>/)[1].replace('Notícia de teste', 'Story for the test').replace('Texto com **negrito-de-teste**', 'This text has the **bold-for-test**'));
+    rodar(process.execPath, ['scripts/traducao.mjs', '--gravar', noticia, resposta], { cwd: dir });
+    mkdirSync(join(dir, 'cofre', 'en', 'baker-street'), { recursive: true });
+    writeFileSync(join(dir, 'cofre', 'en', 'baker-street', '2026-01-05-rascunho.en.md'), '---\ntitulo: "Draft for the test"\nrascunho: false\n---\nThe text.\n');
     rodar(process.execPath, ['scripts/jornal.mjs'], { cwd: dir });
-    const pagina = join(dir, 'jornal', 'index.html');
+    const pagina = join(dir, 'jornal', 'index.html'), html = readFileSync(pagina, 'utf8');
+    exigir(!html.includes('Draft for the test'), 'a tradução de um guia em rascunho entrou na página');
+    const emIngles = join(dir, 'jornal', 'en.html');
+    writeFileSync(emIngles, html.replace('<head>', `<head><script>localStorage.setItem('idioma', '"en"')</script>`));
     const comTela = NOTAS.filter(n => n[2]);
     const rotas = ['#/', '#/baker-street', ...comTela.map(([, id, letra]) => `#/${letra}/${id}`)];
     // Três páginas por vez: o Chrome demora a abrir.
@@ -101,7 +111,10 @@ const etapas = {
     exigir(!guias.includes('Rascunho de teste'), 'um guia em rascunho apareceu na página');
     comTela.forEach(([pasta, , , titulo], i) =>
       exigir(notas[i].includes(titulo) && notas[i].includes('<strong>negrito-de-teste</strong>'), `a tela de ${pasta} não mostra a nota`));
-    return `capa e ${comTela.length} tipos de nota`;
+    const [en, semTraducao] = await Promise.all([`#/n/${NOTAS[0][1]}`, `#/d/${NOTAS[2][1]}`].map(r => abrir(emIngles, r)));
+    exigir(en.includes('<html lang="en"') && en.includes('Story for the test') && en.includes('<strong>bold-for-test</strong>') && en.includes('LIKELY'), 'a versão em inglês não mostra a tradução');
+    exigir(semTraducao.includes('no English version') && semTraducao.includes('<strong>negrito-de-teste</strong>'), 'a nota sem tradução não aparece em português na versão em inglês');
+    return `capa, ${comTela.length} tipos de nota e versão em inglês`;
   },
 
   'Deploy da main'() {

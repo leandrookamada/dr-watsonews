@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { caminho, COFRE, CATEGORIAS, RECOMENDACOES, SECOES, parseNota, lerPasta, ehRascunho, errosDaFicha, avisosDaFicha, embutirImagens } from './cofre.mjs';
+import { NOMES, CAMPOS, compactar, situacao } from './conferir-traducao.mjs';
 
 if (process.argv.includes('--check')) {
   const { meta, corpo } = parseNota('---\r\ntitulo: "A: b"\r\nconfianca: 71\r\ncontestado: false\r\ntags: [tech, ia]\r\n---\r\ntexto');
@@ -42,6 +43,21 @@ if (process.argv.includes('--check')) {
   assert.deepEqual([...areas.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['#/', '#/ferramentas', '#/baker-street', '#/grafos']);
   assert.equal(template.match(/class="lupa"/g).length, 2);
   const trecho = re => template.match(re)[0];
+  // Inglês: todo texto da página tem de estar no dicionário, com as mesmas lacunas {0}, e o dicionário não guarda sobra.
+  const textos = JSON.parse(trecho(/(?<=<script id="textos-en" type="application\/json">)[\s\S]*?(?=<\/script>)/));
+  const literal = s => s.replace(/\\(.)/g, '$1'), constantes = ['AREAS', 'DESCRICAO', 'RECOMENDACAO', 'LAB', 'MODOS_CAPA', 'TIPOS_GRAFO'];
+  const valores = new Function(`${constantes.map(c => trecho(new RegExp(`^const ${c} = \\{[\\s\\S]*?\\};$`, 'm'))).join('\n')}\nreturn [${constantes}];`)();
+  const fixos = trecho(/<a class="pular"[\s\S]*?<main /);
+  const usados = new Set([
+    ...[...template.matchAll(/\btr\('((?:[^'\\]|\\.)*)'/g)].map(m => literal(m[1])),
+    ...[...template.matchAll(/\bplural\([^']*?, '([^']+)', '([^']+)'\)/g)].flatMap(m => [m[1], m[2]]),
+    ...valores.slice(0, 5).flatMap(c => Object.values(c).map(v => [].concat(v)[0])), ...Object.values(valores[5]).flatMap(t => [t.um, t.varios]),
+    ...[...fixos.matchAll(/>([^<>]*\p{L}[^<>]*)</gu)].map(m => m[1].trim()), ...[...fixos.matchAll(/(?:aria-label|placeholder|title)="([^"]+)"/g)].map(m => m[1]),
+    template.match(/<meta name="description" content="([^"]+)"/)[1],
+  ].filter(t => !['Dr. Watsonews', 'Ctrl', 'Alt', 'PT', 'EN', 'PT, português', 'EN, English'].includes(t)));
+  const lacunas = t => [...new Set(t.match(/\{\d\}/g))].sort().join();
+  for (const t of usados) assert.ok(textos[t] || NOMES[t], `falta no dicionário inglês: ${t}`);
+  for (const [t, en] of Object.entries(textos)) { assert.ok(usados.has(t), `sobra no dicionário inglês: ${t}`); assert.equal(lacunas(t), lacunas(en), t); }
   // Cena da Baker Street: Sherlock só aparece com a porta aberta, e no fim ficam ele e o Watson, inteiros, na rua.
   const quadroDaCena = new Function(`${trecho(/^const PASSO = .*$/m)}\n${trecho(/^const PARADO = .*$/m)}\n${trecho(/^function anda\([\s\S]*?^}$/m)}\n${trecho(/^function quadroDaCena[\s\S]*?^}$/m)}\nreturn quadroDaCena;`)();
   for (const [largura, casa] of [[288, 192], [358, 262], [1407, 1215], [2400, 2208]]) {
@@ -76,18 +92,46 @@ const ferramentas = lerPasta('ferramentas').filter(f => {
   return !erros.length;
 });
 
+// Versão em inglês: a tradução com problema fica de fora, com aviso, e a página mostra a original em português. Nada aqui pode parar o jornal.
+function lerIngles(publicadas) {
+  const notas = {};
+  let total = 0;
+  for (const [chave, lista] of Object.entries(publicadas)) {
+    const pasta = chave === 'guias' ? 'baker-street' : chave;
+    notas[chave] = {};
+    try {
+      for (const t of lerPasta(`en/${pasta}`)) {
+        const id = t.id.replace(/\.en$/, ''), arq = `en/${pasta}/${t.id}.md`, original = lista.find(n => n.id === id);
+        if (id === t.id) { console.warn(`AVISO ${arq}: o nome tem de terminar em .en.md`); continue; }
+        if (!original) { console.warn(`AVISO ${arq}: a original não está no jornal`); continue; }
+        const { estado, erros } = situacao(pasta, original, t);
+        if (estado === 'espera') continue;
+        if (estado !== 'pronta') { console.warn(`AVISO ${arq}: ${erros.join('; ')}`); continue; }
+        const guia = corpo => pasta === 'baker-street' ? comImagens(corpo) : corpo;
+        notas[chave][id] = { ...Object.fromEntries(CAMPOS[pasta].map(k => [k, t.meta[k]])), corpo: compactar(guia(t.corpo), guia(original.corpo)) };
+        total++;
+      }
+    } catch (e) { console.warn(`AVISO en/${pasta}: não consegui ler as traduções (${e.message})`); }
+  }
+  return { nomes: NOMES, notas, total };
+}
+const comImagens = (corpo, avisar = () => {}) => embutirImagens(corpo, arq => {
+  const f = join(COFRE, 'baker-street', arq);
+  if (existsSync(f)) return readFileSync(f);
+  avisar(arq);
+});
+
+const guias = notasGuias.filter(g => !ehRascunho(g.meta)), noticias = lerPasta('noticias'), edicoes = lerPasta('edicoes'), dossies = lerPasta('dossies');
+const { total: emIngles, ...en } = lerIngles({ noticias, edicoes, dossies, ferramentas, guias });
 const dados = {
   gerado: new Date().toISOString(),
-  noticias: lerPasta('noticias'),
-  edicoes: lerPasta('edicoes'),
-  dossies: lerPasta('dossies'),
-  guias: notasGuias.filter(g => !ehRascunho(g.meta)).map(g => ({ ...g, corpo: embutirImagens(g.corpo, arq => {
-    const f = join(COFRE, 'baker-street', arq);
-    if (existsSync(f)) return readFileSync(f);
-    console.warn(`AVISO baker-street/${g.id}.md: não achei ${arq}`);
-  }) })),
+  noticias,
+  edicoes,
+  dossies,
+  guias: guias.map(g => ({ ...g, corpo: comImagens(g.corpo, arq => console.warn(`AVISO baker-street/${g.id}.md: não achei ${arq}`)) })),
   ferramentas,
   categorias: CATEGORIAS,
+  en,
 };
 // `<` escapado para o JSON não fechar a tag <script> se alguma nota tiver "</script>".
 const json = JSON.stringify(dados).replace(/</g, '\\u003c');
@@ -96,4 +140,4 @@ const MIME = { svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon' };
 const embutir = (_, f) => `data:${MIME[f.split('.').pop()]};base64,${readFileSync(caminho('marca', f)).toString('base64')}`;
 const html = readFileSync(caminho('jornal', 'template.html'), 'utf8').replace(/\{\{marca:([\w/-]+\.\w+)\}\}/g, embutir).replace('__DADOS__', () => json);
 writeFileSync(caminho('jornal', 'index.html'), html);
-console.log(`jornal/index.html: ${dados.noticias.length} notícias, ${dados.edicoes.length} edições, ${dados.dossies.length} dossiês, ${dados.ferramentas.length} ferramentas, ${dados.guias.length} guias (${notasGuias.length - dados.guias.length} em rascunho)`);
+console.log(`jornal/index.html: ${dados.noticias.length} notícias, ${dados.edicoes.length} edições, ${dados.dossies.length} dossiês, ${dados.ferramentas.length} ferramentas, ${dados.guias.length} guias (${notasGuias.length - dados.guias.length} em rascunho), ${emIngles} em inglês`);

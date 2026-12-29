@@ -6,6 +6,7 @@
 #   2. scripts/externo/verificar.sh <área>  -> Watson = Codex, Mycroft = agy
 #   3. scripts/externo/consenso.sh <área>   -> consenso, notas e edição (Codex)
 # Em paralelo: scripts/externo/radar.sh darkweb (radar, sem checagem, Codex).
+# Depois: scripts/externo/traduzir.sh (versão em inglês das notas do dia, Codex; TRADUZIR=0 pula, até 20 minutos).
 # No fim: node scripts/jornal.mjs, scripts/publicar-site.sh (Vercel; PUBLICAR=0 pula) e
 # scripts/supabase.mjs (cópia do cofre no banco; BANCO=0 pula; sem .env.local, nada é enviado).
 #
@@ -45,6 +46,13 @@ for r in $radar; do
   ( echo "[$r] $(date +%T) radar"; bash scripts/externo/radar.sh "$r" "$data" > "$log/$r.log" 2>&1; echo "[$r] $(date +%T) fim: $(tail -1 "$log/$r.log")" ) &
 done
 wait
+
+# Se falhar ou passar do tempo, o jornal sai do mesmo jeito: a nota sem tradução aparece em português.
+if [[ ${TRADUZIR:-1} != 0 ]]; then
+  echo "[inglês] $(date +%T) tradução"
+  bash scripts/externo/traduzir.sh "$data" > "$log/traducao.log" 2>&1 || echo "[inglês] tradução incompleta (ver traducao.log)"
+  echo "[inglês] $(date +%T) fim: $(tail -1 "$log/traducao.log")"
+fi
 
 node scripts/jornal.mjs
 [[ ${PUBLICAR:-1} == 0 ]] || bash scripts/publicar-site.sh || echo "publicação do site falhou"

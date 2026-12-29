@@ -94,6 +94,17 @@ Quando uma notícia não basta, o jornal aprofunda. Os dois tipos saem na aba Do
 - **Dossiê:** peça em texto livre, como "investigue esta CVE". Segue o mesmo método das notícias.
 - **Estudo:** `/estudo kerberos foco: ataque e defesa em AD` gera material para aprender o assunto, com laboratórios, questões e flashcards.
 
+### Em inglês
+
+O seletor **PT | EN**, no topo de toda página, troca o idioma do site inteiro. A nota que ainda não tem tradução aparece em português, com um aviso. As notas do dia são traduzidas na [rotina diária](#configurar). Para guias, fichas e notícias antigas:
+
+```text
+/traduzir guias
+/traduzir historico 10
+```
+
+[Como a versão em inglês funciona](jornal/README.md#a-versão-em-inglês).
+
 ## Laboratório 221B
 
 > Elementar, meu caro hacker: primeiro a autorização, depois o comando.
@@ -218,8 +229,9 @@ O script da opinião externa não vem liberado em `.claude/settings.json`, entã
 2. `scripts/externo/verificar.sh <área>`: o **Codex** (`codex exec`, só leitura, com busca web) faz o papel do Watson e o **agy** (Gemini, modo plan) faz o do Mycroft. Os prompts saem de `.claude/agents/` e das "Checagens extras" da área. Lotes de risco baixo só passam pelo agy se o Codex não confirmar.
 3. `scripts/externo/consenso.sh <área>`: o Codex aplica o consenso de `.claude/commands/consenso-externo.md` e grava notas e edição no cofre.
 4. Em paralelo, `scripts/externo/radar.sh darkweb`: o Codex faz o radar (sem checagem) seguindo `areas/darkweb.md`.
-5. No fim, `node scripts/jornal.mjs` e `scripts/publicar-site.sh`, que publica o jornal em produção na Vercel (`watsonews.lkamadas.com.br`) pela CLI (`npx vercel`; faça `npx vercel login` uma vez). `PUBLICAR=0` pula a publicação.
-6. Por último, `node scripts/supabase.mjs` copia o cofre para o banco, se ele estiver configurado (veja "Guardar as pesquisas no banco"). `BANCO=0` pula.
+5. Depois, `scripts/externo/traduzir.sh`: o Codex traduz para o inglês as notas do dia, e `scripts/traducao.mjs` só grava a tradução que passa na conferência. Leva no máximo 20 minutos (`TEMPO_TRADUCAO`, em segundos). Se falhar, o jornal sai do mesmo jeito, com essas notas em português. `TRADUZIR=0` pula.
+6. No fim, `node scripts/jornal.mjs` e `scripts/publicar-site.sh`, que publica o jornal em produção na Vercel (`watsonews.lkamadas.com.br`) pela CLI (`npx vercel`; faça `npx vercel login` uma vez). `PUBLICAR=0` pula a publicação.
+7. Por último, `node scripts/supabase.mjs` copia o cofre para o banco, se ele estiver configurado (veja "Guardar as pesquisas no banco"). `BANCO=0` pula.
 
 Os comandos `/triagem-externa` e `/consenso-externo` continuam valendo para rodar as etapas 1 e 3 dentro do Claude Code.
 
@@ -332,6 +344,7 @@ As regras completas estão em [`CLAUDE.md`](CLAUDE.md), [`areas/darkweb.md`](are
 - Cada execução consome a cota da sua assinatura.
 - A escolha das fontes e do peso de cada uma é editorial e está escrita em `areas/`. Discorde e ajuste.
 - Ficha `documental` não foi testada aqui, e guia da Baker Street não é checado. Os dois avisam isso na página.
+- A versão em inglês é tradução automática. A conferência pega número, link, código, veredito e trecho faltando, mas não uma frase mal traduzida. O original em português fica a um clique.
 
 ## Para quem vai mexer no código
 
@@ -340,9 +353,9 @@ laboratorio-221b/   manual do Laboratório 221B
 baker-street/       manual da Baker Street
 areas/              regras de cada área do Jornal e do Laboratório 221B
 .claude/agents/     Lestrade, Watson e Mycroft
-.claude/commands/   os comandos: elementar, estudo, ferramenta e baker-street
+.claude/commands/   os comandos: elementar, estudo, ferramenta, baker-street e traduzir
 .claude/skills/     explicar-simples, com o gerador de fluxogramas
-scripts/            coleta, opinião externa, página, envio ao banco e marca (Node, sem dependências)
+scripts/            coleta, opinião externa, tradução, página, envio ao banco e marca (Node, sem dependências)
 supabase/           as tabelas do banco
 jornal/             a página dos três serviços: template.html é o visual; index.html é gerado
 marca/              logo, personagens, cores e guia de UX/UI
