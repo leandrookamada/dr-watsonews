@@ -639,6 +639,49 @@ footer a { color: var(--tinta-2); }
   .evidencias .dominio { display: none; }
   .corpo pre, .lab .corpo .lab-bloco pre { white-space: pre-wrap; }
 }
+/* ---------- Baixar: botão, versão para impressão e ajustes para nada sair cortado no PDF ---------- */
+.baixar { position: relative; width: fit-content; max-width: 100%; margin: 12px 0; font: 14px/1.4 var(--meta); }
+.baixar summary { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 16px; border: 1px solid var(--tinta); border-radius: 3px; font-weight: 600; cursor: pointer; list-style: none; }
+.baixar summary::-webkit-details-marker { display: none; }
+.baixar summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border: solid var(--destaque); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.baixar[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.baixar summary:hover, .bx-painel button:hover { background: var(--realce); }
+.bx-painel { position: absolute; z-index: 6; left: 0; top: calc(100% + 4px); width: min(400px, 100vw - 32px); padding: 6px; background: var(--cartao); border: 1px solid var(--borda-controle); box-shadow: 0 14px 30px rgb(0 0 0 / .18); }
+.bx-painel button { display: block; width: 100%; min-height: 44px; padding: 10px; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+.bx-painel button + button { border-top: 1px solid var(--regra-2); }
+.bx-painel strong { display: block; font-size: 15px; }
+.bx-painel button span { color: var(--tinta-2); }
+.bx-painel [role="status"] { margin: 0; padding: 10px; border-top: 1px solid var(--regra-2); overflow-wrap: anywhere; }
+.bx-painel [role="status"]:empty { padding: 0; border: 0; }
+#impressao { display: none; }
+@media print {
+  @page { margin: 15mm; }
+  .baixar, .g-sumario, .g-continue { display: none !important; }
+  body.imprimindo > * { display: none !important; }
+  body.imprimindo > #impressao { display: block !important; }
+  .corpo, article.materia h1, .lab-ficha-cab h1 { overflow-wrap: anywhere; }
+  .corpo table { display: table; font-size: 9.5pt; }
+  .corpo th, .corpo td { min-width: 4em; }
+  .corpo thead { display: table-header-group; }
+  .corpo tr, .corpo img, .corpo figure, .aviso-radar, .lab-aviso { break-inside: avoid; }
+  .corpo img, .corpo figure svg { max-height: 225mm; } /* desenho mais alto que a folha encolhe, em vez de ser cortado */
+  .corpo pre { overflow: visible; overflow-wrap: anywhere; border: 1px solid var(--regra-2); }
+  .guia .g-codigo, .g-caixa { display: block; } .guia .g-codigo pre { font-size: 9.5pt; } .lab-bloco { overflow: visible; }
+  .lab .corpo .lab-bloco pre { border: 0; font-size: 9.5pt; }
+  .guia h1, .lab-ficha-cab h1 { font-size: 26pt; }
+  #impressao article.materia { margin-top: 0; }
+  .bx-rosto { border-bottom: 3px double var(--regra); margin-bottom: 18pt; padding-bottom: 8pt; }
+  #impressao .corpo th, #impressao .corpo td { min-width: 0; } #impressao .corpo table:not(.larga) :is(th, td) { overflow-wrap: break-word; } #impressao .corpo .larga { font-size: 7pt; } #impressao .corpo .larga :is(th, td) { padding: 4px 3px; } #impressao .corpo .larga:not(:has(tr > :nth-child(12))) :is(th, td) { min-width: 5.5em; }
+  #impressao [style] { position: static !important; } /* HTML solto na nota não se repete em todas as folhas */
+  .bx-nota .m-cab { break-inside: avoid; break-after: avoid; }
+  .bx-rosto > p:first-child { display: flex; align-items: center; gap: 10pt; margin: 0; font: 900 16pt var(--titulo); }
+  .bx-rosto h1 { font: 900 28pt/1.1 var(--titulo); margin: 14pt 0 4pt; }
+  .bx-rosto h2 { font: 700 13pt var(--titulo); margin: 14pt 0 4pt; }
+  .bx-rosto ol { margin: 0; padding-left: 18pt; } .bx-rosto ol ol { list-style: none; padding: 0; margin: 0 0 6pt; } .bx-rosto li { break-inside: avoid; } .bx-rosto li:has(ol) { break-inside: auto; }
+  .bx-edicao .bx-area { break-before: page; }
+  .bx-edicao .bx-nota { border-top: 3px solid var(--regra); margin-top: 20pt; padding-top: 10pt; }
+  .bx-edicao .bx-nota h1 { font-size: 20pt; }
+}
 </style>
 </head>
 <body>
@@ -1765,7 +1808,8 @@ const telas = {
 
     const resumo = `<div class="resumo">
       <div><div class="dia">${esc(dataLonga(diaCapa))}</div>
-      <div class="numeros">${plural(capa.length, 'história checada', 'histórias checadas')} em ${plural(blocos.length, 'área', 'áreas')}${desc ? ` · ${plural(desc, 'descartada', 'descartadas')}` : ''} · <a href="#/metodo">como checamos</a></div></div>
+      <div class="numeros">${plural(capa.length, 'história checada', 'histórias checadas')} em ${plural(blocos.length, 'área', 'áreas')}${desc ? ` · ${plural(desc, 'descartada', 'descartadas')}` : ''} · <a href="#/metodo">como checamos</a></div>
+      ${botaoEdicao(diaCapa)}</div>
       <div class="barra-wrap">${barraVereditos(capa)}</div>
     </div>`;
 
@@ -1862,7 +1906,7 @@ const telas = {
     return telas.lista('#' + t, noticias.filter(tem), { base: lnk.tag(t), chapeuArea: true, ...extras });
   },
   data: d => telas.lista(dataLonga(d), noticias.filter(n => n.meta.data === d), { base: lnk.data(d), agrupar: false, chapeuArea: true,
-    intro: `<p class="meta-txt">Edições do dia: ${edicoes.filter(e => e.meta.data === d).map(e => `<a href="${lnk.e(e.id)}">${esc(nomeArea(e.meta.area))}</a>`).join(' · ') || 'nenhuma'}</p>` }),
+    intro: `<p class="meta-txt">Edições do dia: ${edicoes.filter(e => e.meta.data === d).map(e => `<a href="${lnk.e(e.id)}">${esc(nomeArea(e.meta.area))}</a>`).join(' · ') || 'nenhuma'}</p>${botaoEdicao(d)}` }),
   veredito(v) {
     const nome = ORDEM.find(x => slug(x) === v);
     if (!nome) return null;
@@ -1981,7 +2025,7 @@ const telas = {
       <header class="m-cab"><div class="g-entrada">${portaGuia(g, ' grande', true)}<div><div class="trilha"><a class="placa" href="#/baker-street">Baker Street</a><a href="#/baker-street?c=${encodeURIComponent(slug(g.meta.categoria))}">${esc(g.meta.categoria)}</a></div>
       <h1>${esc(g.meta.titulo)}</h1>
       ${g.meta.resumo ? `<p class="g-resumo">${esc(g.meta.resumo)}</p>` : ''}</div></div>
-      <div class="meta-materia">${metaGuia(g)}${chipsTags(g, 6)}<span>guia, sem checagem</span></div></header>
+      <div class="meta-materia">${metaGuia(g)}${chipsTags(g, 6)}<span>guia, sem checagem</span></div>${botaoBaixar('guia', id, TXT_BAIXAR.guia)}</header>
       ${indice.length > 2 ? sumarioGuia(indice) : ''}
       <div class="corpo">${html}
         ${continuar.length ? `<section class="g-continue"><h2 class="secao-titulo">Outras portas da rua</h2><div class="bs-grade">${continuar.map(x => `<div class="cartao">${portaGuia(x)}<div><div class="chapeu">${esc(x.meta.categoria)}</div><h3><a href="${lnk.g(x.id)}">${esc(x.meta.titulo)}</a></h3></div></div>`).join('')}</div></section>` : ''}
@@ -2013,6 +2057,7 @@ const telas = {
         <div class="chapeu">${esc(m.categoria)}</div><h1>${esc(m.titulo)}</h1><p class="fina">${esc(m.resumo)}</p></div>
         <div class="carimbao ${RECOMENDACAO[m.recomendacao][1]}" title="${RECOMENDACAO[m.recomendacao][0]}"><strong>${m.recomendacao}</strong>${m.nota != null ? `<span style="--p:${m.nota * 20}%" aria-hidden="true"></span>nota ${notaBR(m.nota)} de 5` : 'sem nota'}</div></div>
       <div class="meta-materia"><span>Versão ${esc(m.versao)}</span><span>${esc(m.licenca)}</span><span>Revisada em ${esc(dataBR(m.data))}</span><span>${Math.max(1, Math.round(corpo.split(/\s+/).length / 200))} min de leitura</span>${chipsTags(f, 6)}</div>
+      ${botaoBaixar('ficha', id, TXT_BAIXAR.ficha)}
       <p class="lab-aviso"><strong>Só com autorização por escrito ou em laboratório próprio.</strong> Invadir dispositivo alheio é crime (art. 154-A do Código Penal). ${LAB[m.lab]}</p></header>
       <article class="materia${indice.length > 3 ? ' dossie-wrap' : ''}" style="margin-top:0">${html}</article></div>` };
   },
@@ -2025,6 +2070,7 @@ const telas = {
       <div class="trilha"><a href="#/area/${esc(e.meta.area)}">${esc(nomeArea(e.meta.area))}</a> › <a href="${lnk.data(e.meta.data)}">${esc(dataBR(e.meta.data))}</a></div>
       <div class="chapeu">${e.meta.area === 'darkweb' ? 'Radar · sem checagem' : 'Edição'}</div>
       <h1>${esc(nomeArea(e.meta.area))}: ${esc(dataLonga(e.meta.data))}</h1>
+      ${botaoEdicao(e.meta.data)}
       ${e.meta.area === 'darkweb' ? '<p class="aviso-radar"><strong>Radar, não checagem.</strong> Tudo aqui é alegação de criminosos ou relato de empresas de inteligência de ameaças.</p>' : ''}
       ${lista.length ? `<div style="margin-bottom:18px">${barraVereditos(lista)}</div>` : ''}
       <div class="corpo">${markdown(corpo)}</div>
@@ -2072,6 +2118,435 @@ const telas = {
     <dl>${Object.entries(RECOMENDACAO).map(([r, [d, c]]) => `<dt><span class="selo ${c}">${r}</span></dt><dd>${d}</dd>`).join('')}</dl>
   </article>` }),
 };
+
+// ---------- Baixar: a edição do dia, um guia ou uma ficha, em PDF ou EPUB ----------
+// Tudo é montado no navegador. Os dois formatos saem das telas do site, então aviso, veredito e fonte são sempre os mesmos.
+const TXT_BAIXAR = {
+  edicao: d => `Baixar a edição de ${d}, com todas as áreas`,
+  guia: 'Baixar este guia',
+  ficha: 'Baixar esta ficha',
+  pdf: ['PDF', 'Abre a janela de impressão. Em destino, escolha “Salvar como PDF”.'],
+  epub: ['Kindle', 'Baixa um arquivo EPUB. Mande para o aparelho pelo Enviar para Kindle, da Amazon.'],
+  preparando: 'Preparando o arquivo…',
+  impresso: 'Se a janela de impressão não abriu, use o comando Imprimir do navegador.',
+  baixado: nome => `Pronto: ${nome}. O arquivo está nos downloads do navegador.`,
+  semBiblioteca: 'Não deu para montar o arquivo: a página não conseguiu carregar as bibliotecas que formatam o texto. Confira a internet e recarregue.',
+  semImpressao: 'Este navegador não tem janela de impressão. Abra o jornal no Chrome, no Safari, no Edge ou no Firefox.',
+  falhou: 'Não deu para montar o arquivo. Recarregue a página e tente de novo.',
+  tituloEdicao: d => `Dr. Watsonews: edição de ${d}`,
+  resumoEdicao: (n, a) => `${plural(n, 'notícia', 'notícias')} em ${plural(a, 'área', 'áreas')}.`,
+  semChecagem: 'sem checagem',
+  sumario: 'Sumário',
+  inicio: 'Início do texto',
+  imagem: 'Imagem',
+  midia: 'Vídeo ou áudio',
+};
+const SITE = 'https://watsonews.lkamadas.com.br/'; // destino do link para uma tela que não está no arquivo
+const idiomaArquivo = () => document.documentElement.lang || 'pt-BR'; // idioma do EPUB: o mesmo da página
+
+const botaoBaixar = (tipo, id, rotulo) => `<details class="baixar" data-tipo="${tipo}" data-id="${esc(id)}"><summary>${esc(rotulo)}</summary><div class="bx-painel">
+    ${['pdf', 'epub'].map(f => `<button type="button" data-formato="${f}"><strong>${TXT_BAIXAR[f][0]}</strong><span>${TXT_BAIXAR[f][1]}</span></button>`).join('')}<p role="status"></p></div></details>`;
+const botaoEdicao = data => areasDoDia(data).length ? botaoBaixar('edicao', data, TXT_BAIXAR.edicao(dataBR(data))) : '';
+
+// Todas as áreas de uma data, com o radar por último, e as notícias na ordem de cada edição.
+function areasDoDia(data) {
+  const eds = edicoes.filter(e => e.meta.data === data), doDia = noticias.filter(n => n.meta.data === data);
+  const areas = [...new Set([...AREAS_CHECADAS, ...[...doDia, ...eds].map(x => x.meta.area)])].sort((a, b) => (a === 'darkweb') - (b === 'darkweb'));
+  return areas.map(area => {
+    const daArea = eds.filter(e => e.meta.area === area);
+    const lista = [...new Set([...daArea.flatMap(noticiasDaEdicao), ...doDia])]
+      .filter(n => n.meta.area === area && (n.meta.data === data || daArea.includes(edicaoDaNoticia(n))));
+    return { area, eds: daArea, lista };
+  }).filter(x => x.eds.length || x.lista.length);
+}
+
+// O conteúdo de uma tela, sem botão, menu nem desenho que só faz sentido no site.
+function miolo(html) {
+  const el = document.implementation.createHTMLDocument('').createElement('div'); // documento à parte: nele, trocar o src de uma imagem não a baixa
+  el.innerHTML = html;
+  el.querySelectorAll('.barra').forEach(b => { b.outerHTML = `<p class="meta-txt">${esc(b.getAttribute('aria-label'))}</p>`; });
+  el.querySelectorAll('button, .baixar, .trilha, .indice, .g-sumario, .g-continue, .relacionadas, .m-tags, .meta-materia .tag[href^="#/tag/"], .legenda, .medidor, .porta, .carimbao > span').forEach(x => x.remove());
+  el.querySelectorAll('.meta-materia').forEach(m => { m.outerHTML = `<p class="meta-txt">${esc([...m.children].map(x => x.textContent).join(' · '))}</p>`; });
+  // Tabela: palavra comprida (hash, endereço) ganha pontos de quebra, para a coluna caber sem partir as palavras das outras.
+  el.querySelectorAll('table').forEach(t => {
+    if (t.querySelector('tr > :nth-child(7)')) t.classList.add('larga');
+    const textos = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), longos = [];
+    while (textos.nextNode()) if (/\S{18}/.test(textos.currentNode.data)) longos.push(textos.currentNode);
+    longos.forEach(n => n.replaceWith(...n.data.split(/(\S{18,})/).flatMap(p => /^\S{18}/.test(p) ? p.match(/.{1,10}/gsu).flatMap(x => [x, document.createElement('wbr')]) : [p])));
+  });
+  return el;
+}
+
+// { nome do arquivo, título, partes }. Parte de nível 1 fica dentro da última de nível 0 no sumário.
+function montarPublicacao(tipo, id) {
+  const partes = [], por = (rota, titulo, html, nivel = 0) => partes.push({ chave: 'parte-' + (partes.length + 1), rota, titulo, nivel, el: miolo(html) });
+  if (tipo === 'edicao') {
+    const areas = areasDoDia(id);
+    for (const { area, eds, lista } of areas) {
+      const nome = nomeArea(area) + (area === 'darkweb' ? ` (${TXT_BAIXAR.semChecagem})` : '');
+      eds.forEach(e => por(lnk.e(e.id), nome, telas.edicao(e.id).html));
+      if (!eds.length) por('', nome, `<h1>${esc(nome)}: ${esc(dataLonga(id))}</h1>`);
+      lista.forEach(n => por(lnk.n(n.id), n.meta.titulo || n.id, telas.noticia(n.id).html, 1));
+    }
+    return { tipo, nome: `watsonews-${id}`, titulo: TXT_BAIXAR.tituloEdicao(dataBR(id)), chamada: dataLonga(id), secao: 'O Jornal', data: id, rota: lnk.data(id), partes,
+      resumo: TXT_BAIXAR.resumoEdicao(areas.reduce((s, a) => s + a.lista.length, 0), areas.length) };
+  }
+  const [nota, letra, secao, tela] = tipo === 'guia' ? [guiaPorId[id], 'g', 'Baker Street', telas.guia] : [ferPorId[id], 'f', 'Laboratório 221B', telas.ferramenta];
+  const { titulo, data, resumo = '' } = nota.meta, curto = slug(id.replace(/^\d{4}-\d{2}-\d{2}-/, '')).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  por(lnk[letra](id), titulo, tela(id).html);
+  return { tipo, nome: ['watsonews', slug(secao), curto, data].filter(Boolean).join('-'), titulo, chamada: titulo, secao, data, rota: '', partes, resumo };
+}
+
+const comLimite = (promessas, ms = 5000) => Promise.race([Promise.allSettled(promessas), new Promise(r => setTimeout(r, ms))]);
+const fontesDoArquivo = () => comLimite(['900 20px "Playfair Display"', '700 20px "Playfair Display"', '16px "Source Serif 4"', '600 16px "Source Serif 4"', 'italic 16px "Source Serif 4"', '14px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
+// Os ids de um desenho ganham prefixo: dois desenhos no mesmo arquivo podem usar o mesmo nome.
+function idsDoDesenho(svg, prefixo) {
+  const novo = id => prefixo + id.replace(/[^\w-]/g, '_');
+  for (const e of [svg, ...svg.querySelectorAll('*')]) for (const a of [...e.attributes]) {
+    if (a.name === 'id') a.value = novo(a.value);
+    else if (/^aria-(labelledby|describedby)$/.test(a.name)) a.value = a.value.trim().split(/\s+/).map(novo).join(' ');
+    else if (/href$/.test(a.name) && a.value[0] === '#') a.value = '#' + novo(a.value.slice(1));
+    else a.value = a.value.replace(/url\(\s*["']?#([^"')]+)["']?\s*\)/g, (_, id) => `url(#${novo(id)})`);
+  }
+}
+
+// ---------- PDF: monta uma cópia que só existe na impressão. A tela não muda, então rota e rolagem ficam onde estavam ----------
+let desfazerImpressao = () => {};
+async function imprimirPublicacao(pub) {
+  if (typeof window.print !== 'function') throw Object.assign(new Error('sem print'), { aviso: TXT_BAIXAR.semImpressao });
+  desfazerImpressao();
+  const caixa = document.createElement('div');
+  caixa.id = 'impressao';
+  caixa.className = 'bx-' + pub.tipo;
+  const itens = pub.partes.filter(p => !p.nivel).map(p => {
+    const link = x => `<a href="#imp-${x.chave}">${esc(x.titulo)}</a>`, filhos = filhosDaParte(pub, p);
+    return `<li>${link(p)}${filhos.length ? `<ol>${filhos.map(f => `<li>${link(f)}</li>`).join('')}</ol>` : ''}</li>`;
+  }).join('');
+  caixa.innerHTML = `<header class="bx-rosto"><p><img src="${document.querySelector('.so-impressao').src}" width="48" height="48" alt=""><span>Dr. Watsonews</span></p>
+    ${pub.tipo === 'edicao' ? `<h1>${esc(pub.chamada)}</h1><p class="meta-txt">${esc(pub.resumo)}</p><nav><h2>${TXT_BAIXAR.sumario}</h2><ol>${itens}</ol></nav>` : ''}</header>`;
+  const destino = { [pub.rota]: '#impressao' };
+  for (const p of pub.partes) {
+    p.el.id = 'imp-' + p.chave;
+    p.el.className = p.nivel ? 'bx-nota' : 'bx-area';
+    p.el.querySelectorAll('[id]').forEach(e => { if (!e.closest('svg')) e.removeAttribute('id'); });
+    destino[p.rota] = '#' + p.el.id;
+    caixa.append(p.el);
+  }
+  caixa.querySelectorAll('svg').forEach((s, i) => idsDoDesenho(s, `imp${i}-`));
+  caixa.querySelectorAll('details').forEach(d => { d.open = true; });
+  // Link que só vale dentro da nota vira texto: no PDF, ele levaria ao endereço da página no computador de quem baixou.
+  caixa.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (h.startsWith('#/')) a.setAttribute('href', destino[h] || SITE + h);
+    else if (!/^(https?:|mailto:|#imp-)/i.test(h)) a.replaceWith(...a.childNodes);
+  });
+  document.body.append(caixa);
+  const titulo = document.title;
+  const desfazer = desfazerImpressao = () => {
+    removeEventListener('afterprint', desfazer);
+    desfazerImpressao = () => {};
+    caixa.remove();
+    document.body.classList.remove('imprimindo');
+    if (document.title === pub.nome) document.title = titulo;
+  };
+  await comLimite([fontesDoArquivo(), ...[...caixa.querySelectorAll('img')].map(i => i.decode())]);
+  if (!caixa.isConnected) return; // outra impressão começou, ou a pessoa mudou de página
+  document.title = pub.nome; // o navegador sugere este nome para o PDF
+  document.body.classList.add('imprimindo');
+  addEventListener('afterprint', desfazer);
+  window.print();
+}
+addEventListener('hashchange', () => desfazerImpressao());
+// Impressão pelo menu do navegador: o que está recolhido no texto também precisa sair.
+let recolhidos = [];
+addEventListener('beforeprint', () => { recolhidos = [...document.querySelectorAll('#app .corpo details:not([open]), .minuto details:not([open])')]; recolhidos.forEach(d => { d.open = true; }); });
+addEventListener('afterprint', () => { recolhidos.forEach(d => { d.open = false; }); recolhidos = []; });
+
+// ---------- Kindle: EPUB 3 ----------
+const filhosDaParte = (pub, p) => { const l = pub.partes.slice(pub.partes.indexOf(p) + 1), fim = l.findIndex(x => !x.nivel); return fim < 0 ? l : l.slice(0, fim); };
+const NS_XHTML = 'http://www.w3.org/1999/xhtml', NS_SVG = 'http://www.w3.org/2000/svg';
+const paraXml = s => s.replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, ''); // caractere de controle, comum em saída de terminal, invalida o XML
+const conjunto = s => new Set(s.split(' '));
+const TAGS_BLOCO = conjunto('p div section h1 h2 h3 h4 h5 h6 ul ol li dl dt dd blockquote pre table thead tbody tfoot tr th td caption figure figcaption hr');
+const TAGS_LINHA = conjunto('a abbr b br cite code del dfn em i img ins kbd mark q s samp small span strong sub sup u var wbr');
+const SO_TEXTO = conjunto('p h1 h2 h3 h4 h5 h6 pre dt caption abbr b cite code dfn em i kbd mark q s samp small span strong sub sup u var'); // não aceitam bloco dentro
+const ATRIBUTOS = { a: ['href'], img: ['src', 'alt'], ol: ['start'], td: ['colspan', 'rowspan'], th: ['colspan', 'rowspan'] };
+const CSS_EPUB = `body { margin: 0 3%; line-height: 1.5; }
+h1, h2, h3, h4 { line-height: 1.25; text-align: left; page-break-after: avoid; break-after: avoid; }
+h1 { font-size: 1.5em; margin: .3em 0 .6em; } h2 { font-size: 1.25em; margin: 1.4em 0 .5em; } h3 { font-size: 1.1em; margin: 1.2em 0 .4em; }
+p { margin: 0 0 .8em; } li { margin-bottom: .3em; } a { color: inherit; text-decoration: underline; }
+.meta-txt, .chapeu, .dominio, .vb-rotulo, .vb-link, .opiniao, .lab-bloco > div { font-size: .85em; }
+.chapeu, .vb-rotulo, .carimbao strong, .resumo-detalhe { font-weight: bold; }
+.veredito-box, .carimbao, .aviso-radar, .lab-aviso, .ressalvas, .detalhe { border: 1px solid; padding: .6em .8em; margin: 0 0 1em; }
+.veredito-box, .carimbao, .lab-aviso { border-width: 2px; } .aviso-radar { border-style: dashed; border-width: 2px; }
+.vb-veredito { font-size: 1.3em; font-weight: bold; } .veredito-box ul { margin: .5em 0; padding-left: 1.2em; }
+.carimbao strong, .bloco { display: block; }
+.ressalvas h2 { margin-top: 0; }
+blockquote, .pqi, .contestado-txt { margin: 0 0 1em; padding: 0 0 0 .8em; border-left: 3px solid; }
+code, pre, kbd, samp { font-family: monospace; font-size: .9em; }
+code { word-wrap: break-word; overflow-wrap: anywhere; } td code { overflow-wrap: break-word; }
+pre { white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; border: 1px solid; padding: .5em; margin: 0 0 1em; line-height: 1.35; text-align: left; } pre code { font-size: 1em; }
+table { border-collapse: collapse; width: 100%; font-size: .85em; margin: 0 0 1em; } thead { display: table-header-group; }
+th, td { border: 1px solid; padding: .3em .4em; text-align: left; vertical-align: top; word-wrap: break-word; } .larga { font-size: .7em; } .larga th, .larga td { overflow-wrap: anywhere; } .ao-centro { text-align: center; } .a-direita { text-align: right; }
+figure { margin: 1em 0; text-align: center; page-break-inside: avoid; break-inside: avoid; } figcaption { font-style: italic; margin-top: .5em; }
+img { max-width: 100%; height: auto; max-height: 92vh; }
+svg { display: block; width: 100%; max-width: 32em; height: auto; max-height: 88vh; margin: 0 auto; font-family: sans-serif; }
+nav ol { padding-left: 1.2em; } nav ol ol { list-style: none; }
+`;
+
+function trocarTag(e, tag, classe = '') {
+  const novo = document.createElement(tag);
+  if (e.className || classe) novo.className = [e.className, classe].filter(Boolean).join(' ');
+  novo.append(...e.childNodes);
+  e.replaceWith(novo);
+  return novo;
+}
+// Cor de variável do site no tema claro, qualquer que seja o tema da tela: o arquivo não leva o CSS do site.
+const corClara = nome => [...document.styleSheets].find(s => !s.href).cssRules[0].style.getPropertyValue(nome).trim();
+function desenhoParaEpub(svg, prefixo) {
+  svg.querySelectorAll('script, style, foreignObject, animate, animateMotion, animateTransform, set, image:not([href^="data:"])').forEach(e => e.remove());
+  svg.querySelectorAll('title, desc').forEach(e => { e.textContent = e.textContent; });
+  svg.querySelectorAll('a').forEach(a => a.replaceWith(...a.childNodes));
+  svg.querySelectorAll('use').forEach(u => { if (!/^#/.test(u.getAttribute('href') || u.getAttribute('xlink:href') || '')) u.remove(); });
+  idsDoDesenho(svg, prefixo);
+  for (const e of [svg, ...svg.querySelectorAll('*')]) for (const a of [...e.attributes]) {
+    if (/^(on|data-|class$|tabindex$|focusable$)/.test(a.name) || (a.name.includes(':') && !/^(xlink:href|xml:|xmlns)/.test(a.name))) { e.removeAttribute(a.name); continue; }
+    if (a.name.startsWith('aria-') || a.name.startsWith('xmlns')) continue;
+    a.value = a.value.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?))?\)/g, (_, v, reserva) => corClara(v) || reserva?.trim() || '#000').replace(/currentcolor/gi, '#000');
+  }
+  // Letra colorida fica preta, para ler em tela cinza; a branca, sobre fundo escuro, continua branca.
+  const caneta = document.createElement('canvas').getContext('2d');
+  svg.querySelectorAll('text[fill], tspan[fill]').forEach(t => {
+    caneta.fillStyle = '#000';
+    caneta.fillStyle = t.getAttribute('fill');
+    const [r, g, b] = (caneta.fillStyle.match(/^#(..)(..)(..)$/) || [0, 0, 0, 0]).slice(1).map(x => parseInt(x, 16));
+    if (.299 * r + .587 * g + .114 * b < 200) t.setAttribute('fill', '#000');
+  });
+  const [l, a] = [svg.getAttribute('width'), svg.getAttribute('height')].map(parseFloat);
+  if (!svg.hasAttribute('viewBox') && l && a) svg.setAttribute('viewBox', `0 0 ${l} ${a}`);
+  for (const n of ['style', 'width', 'height']) svg.removeAttribute(n);
+  const caixa = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (caixa.length === 4 && caixa.every(Number.isFinite)) {
+    const fundo = document.createElementNS(NS_SVG, 'rect'); // sem fundo, o preto some no modo noturno do leitor
+    Object.entries({ x: caixa[0], y: caixa[1], width: caixa[2], height: caixa[3], fill: '#fff' }).forEach(([n, v]) => fundo.setAttribute(n, v));
+    svg.prepend(fundo);
+  }
+}
+// Bytes de uma imagem embutida, em PNG, JPEG ou GIF. O que o Kindle não lê (WebP, SVG) vira PNG.
+async function imagemParaEpub(src) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  const b64 = src.match(/^data:[^,]*;base64,(.*)$/s);
+  const bytes = b64 && Uint8Array.from(atob(b64[1].replace(/\s/g, '')), c => c.charCodeAt(0));
+  const inicio = bytes ? [...bytes.slice(0, 4)].map(x => x.toString(16).padStart(2, '0')).join('') : '';
+  const tipo = { '89504e47': 'png', '47494638': 'gif' }[inicio] || (inicio.startsWith('ffd8ff') ? 'jpeg' : '');
+  if (tipo) return { tipo, bytes };
+  const tela = document.createElement('canvas');
+  tela.width = img.naturalWidth || 800;
+  tela.height = img.naturalHeight || 600;
+  tela.getContext('2d').drawImage(img, 0, 0, tela.width, tela.height);
+  return { tipo: 'png', bytes: await telaParaPng(tela) };
+}
+const telaParaPng = async tela => new Uint8Array(await (await new Promise((ok, erro) => tela.toBlob(b => b ? ok(b) : erro(new Error('canvas')), 'image/png'))).arrayBuffer());
+
+// Transforma o HTML da nota em XHTML que o EPUB aceita, sem perder texto: o que não tem equivalente vira texto comum.
+async function limparParaEpub(el, { chave, destino, imagens }) {
+  const todos = sel => [...el.querySelectorAll(sel)].filter(e => !e.closest('svg'));
+  const comentarios = document.createTreeWalker(el, NodeFilter.SHOW_COMMENT), fora = [];
+  while (comentarios.nextNode()) fora.push(comentarios.currentNode);
+  fora.forEach(c => c.remove());
+  todos('[aria-hidden="true"], script, style, template, colgroup, link, meta').forEach(e => e.remove());
+  todos('summary').forEach(e => trocarTag(e, 'div', 'resumo-detalhe'));
+  todos('details').forEach(e => trocarTag(e, 'div', 'detalhe'));
+  todos('input').forEach(e => e.type === 'checkbox' ? e.replaceWith(e.checked ? '[x] ' : '[ ] ') : e.remove());
+  todos('math').forEach(e => e.replaceWith(e.textContent));
+  // Imagem de dentro da página vira arquivo; a que está na internet ou não abre vira link ou texto.
+  for (const e of todos('img, video, audio')) {
+    const src = e.getAttribute('src') || e.querySelector('source')?.getAttribute('src') || '', alt = e.getAttribute('alt') || '';
+    if (e.localName === 'img' && src.startsWith('data:')) {
+      if (!imagens.has(src)) {
+        try { const { tipo, bytes } = await imagemParaEpub(src); imagens.set(src, { arquivo: `img-${imagens.size + 1}.${tipo === 'jpeg' ? 'jpg' : tipo}`, tipo, bytes }); } catch { imagens.set(src, null); }
+      }
+      const i = imagens.get(src);
+      if (i) { e.setAttribute('src', i.arquivo); e.setAttribute('alt', alt); continue; }
+    }
+    const texto = `[${[e.localName === 'img' ? TXT_BAIXAR.imagem : TXT_BAIXAR.midia, alt].filter(Boolean).join(': ')}]`;
+    if (/^https?:/.test(src) && !e.closest('a')) { const a = document.createElement('a'); a.setAttribute('href', src); a.textContent = texto; e.replaceWith(a); }
+    else e.replaceWith(texto);
+  }
+  todos('a').forEach(a => {
+    const h = (a.getAttribute('href') || '').trim();
+    let vai = destino[h] || (h.startsWith('#/') ? SITE + h : '');
+    if (!vai && /^(https?|mailto):/i.test(h)) try { const u = new URL(h); vai = u.origin === 'null' ? u.href : u.origin + (u.pathname + u.search + u.hash).replace(/[|^`{}\\[\]]/g, encodeURIComponent); } catch {}
+    if (!vai || a.parentElement.closest('a')) a.replaceWith(...a.childNodes); else a.setAttribute('href', vai);
+  });
+  todos('article, header, aside').forEach(e => trocarTag(e, 'div'));
+  todos('*').forEach(e => { if (e.localName !== 'svg' && !TAGS_BLOCO.has(e.localName) && !TAGS_LINHA.has(e.localName)) e.replaceWith(...e.childNodes); });
+  // Estrutura: bloco dentro de elemento que só aceita texto, item fora de lista e legenda fora do lugar.
+  todos('*').forEach(e => {
+    if (e.localName === 'svg' || !TAGS_BLOCO.has(e.localName)) return;
+    let pai = e.parentElement;
+    while (pai !== el && /^(a|ins|del)$/.test(pai.localName)) pai = pai.parentElement;
+    if (pai !== el && SO_TEXTO.has(pai.localName)) { if (e.localName === 'hr') e.replaceWith(document.createElement('br')); else trocarTag(e, 'span', 'bloco'); }
+  });
+  todos('li').forEach(e => { if (!/^(ul|ol)$/.test(e.parentElement.localName)) trocarTag(e, 'div'); });
+  todos('ul, ol').forEach(l => [...l.childNodes].forEach(f => {
+    if (f.localName === 'li' || (f.nodeType === 3 && !f.data.trim())) return;
+    const li = document.createElement('li');
+    f.replaceWith(li);
+    li.append(f);
+  }));
+  todos('ul, ol').forEach(l => { if (!l.children.length) l.remove(); });
+  todos('dl').forEach(d => {
+    const f = [...d.children], nomes = f.map(x => x.localName);
+    if (!f.length || [...d.childNodes].some(x => x.nodeType === 3 && x.data.trim()) || nomes[0] !== 'dt' || nomes.at(-1) !== 'dd' || nomes.some(x => x !== 'dt' && x !== 'dd')) trocarTag(d, 'div');
+  });
+  todos('dt, dd').forEach(e => { if (e.parentElement.localName !== 'dl') trocarTag(e, 'div'); });
+  todos('figcaption').forEach(e => { const p = e.parentElement; if (p.localName !== 'figure' || p.lastElementChild !== e) trocarTag(e, 'div'); });
+  todos('thead').forEach(e => { if (e.previousElementSibling && e.previousElementSibling.localName !== 'caption') trocarTag(e, 'tbody'); });
+  todos('tfoot').forEach(e => { if (e.nextElementSibling) trocarTag(e, 'tbody'); });
+  todos('*').forEach(e => {
+    if (e.localName === 'svg') return;
+    const lado = { center: 'ao-centro', right: 'a-direita' }[e.getAttribute('align')];
+    const classes = [...e.classList].filter(c => /^[a-z][\w-]*$/i.test(c)).concat(/^t[dh]$/.test(e.localName) && lado || []);
+    for (const a of [...e.attributes]) if (!ATRIBUTOS[e.localName]?.includes(a.name) || (/span$|^start$/.test(a.name) && !/^[1-9]\d{0,2}$/.test(a.value))) e.removeAttribute(a.name);
+    if (classes.length) e.className = classes.join(' ');
+  });
+  el.querySelectorAll('svg').forEach((s, i) => { if (!s.parentElement.closest('svg')) desenhoParaEpub(s, `${chave}-d${i}-`); });
+  return todos('h2').filter(h => h.textContent.trim()).map((h, i) => { h.id = 's' + (i + 1); return { id: h.id, titulo: h.textContent.trim().replace(/\s+/g, ' ') }; });
+}
+
+// Capa da biblioteca do leitor: papel, símbolo e título.
+async function capaDoEpub(pub) {
+  const tela = document.createElement('canvas'), L = tela.width = 1000, A = tela.height = 1600, c = tela.getContext('2d');
+  const simbolo = new Image();
+  simbolo.src = ARTE.simbolo[0];
+  await comLimite([fontesDoArquivo(), simbolo.decode()]);
+  c.fillStyle = corClara('--papel'); c.fillRect(0, 0, L, A);
+  c.fillStyle = corClara('--tinta');
+  c.fillRect(80, 330, L - 160, 4); c.fillRect(80, 340, L - 160, 2); c.fillRect(80, A - 170, L - 160, 2);
+  c.textAlign = 'center';
+  const familia = corClara('--titulo');
+  c.font = `900 112px ${familia}`; c.fillText('Dr. Watsonews', L / 2, 250, L - 160);
+  c.imageSmoothingEnabled = false; c.drawImage(simbolo, L / 2 - 256, 400, 512, 512);
+  c.font = `700 44px ${familia}`; c.fillText(pub.secao, L / 2, 1010, L - 160);
+  let linhas, tam = 84;
+  do {
+    c.font = `900 ${tam -= 4}px ${familia}`;
+    linhas = pub.chamada.split(/\s+/).reduce((ls, p) => { const j = `${ls.at(-1)} ${p}`.trim(); if (c.measureText(j).width <= L - 160) ls[ls.length - 1] = j; else ls.push(p); return ls; }, ['']).filter(Boolean);
+  } while (linhas.length * tam * 1.15 > 340 && tam > 32);
+  linhas.forEach((t, i) => c.fillText(t, L / 2, 1090 + i * tam * 1.15, L - 160));
+  c.font = `400 36px ${corClara('--texto')}`; c.fillText(dataBR(pub.data), L / 2, A - 100);
+  return telaParaPng(tela);
+}
+
+// ZIP sem compressão, que é tudo o que o EPUB exige. arquivos: [[nome, bytes]], na ordem em que entram.
+function zipar(arquivos) {
+  const tabela = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
+  const partes = [], indice = [];
+  let pos = 0, tamIndice = 0;
+  const campos = lista => { // [valor, bytes] em little-endian
+    const b = new Uint8Array(lista.reduce((s, [, n]) => s + n, 0));
+    let i = 0;
+    for (const [v, n] of lista) for (let k = 0; k < n; k++) b[i++] = (v >>> (8 * k)) & 255;
+    return b;
+  };
+  for (const [nome, bytes] of arquivos) {
+    const n = new TextEncoder().encode(nome);
+    let crc = -1;
+    for (const x of bytes) crc = tabela[(crc ^ x) & 255] ^ (crc >>> 8);
+    // versão 2.0, nome em UTF-8, sem compressão, data fixa de 01/01/1980: o mesmo conteúdo gera sempre o mesmo arquivo
+    const comum = [[20, 2], [0x800, 2], [0, 2], [0, 2], [33, 2], [~crc, 4], [bytes.length, 4], [bytes.length, 4], [n.length, 2], [0, 2]];
+    const local = campos([[0x04034b50, 4], ...comum]), central = campos([[0x02014b50, 4], [20, 2], ...comum, [0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]]);
+    partes.push(local, n, bytes);
+    indice.push(central, n);
+    pos += local.length + n.length + bytes.length;
+    tamIndice += central.length + n.length;
+  }
+  partes.push(...indice, campos([[0x06054b50, 4], [0, 2], [0, 2], [arquivos.length, 2], [arquivos.length, 2], [tamIndice, 4], [pos, 4], [0, 2]]));
+  const saida = new Uint8Array(partes.reduce((s, p) => s + p.length, 0));
+  let i = 0;
+  for (const p of partes) { saida.set(p, i); i += p.length; }
+  return saida;
+}
+
+async function montarEpub(pub) {
+  const idioma = idiomaArquivo(), id = `${pub.nome}/${idioma}`, imagens = new Map(), destino = {}, manifesto = [], arquivos = [];
+  const por = (nome, texto) => arquivos.push([nome, typeof texto === 'string' ? new TextEncoder().encode(texto) : texto]);
+  const pagina = (titulo, corpo, extra = '') => paraXml(`<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="${NS_XHTML}"${extra} lang="${idioma}" xml:lang="${idioma}"><head><title>${esc(titulo)}</title><link rel="stylesheet" type="text/css" href="estilo.css"/></head>\n<body>${corpo}</body></html>`);
+  por('mimetype', 'application/epub+zip');
+  por('META-INF/container.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/livro.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
+  por('OEBPS/estilo.css', CSS_EPUB);
+  destino[pub.rota] = 'sumario.xhtml';
+  pub.partes.forEach(p => { destino[p.rota] = p.chave + '.xhtml'; });
+  delete destino[''];
+  for (const p of pub.partes) {
+    p.secoes = await limparParaEpub(p.el, { chave: p.chave, destino, imagens });
+    por(`OEBPS/${p.chave}.xhtml`, pagina(p.titulo, new XMLSerializer().serializeToString(p.el)));
+    manifesto.push(`<item id="${p.chave}" href="${p.chave}.xhtml" media-type="application/xhtml+xml"${p.el.querySelector('svg') ? ' properties="svg"' : ''}/>`);
+  }
+  for (const i of imagens.values()) if (i) { por('OEBPS/' + i.arquivo, i.bytes); manifesto.push(`<item id="${i.arquivo.split('.')[0]}" href="${i.arquivo}" media-type="image/${i.tipo}"/>`); }
+  let capa = null;
+  try { capa = await capaDoEpub(pub); } catch {} // navegador que bloqueia canvas: o arquivo sai sem a imagem de capa
+  if (capa) { por('OEBPS/capa.png', capa); manifesto.push('<item id="capa" href="capa.png" media-type="image/png" properties="cover-image"/>'); }
+  // Sumário: áreas com as notícias dentro; em guia, ficha e radar, as seções do texto.
+  const arvore = pub.partes.filter(p => !p.nivel).map(p => {
+    const filhos = filhosDaParte(pub, p).map(f => ({ titulo: f.titulo, href: f.chave + '.xhtml', filhos: [] }));
+    return { titulo: p.titulo, href: p.chave + '.xhtml', filhos: filhos.length ? filhos : p.secoes.map(s => ({ titulo: s.titulo, href: `${p.chave}.xhtml#${s.id}`, filhos: [] })) };
+  });
+  const ol = l => `<ol>${l.map(x => `<li><a href="${x.href}">${esc(x.titulo)}</a>${x.filhos.length ? ol(x.filhos) : ''}</li>`).join('')}</ol>`;
+  por('OEBPS/sumario.xhtml', pagina(pub.titulo, `<p class="chapeu">Dr. Watsonews · ${esc(pub.secao)}</p><h1>${esc(pub.chamada)}</h1>${pub.resumo ? `<p>${esc(pub.resumo)}</p>` : ''}
+<nav epub:type="toc" id="toc"><h2>${TXT_BAIXAR.sumario}</h2>${ol(arvore)}</nav>
+<nav epub:type="landmarks" hidden="hidden"><ol><li><a epub:type="toc" href="sumario.xhtml#toc">${TXT_BAIXAR.sumario}</a></li><li><a epub:type="bodymatter" href="${pub.partes[0].chave}.xhtml">${TXT_BAIXAR.inicio}</a></li></ol></nav>`, ' xmlns:epub="http://www.idpf.org/2007/ops"'));
+  let ordem = 0;
+  const ponto = x => `<navPoint id="p${++ordem}" playOrder="${ordem}"><navLabel><text>${esc(x.titulo)}</text></navLabel><content src="${x.href}"/>${x.filhos.map(ponto).join('')}</navPoint>`;
+  por('OEBPS/toc.ncx', paraXml(`<?xml version="1.0" encoding="UTF-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="${idioma}"><head><meta name="dtb:uid" content="${esc(id)}"/><meta name="dtb:depth" content="${arvore.some(x => x.filhos.length) ? 2 : 1}"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>${esc(pub.titulo)}</text></docTitle><navMap>${arvore.map(ponto).join('')}</navMap></ncx>`));
+  por('OEBPS/livro.opf', paraXml(`<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="${idioma}"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+<dc:identifier id="id">${esc(id)}</dc:identifier><dc:title>${esc(pub.titulo)}</dc:title><dc:language>${idioma}</dc:language><dc:creator>Dr. Watsonews</dc:creator><dc:publisher>Dr. Watsonews</dc:publisher>
+${pub.data ? `<dc:date>${esc(pub.data)}</dc:date>` : ''}${pub.resumo ? `<dc:description>${esc(pub.resumo)}</dc:description>` : ''}<meta property="dcterms:modified">${new Date(DADOS.gerado).toISOString().slice(0, 19)}Z</meta>${capa ? '<meta name="cover" content="capa"/>' : ''}</metadata>
+<manifest><item id="sumario" href="sumario.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="estilo" href="estilo.css" media-type="text/css"/>
+${manifesto.join('\n')}</manifest>
+<spine toc="ncx"><itemref idref="sumario"/>${pub.partes.map(p => `<itemref idref="${p.chave}"/>`).join('')}</spine></package>`));
+  return zipar(arquivos);
+}
+async function baixarEpub(pub) {
+  const url = URL.createObjectURL(new Blob([await montarEpub(pub)], { type: 'application/epub+zip' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: pub.nome + '.epub' });
+  a.addEventListener('click', ev => ev.stopPropagation()); // para não contar como clique fora do painel
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+let montando = false; // um arquivo por vez
+document.addEventListener('click', async ev => {
+  const dentro = ev.target.closest('.baixar');
+  document.querySelectorAll('.baixar[open]').forEach(d => { if (d !== dentro) d.open = false; });
+  const botao = ev.target.closest('[data-formato]');
+  if (!botao || montando) return;
+  const { tipo, id } = dentro.dataset, estado = dentro.querySelector('[role="status"]');
+  montando = true;
+  estado.textContent = TXT_BAIXAR.preparando;
+  try {
+    if (!window.marked || !window.DOMPurify) throw Object.assign(new Error('sem bibliotecas'), { aviso: TXT_BAIXAR.semBiblioteca });
+    await new Promise(r => setTimeout(r, 30)); // deixa a mensagem aparecer antes do trabalho pesado
+    const pub = montarPublicacao(tipo, id);
+    if (botao.dataset.formato === 'pdf') { await imprimirPublicacao(pub); estado.textContent = TXT_BAIXAR.impresso; }
+    else { await baixarEpub(pub); estado.textContent = TXT_BAIXAR.baixado(pub.nome + '.epub'); }
+  } catch (e) {
+    if (!e.aviso) console.error(e);
+    estado.textContent = e.aviso || TXT_BAIXAR.falhou;
+  } finally { montando = false; }
+});
+// Painel que abre abaixo da borda da tela: a página rola só o que falta para ele aparecer.
+document.addEventListener('toggle', ev => { if (ev.target.matches?.('.baixar[open]')) ev.target.querySelector('.bx-painel').scrollIntoView({ block: 'nearest' }); }, true);
+document.addEventListener('keydown', ev => {
+  const d = ev.key === 'Escape' && document.querySelector('.baixar[open]');
+  if (d) { d.open = false; d.querySelector('summary').focus(); }
+});
 
 // ---------- Roteamento ----------
 let rotaAnterior = '';

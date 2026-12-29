@@ -246,6 +246,26 @@ O seletor **Exibir as áreas**, acima das notícias, tem três modos:
 
 A escolha fica salva no navegador. Quem nunca escolheu vê colunas em tela de 1800 px ou mais e áreas empilhadas nas menores.
 
+### Baixar em PDF ou para o Kindle
+
+O botão **Baixar** aparece em três lugares:
+
+| Onde | O que vem no arquivo |
+|---|---|
+| Capa, página de uma data e página de uma edição | A edição daquele dia, com todas as áreas: notícias completas, vereditos, fontes e o radar com o aviso de que não foi checado |
+| [Baker Street](../baker-street/README.md), com um guia aberto | O guia |
+| [Laboratório 221B](../laboratorio-221b/README.md), com uma ficha aberta | A ficha |
+
+- **PDF:** abre a janela de impressão do navegador. Em destino, escolha **Salvar como PDF**. O nome do arquivo já vem preenchido.
+- **Kindle:** baixa um arquivo EPUB, com sumário. Mande para o aparelho pelo [Enviar para Kindle](https://www.amazon.com/sendtokindle). Outros leitores também abrem.
+- **Edição antiga:** abra o dia pelo **Arquivo** e use o botão de lá.
+- **Links:** o que está no mesmo arquivo abre ali dentro. O resto abre no site publicado, no endereço da constante `SITE` do `template.html`.
+- **O que fica de fora:** dossiês, rascunhos e fichas recusadas.
+
+A capa mostra a última edição de cada área, e uma delas pode ser de outro dia. O arquivo traz só a data escrita no botão.
+
+Tudo é montado no navegador: nada é enviado para outro serviço. O botão precisa das mesmas duas bibliotecas da página. Se elas não carregarem, ele avisa em vez de gerar um arquivo incompleto.
+
 ### Grafos
 
 Mostra tudo o que está na página como pontos ligados, no estilo do Obsidian.
@@ -271,6 +291,7 @@ Mostra tudo o que está na página como pontos ligados, no estilo do Obsidian.
 | Muitas fontes em "Falhas" | Pode ser bloqueio do site ou feed que mudou. Veja o motivo em `coleta/<área>.md` |
 | A opinião externa saiu `indisponível` | Falta a chave, ou a cota gratuita acabou. A edição segue sem ela |
 | A notícia nova não aparece na página | Rode `node scripts/jornal.mjs` e recarregue |
+| `Não deu para montar o arquivo`, ao baixar | A página está sem internet e as bibliotecas não carregaram. Conecte e recarregue |
 | A edição parou no meio | A cota pode ter acabado. Tente com menos histórias: `/elementar tech 4` |
 
 ## Limites

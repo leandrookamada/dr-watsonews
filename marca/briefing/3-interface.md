@@ -20,6 +20,7 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 | Achar notícia antiga | Busca, assunto ou data, de qualquer tela |
 | Avaliar uma ferramenta | Recomendação visível no topo da ficha |
 | Trocar de área | Um clique ou `Ctrl + Alt + ↑/↓`, de qualquer tela |
+| Ler fora do site | Edição, guia ou ficha em PDF ou no Kindle, em dois cliques |
 | Ver como as notas se ligam | Grafo que abre pronto e não trava |
 
 ## Restrições
@@ -48,6 +49,7 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 6. Quatro áreas no centro do cabeçalho, com uma lupa em cada ponta do bloco, e as seções do Jornal em um segundo nível.
 7. Grafos: tela de espera com progresso, desenho em canvas e uma lista equivalente para teclado e leitor de tela.
 8. Capa com três modos de exibir as áreas: colunas, uma por vez e empilhadas. A escolha fica salva no navegador.
+9. Botão Baixar na edição, no guia e na ficha. O rótulo diz o que vem no arquivo, e o veredito sai sempre escrito, porque o Kindle costuma ser em preto e branco.
 
 ## Fora de escopo
 

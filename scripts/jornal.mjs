@@ -64,6 +64,14 @@ if (process.argv.includes('--check')) {
   assert.ok([...x, ...y].every(Number.isFinite));
   assert.ok(Math.hypot(x[0] - x[1], y[0] - y[1]) < Math.hypot(x[0] - x[2], y[0] - y[2]), 'ponto ligado tem de ficar mais perto que ponto solto');
   assert.equal(ateOFim(layoutGrafo(0, [])).x.length, 0);
+  // EPUB: ZIP sem compressão, com o mimetype primeiro e legível a partir do byte 38, como o formato exige.
+  const zipar = new Function(`${trecho(/^function zipar[\s\S]*?^}$/m)}\nreturn zipar;`)();
+  const zip = Buffer.from(zipar([['mimetype', Buffer.from('application/epub+zip')], ['a.txt', Buffer.from('123456789')]]));
+  assert.equal(zip.subarray(30, 58).toString(), 'mimetypeapplication/epub+zip');
+  assert.equal(zip.readUInt32LE(58 + 14), 0xCBF43926, 'CRC32 errado');
+  const fim = zip.length - 22, indice = zip.readUInt32LE(fim + 16);
+  assert.ok(zip.readUInt32LE(fim) === 0x06054b50 && zip.readUInt16LE(fim + 10) === 2 && zip.readUInt32LE(indice) === 0x02014b50 && indice + zip.readUInt32LE(fim + 12) === fim, 'índice do ZIP errado');
+  assert.equal(zip.readUInt32LE(indice + 46 + 8 + 42), 58, 'posição do segundo arquivo errada');
   console.log('parser ok');
   process.exit(0);
 }

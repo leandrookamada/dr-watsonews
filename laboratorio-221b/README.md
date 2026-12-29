@@ -157,6 +157,7 @@ O Laboratório 221B é a edição noturna: fundo preto, verde de terminal e font
 
 - **Buscar:** aperte `/` e digite nome, técnica ou comando.
 - **Filtrar:** por recomendação e por categoria.
+- **Baixar:** com a ficha aberta, **Baixar esta ficha** gera um PDF ou um arquivo para o Kindle, sempre com o aviso de uso autorizado. [Como funciona](../jornal/README.md#baixar-em-pdf-ou-para-o-kindle).
 
 As categorias são onze: Reconhecimento e varredura, Web e APIs, Redes e tráfego, Senhas e credenciais, Exploração e pós-exploração, Active Directory e identidade, Cloud e contêineres, Wireless e hardware, Engenharia reversa, Forense e resposta, Detecção e defesa.
 
