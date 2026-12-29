@@ -21,6 +21,7 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 | Avaliar uma ferramenta | Recomendação visível no topo da ficha |
 | Trocar de área | Um clique ou `Ctrl + Alt + ↑/↓`, de qualquer tela |
 | Ler fora do site | Edição, guia ou ficha em PDF ou no Kindle, em dois cliques |
+| Ler em inglês | Um clique em `EN`, de qualquer tela, sem perder a página nem os filtros |
 | Ver como as notas se ligam | Grafo que abre pronto e não trava |
 
 ## Restrições
@@ -50,6 +51,7 @@ O leitor tem poucos minutos e não sabe em que confiar. A interface responde, ne
 7. Grafos: tela de espera com progresso, desenho em canvas e uma lista equivalente para teclado e leitor de tela.
 8. Capa com três modos de exibir as áreas: colunas, uma por vez e empilhadas. A escolha fica salva no navegador.
 9. Botão Baixar na edição, no guia e na ficha. O rótulo diz o que vem no arquivo, e o veredito sai sempre escrito, porque o Kindle costuma ser em preto e branco.
+10. Seletor PT | EN ao lado do tema. O que não tem tradução aparece em português, com aviso e com o idioma marcado para o leitor de tela.
 
 ## Fora de escopo
 
@@ -58,6 +60,6 @@ Login, comentários, notificação, publicidade e fonte de pixel na interface.
 ## Pronto quando
 
 - `node scripts/marca.mjs --check` termina sem erro e sem aviso.
-- Os três modos foram vistos em 390 e 1440 px.
+- Os três modos foram vistos em 390 e 1440 px, em português e em inglês.
 - Dá para ir da capa à fonte só com o teclado.
 - Com movimento reduzido ligado, nada se mexe.
