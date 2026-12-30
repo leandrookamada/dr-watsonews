@@ -23,10 +23,13 @@ flowchart TD
   A7 -- Não --> A9
   A8 --> A9
   A9 --> A10["Nota gravada no cofre"]
-  A10 --> A11(["Vai para C"])
+  A10 --> A12["Na rotina diária, o Codex traduz<br>e um script confere"]
+  A12 --> A11(["Vai para C"])
 ```
 
 O radar `darkweb` não passa pela checagem. `/estudo`, `/ferramenta` e `/baker-street` têm caminhos próprios, mas também gravam no cofre.
+
+Se a tradução falhar ou não passar na conferência, a nota segue em português. Guias, fichas e notícias antigas são traduzidos com `/traduzir`; a tradução de um guia só aparece depois que uma pessoa aprova.
 
 ## B. Código
 

@@ -141,6 +141,10 @@ Com três seções ou mais, o guia ganha um sumário que acompanha a leitura.
 | Rotinas | Latão |
 | Qualquer outra | Grafite |
 
+### Baixar o guia
+
+Com o guia aberto, **Baixar este guia** gera um PDF ou um arquivo para o Kindle, com desenhos, imagens e as respostas que ficam recolhidas na página. Os desenhos continuam legíveis em preto e branco. Rascunho não aparece na página, então também não pode ser baixado. [Como funciona](../jornal/README.md#baixar-em-pdf-ou-para-o-kindle).
+
 ## Desenhos e imagens
 
 ### Prints e fotos

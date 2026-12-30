@@ -139,6 +139,7 @@ O veredito julga os **fatos**, não a manchete. Título exagerado sobre fato ver
 | `noticias/` | Uma nota por notícia: `AAAA-MM-DD-<assunto>.md` |
 | `edicoes/` | Uma nota por dia e área: destaques, lista por seção, descartados e fontes que falharam |
 | `dossies/` | Pesquisas e estudos. Os arquivos de laboratório ficam em `dossies/anexos/` |
+| `en/` | [As traduções para o inglês](#a-versão-em-inglês), com as mesmas pastas |
 
 Exemplo de notícia, com conteúdo fictício:
 
@@ -246,6 +247,59 @@ O seletor **Exibir as áreas**, acima das notícias, tem três modos:
 
 A escolha fica salva no navegador. Quem nunca escolheu vê colunas em tela de 1800 px ou mais e áreas empilhadas nas menores.
 
+### Baixar em PDF ou para o Kindle
+
+O botão **Baixar** aparece em três lugares:
+
+| Onde | O que vem no arquivo |
+|---|---|
+| Capa, página de uma data e página de uma edição | A edição daquele dia, com todas as áreas: notícias completas, vereditos, fontes e o radar com o aviso de que não foi checado |
+| [Baker Street](../baker-street/README.md), com um guia aberto | O guia |
+| [Laboratório 221B](../laboratorio-221b/README.md), com uma ficha aberta | A ficha |
+
+- **PDF:** abre a janela de impressão do navegador. Em destino, escolha **Salvar como PDF**. O nome do arquivo já vem preenchido.
+- **Kindle:** baixa um arquivo EPUB, com sumário. Mande para o aparelho pelo [Enviar para Kindle](https://www.amazon.com/sendtokindle). Outros leitores também abrem.
+- **Edição antiga:** abra o dia pelo **Arquivo** e use o botão de lá.
+- **Links:** o que está no mesmo arquivo abre ali dentro. O resto abre no site publicado, no endereço da constante `SITE` do `template.html`.
+- **Idioma:** o arquivo sai no idioma que está na tela. Em inglês, o nome termina em `-en`.
+- **O que fica de fora:** dossiês, rascunhos e fichas recusadas.
+
+A capa mostra a última edição de cada área, e uma delas pode ser de outro dia. O arquivo traz só a data escrita no botão.
+
+Tudo é montado no navegador: nada é enviado para outro serviço. O botão precisa das mesmas duas bibliotecas da página. Se elas não carregarem, ele avisa em vez de gerar um arquivo incompleto.
+
+### A versão em inglês
+
+O seletor **PT | EN**, no topo, troca os textos do site, as datas e as notas. O endereço, os filtros e o ponto da leitura continuam os mesmos, e a escolha fica salva no navegador. Os nomes dos assuntos (tags) continuam em português.
+
+A tradução de cada nota fica no cofre, em `en/`, na mesma pasta da original:
+
+| Original | Tradução |
+|---|---|
+| `noticias/2026-01-05-falha.md` | `en/noticias/2026-01-05-falha.en.md` |
+
+Ela só guarda o que muda de idioma: título, resumo, categoria do guia e texto. Data, veredito, confiança e tags vêm sempre da original. O campo `origem` identifica a versão do texto que foi traduzida.
+
+| Situação da nota | O que o leitor de inglês vê |
+|---|---|
+| Traduzida | O texto em inglês, com o aviso de tradução automática e um botão para o original |
+| Sem tradução | O original em português, com um aviso |
+| O original mudou depois da tradução | O original em português, até traduzir de novo |
+| A tradução tem número, link, código ou veredito diferente | O original em português. O terminal diz o que está errado |
+| Rascunho ou ficha recusada | Nada, mesmo que exista tradução |
+
+- **Notas do dia:** a [rotina diária](../README.md#configurar) traduz com o Codex.
+- **O resto, aos poucos:** `/traduzir guias`, `/traduzir historico 10` ou `/traduzir ferramentas/nmap`. Sem número, são 5 notas por vez.
+- **Guia da Baker Street:** a tradução nasce com `rascunho: true`. Leia e troque para `false` no arquivo de `en/baker-street/`.
+- **Corrigir à mão:** edite o arquivo em `en/`. Os títulos de seção (como `## Evidências`) e os vereditos ficam em português no arquivo; a página mostra o nome em inglês.
+
+```bash
+node scripts/traducao.mjs             # o que falta traduzir
+node scripts/traducao.mjs --conferir  # confere o que já está no cofre
+```
+
+Frase nova em `template.html` precisa da versão em inglês no bloco `textos-en`, no próprio arquivo. `node scripts/jornal.mjs --check` diz qual falta.
+
 ### Grafos
 
 Mostra tudo o que está na página como pontos ligados, no estilo do Obsidian.
@@ -271,6 +325,8 @@ Mostra tudo o que está na página como pontos ligados, no estilo do Obsidian.
 | Muitas fontes em "Falhas" | Pode ser bloqueio do site ou feed que mudou. Veja o motivo em `coleta/<área>.md` |
 | A opinião externa saiu `indisponível` | Falta a chave, ou a cota gratuita acabou. A edição segue sem ela |
 | A notícia nova não aparece na página | Rode `node scripts/jornal.mjs` e recarregue |
+| `Não deu para montar o arquivo`, ao baixar | A página está sem internet e as bibliotecas não carregaram. Conecte e recarregue |
+| Uma nota continua em português no modo EN | Rode `node scripts/traducao.mjs --conferir` para ver o motivo |
 | A edição parou no meio | A cota pode ter acabado. Tente com menos histórias: `/elementar tech 4` |
 
 ## Limites
@@ -289,6 +345,9 @@ Mostra tudo o que está na página como pontos ligados, no estilo do Obsidian.
 areas/                          escopo, checagens e fontes de cada área
 scripts/coletar.mjs             coleta dos feeds
 scripts/segunda-opiniao.mjs     opinião externa
+scripts/traducao.mjs            pedido, conferência e gravação das traduções
+scripts/conferir-traducao.mjs   as regras da conferência, usadas também pela página
+scripts/externo/traduzir.sh     tradução das notas do dia, na rotina
 scripts/jornal.mjs              gera a página
 jornal/template.html            o visual da página
 ```
@@ -296,5 +355,5 @@ jornal/template.html            o visual da página
 Depois de mexer, rode as verificações:
 
 ```bash
-for s in coletar segunda-opiniao jornal; do node scripts/$s.mjs --check || break; done
+for s in coletar segunda-opiniao traducao jornal; do node scripts/$s.mjs --check || break; done
 ```
